@@ -1,404 +1,443 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amit Patil | Curriculum Vitae</title>
 
-```
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<title>Amit Patil | Curriculum Vitae</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #1a5276;
+            --accent: #1abc9c;
+            --bg: #f4f6f7;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --muted: #666666;
+            --sidebar-width: 280px;
+        }
 
-<link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+        * {
+            box-sizing: border-box;
+        }
 
-<style>
+        body {
+            font-family: "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+        }
 
-    body {
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        margin: 0;
-        background: #f4f6f7;
-        color: #333;
-        line-height: 1.6;
-    }
-
-    /* =========================
-       SIDEBAR
-    ========================== */
-
-    .sidebar {
-        position: fixed;
-        left: 0;
-        top: 0;
-        width: 260px;
-        height: 100%;
-        background: white;
-        padding: 30px 20px;
-        box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
-        text-align: center;
-        box-sizing: border-box;
-    }
-
-    .sidebar img {
-        width: 180px;
-        height: auto;
-        border-radius: 6px;
-        margin-bottom: 15px;
-    }
-
-    .sidebar h2 {
-        margin: 5px 0;
-        color: #2c3e50;
-        font-size: 24px;
-    }
-
-    .sidebar p {
-        font-size: 14px;
-        color: #666;
-        line-height: 1.5;
-    }
-
-    .links {
-        margin-top: 22px;
-        text-align: left;
-    }
-
-    .links a {
-        display: block;
-        text-decoration: none;
-        color: #2c3e50;
-        padding: 8px 0;
-        font-size: 15px;
-        transition: color 0.2s ease;
-    }
-
-    .links a i {
-        margin-right: 10px;
-        width: 20px;
-        text-align: center;
-    }
-
-    .links a:hover {
-        color: #1abc9c;
-    }
-
-    /* =========================
-       MAIN CONTENT
-    ========================== */
-
-    .main {
-        margin-left: 280px;
-        padding: 40px;
-        max-width: 1000px;
-    }
-
-    /* =========================
-       NAVIGATION
-    ========================== */
-
-    .navbar {
-        background: #2c3e50;
-        padding: 15px 18px;
-        margin-bottom: 35px;
-        border-radius: 4px;
-    }
-
-    .navbar a {
-        color: white;
-        text-decoration: none;
-        margin-right: 22px;
-        font-weight: 500;
-        font-size: 14.5px;
-        transition: color 0.2s ease;
-    }
-
-    .navbar a:hover {
-        color: #1abc9c;
-    }
-
-    /* =========================
-       PAGE HEADING
-    ========================== */
-
-    h1 {
-        margin-top: 0;
-        margin-bottom: 18px;
-        color: #2c3e50;
-        font-size: 32px;
-    }
-
-    .intro {
-        font-size: 16px;
-        margin-bottom: 22px;
-        color: #555;
-    }
-
-    /* =========================
-       CV ACTIONS
-    ========================== */
-
-    .cv-actions {
-        margin-bottom: 18px;
-    }
-
-    .cv-button {
-        display: inline-block;
-        padding: 9px 16px;
-        margin-right: 8px;
-        background: #1a5276;
-        color: white;
-        text-decoration: none;
-        border-radius: 4px;
-        font-size: 14px;
-        transition: background 0.2s ease;
-    }
-
-    .cv-button:hover {
-        background: #1abc9c;
-    }
-
-    .cv-button i {
-        margin-right: 7px;
-    }
-
-    /* =========================
-       PDF VIEWER
-    ========================== */
-
-    .cv-container {
-        background: white;
-        padding: 10px;
-        border-radius: 5px;
-        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    .cvframe {
-        display: block;
-        width: 100%;
-        height: 1000px;
-        border: none;
-    }
-
-    /* =========================
-       FOOTER
-    ========================== */
-
-    .footer {
-        margin-top: 60px;
-        padding: 20px;
-        text-align: center;
-        color: #777;
-        font-size: 14px;
-        border-top: 1px solid #eef2f5;
-    }
-
-    /* =========================
-       MOBILE
-    ========================== */
-
-    @media (max-width: 900px) {
+        /* =========================
+           SIDEBAR
+        ========================== */
 
         .sidebar {
-            position: relative;
-            width: 100%;
-            height: auto;
-            padding: 25px 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: var(--sidebar-width);
+            height: 100vh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            padding: 32px 22px;
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            z-index: 100;
         }
 
         .sidebar img {
-            width: 150px;
+            width: 180px;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar img:hover {
+            transform: scale(1.03);
+        }
+
+        .sidebar h2 {
+            margin: 5px 0 8px 0;
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .sidebar p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 0 0 14px 0;
+        }
+
+        .editorial-badge {
+            display: inline-block;
+            background: #eef7f6;
+            color: var(--secondary);
+            border: 1px solid #cce8e4;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 12.5px;
+            line-height: 1.4;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .editorial-badge i {
+            color: var(--accent);
+            margin-right: 5px;
         }
 
         .links {
-            text-align: center;
+            margin-top: 10px;
+            text-align: left;
+            border-top: 1px solid #eef2f5;
+            padding-top: 14px;
         }
 
         .links a {
-            display: inline-block;
-            margin: 0 8px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--primary);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 14.5px;
+            transition: all 0.2s ease;
         }
+
+        .links a i {
+            margin-right: 12px;
+            width: 18px;
+            text-align: center;
+            color: var(--secondary);
+            transition: color 0.2s ease;
+        }
+
+        .links a:hover {
+            background: #f0f7f6;
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .links a:hover i {
+            color: var(--accent);
+        }
+
+        /* =========================
+           MAIN CONTENT WRAPPER
+        ========================== */
 
         .main {
-            margin-left: 0;
-            padding: 25px 20px;
-            max-width: none;
+            margin-left: var(--sidebar-width);
+            padding: 36px 48px;
+            width: calc(100% - var(--sidebar-width));
         }
 
+        .content-container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
         .navbar {
-            line-height: 2;
+            background: var(--primary);
+            padding: 12px 18px;
+            margin-bottom: 35px;
+            border-radius: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 18px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         }
 
         .navbar a {
-            display: inline-block;
-            margin-right: 15px;
+            color: #ecf0f1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14.5px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
         }
 
-        .cvframe {
-            height: 850px;
+        .navbar a:hover,
+        .navbar a.active {
+            background: rgba(26, 188, 156, 0.18);
+            color: var(--accent);
         }
 
-    }
-
-    @media (max-width: 600px) {
+        /* =========================
+           PAGE HEADING
+        ========================== */
 
         h1 {
-            font-size: 28px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .intro {
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+
+        /* =========================
+           CV ACTIONS
+        ========================== */
+
+        .cv-actions {
+            margin-bottom: 24px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cv-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 18px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14.5px;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            transition: all 0.2s ease;
+        }
+
+        .cv-button:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(26, 188, 156, 0.2);
+        }
+
+        .cv-button i {
+            margin-right: 8px;
+        }
+
+        /* =========================
+           PDF VIEWER
+        ========================== */
+
+        .cv-container {
+            background: var(--card-bg);
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent);
         }
 
         .cvframe {
-            height: 700px;
+            display: block;
+            width: 100%;
+            height: 1050px;
+            border: none;
+            border-radius: 4px;
         }
 
-    }
+        /* =========================
+           FOOTER
+        ========================== */
 
-</style>
-```
+        .footer {
+            margin-top: 60px;
+            padding: 22px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            border-top: 1px solid #dfe6e9;
+        }
 
+        /* =========================
+           TABLET & MOBILE RESPONSIVE
+        ========================== */
+
+        @media (max-width: 960px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 28px 20px;
+            }
+
+            .sidebar img {
+                width: 150px;
+                height: auto;
+            }
+
+            .links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+                text-align: center;
+            }
+
+            .links a {
+                display: inline-flex;
+                padding: 6px 12px;
+                background: #f8f9fa;
+                border: 1px solid #eef2f5;
+            }
+
+            .links a:hover {
+                transform: translateY(-2px);
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 24px 20px;
+            }
+
+            .navbar {
+                justify-content: center;
+            }
+
+            .cvframe {
+                height: 850px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 26px;
+            }
+
+            .cvframe {
+                height: 650px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-```
-<!-- =========================
-     SIDEBAR
-========================== -->
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
 
-<div class="sidebar">
+    <aside class="sidebar">
 
-    <img src="profile.png" alt="Amit Patil">
+        <img src="profile.png" alt="Amit Patil">
 
-    <h2>Amit Patil</h2>
+        <h2>Amit Patil</h2>
 
-    <p>
-        Postdoctoral Researcher<br>
-        Institute of Urban Environment<br>
-        Chinese Academy of Sciences
-    </p>
+        <p>
+            Postdoctoral Researcher<br>
+            Institute of Urban Environment<br>
+            Chinese Academy of Sciences
+        </p>
 
-    <div class="links">
+        <div class="editorial-badge">
+            <i class="fas fa-award"></i>
+            Associate Editor for Data Integrity<br>
+            <em>Journal of Ecology</em> (BES)
+        </div>
 
-        <a href="mailto:amit@iue.ac.cn">
-            <i class="fas fa-envelope"></i>Email
-        </a>
+        <div class="links">
 
-        <a href="https://www.researchgate.net/profile/Amit-Patil-13"
-           target="_blank"
-           rel="noopener noreferrer">
-            <i class="fab fa-researchgate"></i>ResearchGate
-        </a>
+            <a href="mailto:amit@iue.ac.cn">
+                <i class="fas fa-envelope"></i>Email
+            </a>
 
-        <a href="https://orcid.org/0000-0001-8958-3895"
-           target="_blank"
-           rel="noopener noreferrer">
-            <i class="fab fa-orcid"></i>ORCID
-        </a>
+            <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener">
+                <i class="fab fa-researchgate"></i>ResearchGate
+            </a>
 
-        <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en"
-           target="_blank"
-           rel="noopener noreferrer">
-            <i class="fas fa-graduation-cap"></i>Google Scholar
-        </a>
+            <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener">
+                <i class="fab fa-orcid"></i>ORCID
+            </a>
 
-        <a href="https://github.com/aquadatapod"
-           target="_blank"
-           rel="noopener noreferrer">
-            <i class="fab fa-github"></i>GitHub
-        </a>
+            <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener">
+                <i class="fas fa-graduation-cap"></i>Google Scholar
+            </a>
 
-    </div>
+            <a href="https://github.com/aquadatapod" target="_blank" rel="noopener">
+                <i class="fab fa-github"></i>GitHub
+            </a>
 
-</div>
+        </div>
+
+    </aside>
 
 
-<!-- =========================
-     MAIN CONTENT
-========================== -->
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
 
-<div class="main">
+    <main class="main">
+        <div class="content-container">
 
-    <!-- NAVIGATION -->
+            <!-- NAVIGATION -->
 
-    <div class="navbar">
-
-        <a href="index.html">Home</a>
-
-        <a href="research.html">Research</a>
-
-        <a href="publications.html">Publications</a>
-
-        <a href="talks.html">Talks</a>
-
-        <a href="news.html">News & Events</a>
-
-        <a href="achievements.html">Achievements</a>
-
-        <a href="cv.html">CV</a>
-
-        <a href="life.html">Life Beyond Research</a>
-
-    </div>
+            <nav class="navbar">
+                <a href="index.html">Home</a>
+                <a href="research.html">Research</a>
+                <a href="publications.html">Publications</a>
+                <a href="talks.html">Talks</a>
+                <a href="news.html">News & Events</a>
+                <a href="achievements.html">Achievements</a>
+                <a href="cv.html" class="active">CV</a>
+                <a href="life.html">Life Beyond Research</a>
+            </nav>
 
 
-    <!-- PAGE -->
+            <!-- PAGE -->
 
-    <h1>Curriculum Vitae</h1>
+            <h1>Curriculum Vitae</h1>
 
-    <p class="intro">
-        My current curriculum vitae, including research experience,
-        education, publications, academic activities, awards, and other
-        professional experience.
-    </p>
-
-
-    <!-- CV ACTIONS -->
-
-    <div class="cv-actions">
-
-        <a href="CV.pdf"
-           target="_blank"
-           class="cv-button">
-
-            <i class="fas fa-file-pdf"></i>
-            Open CV
-
-        </a>
-
-        <a href="CV.pdf"
-           download
-           class="cv-button">
-
-            <i class="fas fa-download"></i>
-            Download CV
-
-        </a>
-
-    </div>
+            <p class="intro">
+                My current curriculum vitae, including research experience,
+                education, publications, academic activities, awards, and other
+                professional experience.
+            </p>
 
 
-    <!-- PDF -->
+            <!-- CV ACTIONS -->
 
-    <div class="cv-container">
+            <div class="cv-actions">
+                <a href="CV.pdf" target="_blank" class="cv-button" rel="noopener">
+                    <i class="fas fa-file-pdf"></i>
+                    Open CV in New Tab
+                </a>
 
-        <iframe
-            src="CV.pdf"
-            class="cvframe"
-            title="Amit Patil Curriculum Vitae">
-        </iframe>
-
-    </div>
+                <a href="CV.pdf" download class="cv-button">
+                    <i class="fas fa-download"></i>
+                    Download CV PDF
+                </a>
+            </div>
 
 
-    <!-- FOOTER -->
+            <!-- PDF VIEWER -->
 
-    <div class="footer">
+            <div class="cv-container">
+                <iframe src="CV.pdf" class="cvframe" title="Amit Patil Curriculum Vitae"></iframe>
+            </div>
 
-        © Amit Patil | Built with GitHub Pages
 
-    </div>
+            <!-- FOOTER -->
 
-</div>
-```
+            <footer class="footer">
+                © Amit Patil | Built with GitHub Pages
+            </footer>
+
+        </div>
+    </main>
 
 </body>
 
