@@ -178,7 +178,7 @@
         }
 
         /* =========================
-           INTRODUCTION & TAXA STRIP
+           INTRODUCTION & FRAMELESS TAXA
         ========================== */
 
         .intro {
@@ -195,9 +195,9 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 20px;
-            margin-bottom: 22px;
-            padding-bottom: 18px;
-            border-bottom: 1px solid #eef2f5;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f0f3f5;
         }
 
         .intro h1 {
@@ -206,43 +206,27 @@
             font-size: 32px;
         }
 
-        .taxa-gallery {
+        .taxa-strip {
             display: flex;
             align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
+            gap: 24px;
         }
 
-        .taxa-item {
-            width: 105px;
-            height: 76px;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #f8fafb;
-            border: 1px solid #e1e8ed;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        .taxa-icon {
+            height: 68px;
+            width: auto;
+            border: none;
+            box-shadow: none;
+            border-radius: 0;
+            background: transparent;
+            mix-blend-mode: multiply;
+            opacity: 0.88;
+            transition: transform 0.3s ease, opacity 0.3s ease;
         }
 
-        .taxa-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
-            border-color: var(--accent);
-        }
-
-        .taxa-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .taxa-item img.silhouette {
-            object-fit: contain;
-            padding: 6px;
+        .taxa-icon:hover {
+            transform: translateY(-4px) scale(1.04);
+            opacity: 1;
         }
 
         .intro p {
@@ -432,24 +416,21 @@
             }
 
             .intro-header {
-                flex-direction: column;
-                align-items: flex-start;
+                flex-direction: column-reverse;
+                text-align: center;
             }
 
             .intro h1 {
                 font-size: 26px;
             }
 
-            .taxa-gallery {
-                width: 100%;
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+            .taxa-strip {
+                justify-content: center;
+                gap: 16px;
             }
 
-            .taxa-item {
-                width: 100%;
-                height: 90px;
+            .taxa-icon {
+                height: 54px;
             }
 
             .navbar a {
@@ -538,20 +519,11 @@
 
                 <div class="intro-header">
                     <h1>About Me</h1>
-
-                    <div class="taxa-gallery">
-                        <div class="taxa-item" title="Avian Ecology">
-                            <img src="bird.png" class="silhouette" alt="Bird Silhouette">
-                        </div>
-                        <div class="taxa-item" title="Crustaceans & Shrimp">
-                            <img src="shrimp.jpg" alt="Shrimp">
-                        </div>
-                        <div class="taxa-item" title="Coral Reef Ecosystems">
-                            <img src="coral.jpg" alt="Coral">
-                        </div>
-                        <div class="taxa-item" title="Bivalves & Clams">
-                            <img src="clam.jpg" alt="Clam">
-                        </div>
+                    <div class="taxa-strip">
+                        <img src="bird.png" class="taxa-icon" alt="Bird Silhouette">
+                        <img src="shrimp.jpg" class="taxa-icon" alt="Shrimp Silhouette">
+                        <img src="coral.jpg" class="taxa-icon" alt="Coral Silhouette">
+                        <img src="clam.jpg" class="taxa-icon" alt="Clam Silhouette">
                     </div>
                 </div>
 
@@ -584,7 +556,7 @@
                 <div class="research-card">
                     <h3>
                         <i class="fas fa-leaf"></i>
-                        Biodiversity &amp; Macroecology
+                        Biodiversity & Macroecology
                     </h3>
                     <p>
                         Understanding how environmental gradients, species traits, and ecological interactions
@@ -633,8 +605,8 @@
             <h2 class="section-title">Research Interests</h2>
 
             <div class="interest-grid">
-                <span class="interest-tag">Macroecology &amp; Biodiversity</span>
-                <span class="interest-tag">Aquatic &amp; River Ecology</span>
+                <span class="interest-tag">Macroecology & Biodiversity</span>
+                <span class="interest-tag">Aquatic & River Ecology</span>
                 <span class="interest-tag">Pollution Ecology</span>
                 <span class="interest-tag">Emerging Contaminants</span>
                 <span class="interest-tag">Microplastics</span>
