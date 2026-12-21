@@ -6,10 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amit Patil | News &amp; Events</title>
 
-    <!-- Fonts: Fraunces (Editorial Display Serif) & Plus Jakarta Sans (Clean Body Sans) -->
+    <!-- Fonts: Fraunces (Editorial Display Serif) & Inter (Clean Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -22,15 +22,16 @@
                 extend: {
                     fontFamily: {
                         serif: ['Fraunces', 'Georgia', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     colors: {
-                        ink: '#1e343a',
-                        tealDeep: '#265c66',
-                        tealAccent: '#2a9d8f',
-                        muted: '#5a6c70',
-                        parchment: '#f6f4ef',
-                        borderSoft: '#e3e6e2',
+                        ink: '#163a35',
+                        forest: '#1b4332',
+                        sea: '#2d6a4f',
+                        seaDark: '#21523d',
+                        river: '#4a5d58',
+                        parchment: '#f6f7f2',
+                        mist: '#edf1e8',
                     }
                 }
             }
@@ -39,28 +40,25 @@
 
     <style>
         :root {
-            --ink: #1e343a;
-            --teal-deep: #265c66;
-            --teal-accent: #2a9d8f;
-            --muted: #5a6c70;
-            --parchment: #f6f4ef;
-            --border-soft: #e3e6e2;
+            --ink: #163a35;
+            --sea: #2d6a4f;
+            --bg: #f6f7f2;
         }
 
         body {
-            background-color: var(--parchment);
+            background-color: var(--bg);
             color: var(--ink);
-            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
         }
 
         /* Subtle Organic Topographic Contour Background */
         .topo-bg {
-            background-color: #f6f4ef;
+            background-color: #f4f6f1;
             background-image:
-                radial-gradient(at 88% 12%, rgba(42, 157, 143, 0.09) 0px, transparent 52%),
-                radial-gradient(at 8% 85%, rgba(38, 92, 102, 0.06) 0px, transparent 48%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23265c66' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+                radial-gradient(at 88% 12%, rgba(45, 106, 79, 0.08) 0px, transparent 52%),
+                radial-gradient(at 8% 85%, rgba(42, 157, 143, 0.06) 0px, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232d6a4f' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 100% 100%, 100% 100%, 180px 180px;
         }
 
@@ -76,7 +74,7 @@
             bottom: -4px;
             width: 0;
             height: 2px;
-            background-color: #2a9d8f;
+            background-color: #2d6a4f;
             transition: width 0.25s ease;
             border-radius: 9999px;
         }
@@ -86,85 +84,83 @@
             width: 100%;
         }
 
-        /* Filter Pill States */
-        .filter-pill {
-            transition: all 0.2s ease;
-        }
-
-        .filter-pill.is-active {
-            background-color: #1e343a;
+        /* Filter Chip Active State */
+        .filter-chip.is-active {
+            background-color: #163a35;
             color: #ffffff;
-            border-color: #1e343a;
-            box-shadow: 0 4px 12px -4px rgba(30, 52, 58, 0.28);
+            border-color: #163a35;
+            box-shadow: 0 4px 12px -4px rgba(22, 58, 53, 0.28);
         }
 
-        /* News Card Lift */
+        /* News Card Transitions */
         .news-card {
-            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .news-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 18px 34px -14px rgba(30, 52, 58, 0.14);
-            border-color: rgba(42, 157, 143, 0.42);
+            box-shadow: 0 16px 32px -14px rgba(22, 58, 53, 0.13);
+            border-color: rgba(45, 106, 79, 0.36);
         }
 
         .news-highlight {
             font-weight: 600;
-            color: #265c66;
+            color: #2d6a4f;
         }
     </style>
 </head>
 
-<body class="antialiased selection:bg-teal-100 selection:text-ink min-h-screen flex flex-col">
+<body class="antialiased selection:bg-emerald-100 selection:text-ink min-h-screen flex flex-col">
 
     <!-- =========================================
          STICKY FROSTED-GLASS TOP NAVBAR
     ========================================== -->
-    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-borderSoft transition-shadow duration-300">
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
             <!-- Brand Mark -->
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-tealDeep transition-colors duration-200">
+                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sea transition-colors duration-200">
                     AP
                 </span>
                 <div class="leading-tight">
                     <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
-                    <span class="block text-[11px] font-medium text-muted tracking-wide">Macroecology &amp; Aquatic Ecology</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">Macroecology &amp; Aquatic Ecology</span>
                 </div>
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-muted" aria-label="Primary Navigation">
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
                 <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
                 <a href="research.html" class="nav-link hover:text-ink transition-colors">Research</a>
                 <a href="publications.html" class="nav-link hover:text-ink transition-colors">Publications</a>
                 <a href="talks.html" class="nav-link hover:text-ink transition-colors">Talks</a>
                 <a href="news.html" class="nav-link active text-ink font-semibold">News &amp; Events</a>
                 <a href="achievements.html" class="nav-link hover:text-ink transition-colors">Achievements</a>
-                <a href="cv.html" class="nav-link hover:text-ink transition-colors">CV</a>
                 <a href="life.html" class="nav-link hover:text-ink transition-colors">Life Beyond Research</a>
+                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sea transition-colors shadow-sm">
+                    <i class="fas fa-file-lines text-[11px]"></i> CV
+                </a>
             </nav>
 
             <!-- Mobile Hamburger Toggle -->
             <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
-                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-borderSoft text-ink hover:bg-parchment transition-colors">
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-ink hover:bg-slate-100 transition-colors">
                 <i class="fas fa-bars text-base" id="menu-icon"></i>
             </button>
         </div>
 
         <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-borderSoft bg-white/95 backdrop-blur-md">
-            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-muted" aria-label="Mobile Navigation">
-                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Home</a>
-                <a href="research.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Research</a>
-                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Publications</a>
-                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Talks</a>
-                <a href="news.html" class="px-3 py-2.5 rounded-lg bg-teal-50 text-tealDeep font-semibold">News &amp; Events</a>
-                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Achievements</a>
-                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">CV</a>
-                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-parchment hover:text-ink transition-colors">Life Beyond Research</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-river" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Home</a>
+                <a href="research.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Research</a>
+                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Publications</a>
+                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Talks</a>
+                <a href="news.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sea font-semibold">News &amp; Events</a>
+                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Achievements</a>
+                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">CV</a>
+                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Life Beyond Research</a>
             </nav>
         </div>
     </header>
@@ -173,15 +169,15 @@
     <!-- =========================================
          COMPACT EDITORIAL PAGE HEADER
     ========================================== -->
-    <section class="topo-bg border-b border-borderSoft py-14 sm:py-16">
+    <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="max-w-3xl space-y-4">
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-tealAccent">Dispatches &amp; Milestones</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Dispatches &amp; Milestones</p>
                     <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.1]">
                         News &amp; Events
                     </h1>
-                    <p class="text-base sm:text-lg text-muted leading-relaxed">
+                    <p class="text-base sm:text-lg text-river leading-relaxed">
                         A collection of research updates, academic events, professional milestones, and meaningful moments from my journey as a researcher.
                     </p>
                 </div>
@@ -189,10 +185,12 @@
                 <div class="shrink-0">
                     <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
                         target="_blank" rel="noopener noreferrer"
-                        class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-borderSoft text-xs sm:text-sm font-medium text-ink hover:border-tealAccent hover:text-tealDeep transition-all shadow-xs group">
-                        <span class="w-2 h-2 rounded-full bg-tealAccent"></span>
-                        <span><em>Journal of Ecology</em> · Data Associate Editor</span>
-                        <i class="fas fa-arrow-up-right-from-square text-[10px] text-muted group-hover:text-tealDeep transition-colors"></i>
+                        class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
+                        <span class="w-2 h-2 rounded-full bg-sea"></span>
+                        <span><em>Journal of Ecology</em> · British Ecological Society</span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-sea font-semibold">Data Associate Editor</span>
+                        <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
                     </a>
                 </div>
             </div>
@@ -203,63 +201,47 @@
     <!-- =========================================
          MAIN CONTENT
     ========================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14 space-y-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14 space-y-8">
 
         <!-- FILTER & SEARCH CONTROLS -->
-        <section aria-label="Filter News and Events" class="bg-white rounded-2xl border border-borderSoft p-4 sm:p-5 shadow-xs space-y-3.5">
+        <section aria-label="Filter News and Events" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
 
                 <!-- Year & Topic Pills -->
                 <div class="flex flex-wrap items-center gap-4">
-                    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by year">
-                        <button type="button" data-year="all" class="filter-pill is-active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-borderSoft bg-white text-ink cursor-pointer">
-                            All
-                        </button>
-                        <button type="button" data-year="2026" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            2026
-                        </button>
-                        <button type="button" data-year="2025" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            2025
-                        </button>
-                        <button type="button" data-year="2024" class="filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            2024
-                        </button>
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by year">
+                        <button type="button" data-year="all" class="filter-chip is-active px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold transition-all cursor-pointer">All Years</button>
+                        <button type="button" data-year="2026" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">2026</button>
+                        <button type="button" data-year="2025" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">2025</button>
+                        <button type="button" data-year="2024" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">2024</button>
                     </div>
 
-                    <span class="hidden sm:inline-block h-5 w-px bg-borderSoft"></span>
+                    <span class="hidden sm:inline-block h-5 w-px bg-slate-200"></span>
 
-                    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by topic">
-                        <button type="button" data-topic="all" class="topic-pill filter-pill is-active px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-borderSoft bg-white text-ink cursor-pointer">
-                            All Topics
-                        </button>
-                        <button type="button" data-topic="brics" class="topic-pill filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            BRICS &amp; Innovation
-                        </button>
-                        <button type="button" data-topic="alumni" class="topic-pill filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            Alumni Leadership
-                        </button>
-                        <button type="button" data-topic="policy" class="topic-pill filter-pill px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-borderSoft bg-white text-muted hover:border-tealAccent hover:text-ink cursor-pointer">
-                            Global Policy
-                        </button>
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by topic">
+                        <button type="button" data-topic="all" class="topic-pill filter-chip is-active px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold transition-all cursor-pointer">All Topics</button>
+                        <button type="button" data-topic="brics" class="topic-pill filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">BRICS &amp; Innovation</button>
+                        <button type="button" data-topic="alumni" class="topic-pill filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Alumni Leadership</button>
+                        <button type="button" data-topic="policy" class="topic-pill filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Global Policy</button>
                     </div>
                 </div>
 
                 <!-- Live Search Input -->
                 <div class="relative w-full xl:w-80">
-                    <i class="fas fa-magnifying-glass text-muted/70 text-sm absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <i class="fas fa-magnifying-glass text-slate-400 text-sm absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input id="news-search" type="search" placeholder="Search events, cities, highlights..."
                         aria-label="Search news and events"
-                        class="w-full pl-10 pr-9 py-2 rounded-xl bg-parchment/80 border border-borderSoft text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:bg-white focus:border-tealAccent transition-colors">
+                        class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-sea focus:bg-white transition-all">
                     <button id="clear-search" type="button" aria-label="Clear search"
-                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-xs p-1 cursor-pointer">
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-ink text-xs px-1.5 py-1">
                         <i class="fas fa-xmark"></i>
                     </button>
                 </div>
             </div>
 
-            <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-muted">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                 <span id="results-count">Showing 5 of 5 news items</span>
-                <button id="reset-filters" type="button" class="hidden font-semibold text-tealDeep hover:text-ink cursor-pointer">
+                <button id="reset-filters" type="button" class="hidden font-semibold text-sea hover:text-ink cursor-pointer">
                     Reset filters
                 </button>
             </div>
@@ -270,18 +252,17 @@
         <section id="news-list" class="space-y-6" aria-label="News and Events List">
 
             <!-- 1. CHINA-BRICS INNOVATION PARK (2026) -->
-            <article class="news-card bg-white rounded-2xl border border-borderSoft p-6 sm:p-8 shadow-xs relative overflow-hidden"
+            <article class="news-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea relative overflow-hidden"
                 data-year="2026"
                 data-topic="brics"
                 data-search="2026 november 13 xiamen china brics innovation technology cooperation su song cup intelligent zero-carbon manufacturing zhongke xiangdian">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-tealAccent"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-bold tracking-wider uppercase text-tealDeep">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">
                                 NOVEMBER 13, 2026 · XIAMEN, CHINA
                             </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-tealDeep text-xs font-semibold">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
                                 Technology Innovation &amp; BRICS Cooperation
                             </span>
                         </div>
@@ -290,7 +271,7 @@
                             Presenting Intelligent Zero-Carbon Manufacturing at the 3rd China–BRICS Science &amp; Innovation Event
                         </h2>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             I had the opportunity to present before dignitaries at the
                             <span class="news-highlight">
                                 3rd China–BRICS Science and Innovation Incubation Park for the New Era Collaboration and Exchange Event
@@ -302,7 +283,7 @@
                             in the Technology Innovation Cooperation track.
                         </p>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             Serving as a <span class="news-highlight">low-carbon specialist</span> on the team,
                             our work highlights a zero-carbon, fully automated micro-motor production line powered by an AI brain,
                             piloted at the <span class="news-highlight">Zhongke Xiangdian Intelligent Factory in Xiamen</span>,
@@ -312,40 +293,39 @@
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="brics_park_2026_1.jpg"
                             data-caption="Amit Patil presenting at the 3rd China-BRICS Science and Innovation Event · November 13, 2026">
                             <img src="brics_park_2026_1.jpg"
                                 alt="Amit Patil presenting at the 3rd China-BRICS Science and Innovation Event"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=BRICS+Event+1';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/163a35/f6f7f2?text=BRICS+Event+1';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="brics_park_2026_2.jpg"
                             data-caption="China-BRICS Science and Innovation Incubation Park Exchange Event · Xiamen, China">
                             <img src="brics_park_2026_2.jpg"
                                 alt="China-BRICS Science and Innovation Incubation Park Exchange Event"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/265c66/f6f4ef?text=BRICS+Event+2';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/2d6a4f/f6f7f2?text=BRICS+Event+2';">
                         </button>
                     </div>
                 </div>
             </article>
 
             <!-- 2. CHANG'AN UNIVERSITY OCTOBER 2026 -->
-            <article class="news-card bg-white rounded-2xl border border-borderSoft p-6 sm:p-8 shadow-xs relative overflow-hidden"
+            <article class="news-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70 relative overflow-hidden"
                 data-year="2026"
                 data-topic="alumni"
                 data-search="2026 october 24 xian china changan university alumni leadership vice president 70th anniversary international education">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-tealAccent"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-bold tracking-wider uppercase text-tealDeep">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">
                                 OCTOBER 24, 2026 · XI'AN, CHINA
                             </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-tealDeep text-xs font-semibold">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
                                 Alumni Leadership &amp; 70th Anniversary Celebration
                             </span>
                         </div>
@@ -354,13 +334,13 @@
                             Appointed Vice President of the International Students Alumni Association at Chang’an University
                         </h2>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             During the <span class="news-highlight">70th anniversary celebration of International Education</span>
                             at Chang’an University, I joined fellow alumni for the Alumni Association meetup to exchange ideas
                             and share reflections from our academic and professional journeys.
                         </p>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             On this occasion, I was honored to be appointed
                             <span class="news-highlight">
                                 Vice President of the International Students Alumni Association
@@ -370,58 +350,57 @@
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_oct2026_1.jpg"
                             data-caption="Chang'an University 70th Anniversary of International Education meetup · Xi'an, China">
                             <img src="changan_alumni_oct2026_1.jpg"
                                 alt="Chang'an University 70th Anniversary of International Education meetup"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=Alumni+Oct+1';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/163a35/f6f7f2?text=Alumni+Oct+1';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_oct2026_2.jpg"
                             data-caption="Appointment as Vice President of International Students Alumni Association">
                             <img src="changan_alumni_oct2026_2.jpg"
                                 alt="Appointment as Vice President of International Students Alumni Association"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/265c66/f6f4ef?text=Alumni+Oct+2';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/2d6a4f/f6f7f2?text=Alumni+Oct+2';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_oct2026_3.jpg"
                             data-caption="Alumni exchange session at Chang'an University">
                             <img src="changan_alumni_oct2026_3.jpg"
                                 alt="Alumni exchange session at Chang'an University"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/2a9d8f/f6f4ef?text=Alumni+Oct+3';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/4a5d58/f6f7f2?text=Alumni+Oct+3';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_oct2026_4.jpg"
                             data-caption="Chang'an University international alumni group photo">
                             <img src="changan_alumni_oct2026_4.jpg"
                                 alt="Chang'an University international alumni group photo"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=Alumni+Oct+4';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/163a35/f6f7f2?text=Alumni+Oct+4';">
                         </button>
                     </div>
                 </div>
             </article>
 
             <!-- 3. CHANG'AN UNIVERSITY APRIL 2026 -->
-            <article class="news-card bg-white rounded-2xl border border-borderSoft p-6 sm:p-8 shadow-xs relative overflow-hidden"
+            <article class="news-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70 relative overflow-hidden"
                 data-year="2026"
                 data-topic="alumni"
                 data-search="2026 april xian china changan university alumni india inaugural president 75th anniversary">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-tealAccent"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-bold tracking-wider uppercase text-tealDeep">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">
                                 APRIL 2026 · XI'AN, CHINA
                             </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-tealDeep text-xs font-semibold">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
                                 Alumni &amp; Academic Engagement
                             </span>
                         </div>
@@ -430,7 +409,7 @@
                             Returning to Chang’an: From Student Life to Scientific Research
                         </h2>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             I was invited as an
                             <span class="news-highlight">
                                 Outstanding International Alumni
@@ -443,7 +422,7 @@
                             and research journey.
                         </p>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             I also took part in the establishment of the
                             <span class="news-highlight">
                                 Chang’an University International Students Alumni Association in India
@@ -453,40 +432,39 @@
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_2026_1.jpg"
                             data-caption="Amit Patil at Chang'an University alumni event · April 2026">
                             <img src="changan_alumni_2026_1.jpg"
                                 alt="Amit Patil at Chang'an University alumni event"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=Alumni+Apr+1';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/163a35/f6f7f2?text=Alumni+Apr+1';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="changan_alumni_2026_2.jpg"
                             data-caption="Chang'an University international alumni event · Xi'an, China">
                             <img src="changan_alumni_2026_2.jpg"
                                 alt="Chang'an University international alumni event"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/265c66/f6f4ef?text=Alumni+Apr+2';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/2d6a4f/f6f7f2?text=Alumni+Apr+2';">
                         </button>
                     </div>
                 </div>
             </article>
 
             <!-- 4. SU SONG CUP (2025) -->
-            <article class="news-card bg-white rounded-2xl border border-borderSoft p-6 sm:p-8 shadow-xs relative overflow-hidden"
+            <article class="news-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70 relative overflow-hidden"
                 data-year="2025"
                 data-topic="brics"
                 data-search="2025 october xiamen china su song cup brics second prize cuineng tech urban water self-purification">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-tealAccent"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
                     <div class="lg:col-span-7 space-y-3">
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-bold tracking-wider uppercase text-tealDeep">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">
                                 OCTOBER 2025 · XIAMEN, CHINA
                             </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-tealDeep text-xs font-semibold">
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
                                 Innovation &amp; International Collaboration
                             </span>
                         </div>
@@ -495,7 +473,7 @@
                             Second Prize at the 3rd “Su Song Cup” BRICS Track
                         </h2>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             I was awarded
                             <span class="news-highlight">
                                 Second Prize in the BRICS Track Final
@@ -509,7 +487,7 @@
                             which received the Pioneer Award.
                         </p>
 
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+                        <p class="text-sm sm:text-[15px] text-river leading-relaxed">
                             The competition provided an opportunity to connect
                             <span class="news-highlight">
                                 ecological research, environmental innovation, and international collaboration
@@ -519,336 +497,31 @@
                     </div>
 
                     <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="susong_brics_2025_1.jpg"
                             data-caption="Amit Patil at the Su Song Cup BRICS competition · Xiamen, China">
                             <img src="susong_brics_2025_1.jpg"
                                 alt="Amit Patil at the Su Song Cup BRICS competition"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=Su+Song+1';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/163a35/f6f7f2?text=Su+Song+1';">
                         </button>
 
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
+                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-slate-200/80 aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea"
                             data-src="susong_brics_2025_2.jpg"
                             data-caption="Su Song Cup BRICS Track award ceremony · October 2025">
                             <img src="susong_brics_2025_2.jpg"
                                 alt="Su Song Cup BRICS Track award ceremony"
                                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/265c66/f6f4ef?text=Su+Song+2';">
+                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/2d6a4f/f6f7f2?text=Su+Song+2';">
                         </button>
                     </div>
                 </div>
             </article>
 
             <!-- 5. COP16 CALI (2024) -->
-            <article class="news-card bg-white rounded-2xl border border-borderSoft p-6 sm:p-8 shadow-xs relative overflow-hidden"
+            <article class="news-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70 relative overflow-hidden"
                 data-year="2024"
                 data-topic="policy"
                 data-search="2024 october cali colombia cop16 peace with nature china pavilion convention on biological diversity">
-                <div class="absolute left-0 top-0 bottom-0 w-1 bg-tealAccent"></div>
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-                    <div class="lg:col-span-7 space-y-3">
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <span class="text-xs font-bold tracking-wider uppercase text-tealDeep">
-                                OCTOBER 2024 · CALI, COLOMBIA
-                            </span>
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-teal-50 border border-teal-200/70 text-tealDeep text-xs font-semibold">
-                                Global Biodiversity &amp; Policy
-                            </span>
-                        </div>
-
-                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
-                            Representing China at COP16: Peace with Nature
-                        </h2>
-
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
-                            I joined my lab group as a member of the
-                            <span class="news-highlight">
-                                Chinese delegation at the 16th Conference of the Parties
-                                to the Convention on Biological Diversity (COP16)
-                            </span>
-                            in Cali, Colombia, contributing to activities at the
-                            <span class="news-highlight">
-                                China Pavilion
-                            </span>
-                            under the theme
-                            <em>“Peace with Nature.”</em>
-                        </p>
-
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
-                            I attended and contributed to meetings, discussions, and
-                            presentations, and had the opportunity to exchange ideas
-                            with researchers, policymakers, and biodiversity experts
-                            from around the world. The experience offered a valuable
-                            perspective on how countries are working collectively toward
-                            protecting biodiversity and nature.
-                        </p>
-
-                        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
-                            It was a truly memorable experience at the interface of
-                            <span class="news-highlight">
-                                biodiversity science, environmental policy, and global conservation.
-                            </span>
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
-                            data-src="cop16_cali_2024_1.jpg"
-                            data-caption="Amit Patil at COP16 in Cali, Colombia · October 2024">
-                            <img src="cop16_cali_2024_1.jpg"
-                                alt="Amit Patil at COP16 in Cali, Colombia"
-                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/1e343a/f6f4ef?text=COP16+1';">
-                        </button>
-
-                        <button type="button" class="gallery-trigger group relative rounded-xl overflow-hidden border border-borderSoft aspect-[4/3] bg-parchment cursor-pointer focus:outline-none focus:ring-2 focus:ring-tealAccent"
-                            data-src="cop16_cali_2024_2.jpg"
-                            data-caption="Chinese delegation at COP16 China Pavilion · Cali, Colombia">
-                            <img src="cop16_cali_2024_2.jpg"
-                                alt="Chinese delegation at COP16 China Pavilion"
-                                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                                onerror="this.onerror=null;this.src='https://placehold.co/640x480/265c66/f6f4ef?text=COP16+2';">
-                        </button>
-                    </div>
-                </div>
-            </article>
-
-        </section>
-
-        <!-- Empty State -->
-        <div id="empty-state" class="hidden rounded-2xl bg-white border border-borderSoft p-10 text-center space-y-2.5">
-            <div class="w-11 h-11 rounded-full bg-teal-50 text-tealDeep flex items-center justify-center mx-auto text-base">
-                <i class="fas fa-newspaper"></i>
-            </div>
-            <p class="font-serif text-xl font-semibold text-ink">No matching news items</p>
-            <p class="text-sm text-muted">Try adjusting the year filter, topic pill, or search query.</p>
-        </div>
-
-    </main>
-
-
-    <!-- =========================================
-         LIGHTBOX MODAL FOR EVENT PHOTOS
-    ========================================== -->
-    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-ink/80 backdrop-blur-xs p-4 sm:p-8 flex items-center justify-center"
-        role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
-        <div class="relative w-full max-w-4xl rounded-2xl bg-white border border-borderSoft shadow-2xl overflow-hidden">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-borderSoft bg-parchment/70">
-                <p id="lightbox-caption" class="text-xs sm:text-sm font-medium text-ink pr-4"></p>
-                <button id="lightbox-close" type="button" aria-label="Close photo preview"
-                    class="w-9 h-9 rounded-lg border border-borderSoft bg-white text-ink hover:bg-ink hover:text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer">
-                    <i class="fas fa-xmark"></i>
-                </button>
-            </div>
-            <div class="bg-ink/5 p-3 sm:p-5 flex items-center justify-center max-h-[75vh]">
-                <img id="lightbox-img" src="" alt=""
-                    class="max-h-[68vh] w-auto max-w-full rounded-xl object-contain shadow-sm"
-                    onerror="this.onerror=null;this.src='https://placehold.co/960x640/1e343a/f6f4ef?text=Event+Photo';">
-            </div>
-        </div>
-    </div>
-
-
-    <!-- =========================================
-         MINIMAL MATCHING FOOTER
-    ========================================== -->
-    <footer class="border-t border-borderSoft bg-white mt-auto">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-9 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <p class="text-xs sm:text-sm text-muted text-center sm:text-left">
-                © Amit Patil | Built with GitHub Pages
-            </p>
-
-            <div class="flex flex-wrap items-center justify-center gap-5 text-muted text-base">
-                <a href="mailto:amit@iue.ac.cn" aria-label="Email" title="Email" class="hover:text-tealDeep transition-colors">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" title="ResearchGate" class="hover:text-tealDeep transition-colors">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" aria-label="ORCID" title="ORCID" class="hover:text-tealDeep transition-colors">
-                    <i class="fab fa-orcid"></i>
-                </a>
-                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" title="Google Scholar" class="hover:text-tealDeep transition-colors">
-                    <i class="fas fa-graduation-cap"></i>
-                </a>
-                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="hover:text-tealDeep transition-colors">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
-
-
-    <!-- =========================================
-         INTERACTIVITY SCRIPT
-    ========================================== -->
-    <script>
-        (function () {
-            // 1. Mobile Navigation Drawer Toggle
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
-
-            if (menuBtn && mobileMenu && menuIcon) {
-                menuBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.contains('hidden');
-                    mobileMenu.classList.toggle('hidden');
-                    menuBtn.setAttribute('aria-expanded', String(isHidden));
-                    menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
-                });
-            }
-
-            // 2. Sticky Header Shadow on Scroll
-            const header = document.getElementById('site-header');
-            if (header) {
-                window.addEventListener('scroll', () => {
-                    header.classList.toggle('shadow-md', window.scrollY > 12);
-                }, { passive: true });
-            }
-
-            // 3. Year, Topic, and Search Filtering
-            const yearButtons = document.querySelectorAll('[data-year].filter-pill');
-            const topicButtons = document.querySelectorAll('.topic-pill');
-            const searchInput = document.getElementById('news-search');
-            const clearSearchBtn = document.getElementById('clear-search');
-            const resetFiltersBtn = document.getElementById('reset-filters');
-            const resultsCount = document.getElementById('results-count');
-            const emptyState = document.getElementById('empty-state');
-            const newsCards = Array.from(document.querySelectorAll('#news-list .news-card'));
-
-            let selectedYear = 'all';
-            let selectedTopic = 'all';
-
-            function syncPillGroup(buttons, activeValue, attrName) {
-                buttons.forEach((btn) => {
-                    const active = btn.getAttribute(attrName) === activeValue;
-                    btn.classList.toggle('is-active', active);
-                    btn.classList.toggle('font-semibold', active);
-                    btn.classList.toggle('text-ink', active);
-                    btn.classList.toggle('font-medium', !active);
-                    btn.classList.toggle('text-muted', !active);
-                });
-            }
-
-            function applyFilters() {
-                const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-                if (clearSearchBtn) {
-                    clearSearchBtn.classList.toggle('hidden', query.length === 0);
-                }
-
-                let visibleCount = 0;
-                newsCards.forEach((card) => {
-                    const matchesYear = selectedYear === 'all' || card.dataset.year === selectedYear;
-                    const matchesTopic = selectedTopic === 'all' || card.dataset.topic === selectedTopic;
-                    const haystack = (card.dataset.search || '').toLowerCase();
-                    const matchesQuery = query === '' || haystack.includes(query);
-
-                    const show = matchesYear && matchesTopic && matchesQuery;
-                    card.classList.toggle('hidden', !show);
-                    if (show) visibleCount += 1;
-                });
-
-                if (resultsCount) {
-                    const noun = visibleCount === 1 ? 'news item' : 'news items';
-                    resultsCount.textContent = `Showing ${visibleCount} of ${newsCards.length} ${noun}`;
-                }
-
-                if (emptyState) {
-                    emptyState.classList.toggle('hidden', visibleCount > 0);
-                }
-
-                if (resetFiltersBtn) {
-                    const isFiltered = selectedYear !== 'all' || selectedTopic !== 'all' || query !== '';
-                    resetFiltersBtn.classList.toggle('hidden', !isFiltered);
-                }
-            }
-
-            yearButtons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    selectedYear = btn.dataset.year || 'all';
-                    syncPillGroup(yearButtons, selectedYear, 'data-year');
-                    applyFilters();
-                });
-            });
-
-            topicButtons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    selectedTopic = btn.dataset.topic || 'all';
-                    syncPillGroup(topicButtons, selectedTopic, 'data-topic');
-                    applyFilters();
-                });
-            });
-
-            if (searchInput) {
-                searchInput.addEventListener('input', applyFilters);
-            }
-
-            if (clearSearchBtn && searchInput) {
-                clearSearchBtn.addEventListener('click', () => {
-                    searchInput.value = '';
-                    searchInput.focus();
-                    applyFilters();
-                });
-            }
-
-            if (resetFiltersBtn) {
-                resetFiltersBtn.addEventListener('click', () => {
-                    selectedYear = 'all';
-                    selectedTopic = 'all';
-                    if (searchInput) searchInput.value = '';
-                    syncPillGroup(yearButtons, 'all', 'data-year');
-                    syncPillGroup(topicButtons, 'all', 'data-topic');
-                    applyFilters();
-                });
-            }
-
-            // 4. Lightbox Modal for Event Photos
-            const modal = document.getElementById('lightbox-modal');
-            const modalImg = document.getElementById('lightbox-img');
-            const modalCaption = document.getElementById('lightbox-caption');
-            const modalClose = document.getElementById('lightbox-close');
-            const triggers = document.querySelectorAll('.gallery-trigger');
-
-            function openLightbox(src, caption) {
-                if (!modal || !modalImg || !modalCaption) return;
-                modalImg.src = src;
-                modalImg.alt = caption;
-                modalCaption.textContent = caption;
-                modal.classList.remove('hidden');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeLightbox() {
-                if (!modal) return;
-                modal.classList.add('hidden');
-                document.body.style.overflow = '';
-            }
-
-            triggers.forEach((trigger) => {
-                trigger.addEventListener('click', () => {
-                    openLightbox(trigger.dataset.src || '', trigger.dataset.caption || '');
-                });
-            });
-
-            if (modalClose) {
-                modalClose.addEventListener('click', closeLightbox);
-            }
-
-            if (modal) {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) closeLightbox();
-                });
-            }
-
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-                    closeLightbox();
-                }
-            });
-        })();
-    </script>
-
-</body>
-
-</html>
+                    <div class="lg:
