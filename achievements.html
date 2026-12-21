@@ -1,451 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amit Patil | Achievements</title>
 
+    <!-- Fonts: Fraunces (Editorial Display Serif) & Inter (Clean Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#163a35',
+                        forest: '#1b4332',
+                        sea: '#2d6a4f',
+                        seaDark: '#21523d',
+                        river: '#4a5d58',
+                        parchment: '#f6f7f2',
+                        mist: '#edf1e8',
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
         :root {
-            --bg-parchment: #f6f3ec;
-            --bg-surface: #ffffff;
-            --bg-tint: #edf3f0;
-            --forest: #1f3a35;
-            --slate: #2c4a4e;
-            --teal: #2a7b76;
-            --teal-soft: rgba(42, 123, 118, 0.12);
-            --ink: #24302d;
-            --muted: #5b6a66;
-            --border: rgba(31, 58, 53, 0.12);
-            --shadow-sm: 0 2px 10px rgba(31, 58, 53, 0.05);
-            --shadow-md: 0 10px 28px rgba(31, 58, 53, 0.08);
-            --radius-md: 12px;
-            --radius-lg: 18px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            --ink: #163a35;
+            --sea: #2d6a4f;
+            --bg: #f6f7f2;
         }
 
         body {
-            margin: 0;
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
             color: var(--ink);
-            background-color: var(--bg-parchment);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Organic Topographic Contour Background */
+        .topo-bg {
+            background-color: #f4f6f1;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(42, 123, 118, 0.06), transparent 40%),
-                radial-gradient(circle at 88% 85%, rgba(44, 74, 78, 0.06), transparent 42%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q45 20 90 45 T180 40 M0 90 Q50 65 100 95 T180 85 M0 140 Q40 120 90 145 T180 135' fill='none' stroke='%232a7b76' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E");
-            line-height: 1.65;
+                radial-gradient(at 88% 12%, rgba(45, 106, 79, 0.08) 0px, transparent 52%),
+                radial-gradient(at 8% 85%, rgba(42, 157, 143, 0.06) 0px, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232d6a4f' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 180px 180px;
         }
 
-        /* =========================
-           STICKY GLASS NAVBAR
-        ========================== */
-
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(246, 243, 236, 0.86);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .brand {
-            font-family: "Fraunces", serif;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--forest);
-            text-decoration: none;
-            letter-spacing: -0.02em;
-            white-space: nowrap;
-        }
-
-        .brand span {
-            color: var(--teal);
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 999px;
-            transition: all 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--forest);
-            background: rgba(31, 58, 53, 0.06);
-        }
-
-        .nav-links a.active {
-            color: var(--bg-surface);
-            background: var(--forest);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--forest);
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        /* =========================
-           MAIN LAYOUT
-        ========================== */
-
-        .page-wrapper {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 48px 24px 72px;
-        }
-
-        .page-hero {
-            margin-bottom: 34px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--teal);
-            margin-bottom: 10px;
-        }
-
-        .page-hero h1 {
-            font-family: "Fraunces", serif;
-            font-size: clamp(32px, 4.5vw, 46px);
-            font-weight: 600;
-            color: var(--forest);
-            margin: 0 0 12px;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-        }
-
-        .page-hero p {
-            margin: 0;
-            max-width: 680px;
-            color: var(--muted);
-            font-size: 16.5px;
-        }
-
-        /* =========================
-           SUMMARY STATS STRIP
-        ========================== */
-
-        .stats-strip {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin-bottom: 30px;
-        }
-
-        .stat-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 18px 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .stat-value {
-            font-family: "Fraunces", serif;
-            font-size: 28px;
-            font-weight: 700;
-            color: var(--forest);
-            line-height: 1.1;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 12.5px;
-            font-weight: 600;
-            color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* =========================
-           FILTER & SEARCH BAR
-        ========================== */
-
-        .controls-bar {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 16px 20px;
-            margin-bottom: 32px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .filter-group {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .filter-btn {
-            border: 1px solid var(--border);
-            background: var(--bg-parchment);
-            color: var(--slate);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 13px;
-            border-radius: 999px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .filter-btn:hover {
-            border-color: var(--teal);
-            color: var(--forest);
-        }
-
-        .filter-btn.active {
-            background: var(--teal);
-            border-color: var(--teal);
-            color: #ffffff;
-        }
-
-        .search-wrap {
+        /* Animated Nav Underline */
+        .nav-link {
             position: relative;
-            flex: 1 1 220px;
-            max-width: 300px;
         }
 
-        .search-wrap i {
+        .nav-link::after {
+            content: '';
             position: absolute;
-            left: 12px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--muted);
-            font-size: 13px;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: #2d6a4f;
+            transition: width 0.25s ease;
+            border-radius: 9999px;
         }
 
-        .search-input {
+        .nav-link:hover::after,
+        .nav-link.active::after {
             width: 100%;
-            padding: 8px 12px 8px 34px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            font-family: inherit;
-            font-size: 13.5px;
-            color: var(--ink);
-            background: var(--bg-parchment);
-            outline: none;
-            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .search-input:focus {
-            border-color: var(--teal);
-            background: #ffffff;
+        /* Filter Chip Active State */
+        .filter-chip.is-active {
+            background-color: #163a35;
+            color: #ffffff;
+            border-color: #163a35;
+            box-shadow: 0 4px 12px -4px rgba(22, 58, 53, 0.28);
         }
 
-        /* =========================
-           ACHIEVEMENTS TIMELINE
-        ========================== */
-
-        .timeline {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-
+        /* Achievement Card Transitions */
         .achievement-card {
-            display: grid;
-            grid-template-columns: 96px 1fr;
-            gap: 20px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--teal);
-            border-radius: var(--radius-md);
-            padding: 22px 26px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .achievement-card:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .achievement-card.featured {
-            border-left-color: var(--forest);
-            background: linear-gradient(135deg, #ffffff 0%, #f4f8f6 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -14px rgba(22, 58, 53, 0.13);
+            border-color: rgba(45, 106, 79, 0.36);
         }
 
         .achievement-card.hidden {
             display: none;
         }
 
-        .year-col {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
-        }
-
-        .year-badge {
-            font-family: "Fraunces", serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--forest);
-            line-height: 1;
-        }
-
-        .category-pill {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 3px 9px;
-            border-radius: 999px;
-            background: var(--teal-soft);
-            color: var(--teal);
-        }
-
-        .featured .category-pill {
-            background: rgba(31, 58, 53, 0.1);
-            color: var(--forest);
-        }
-
-        .achievement-body h3 {
-            margin: 0 0 6px;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--forest);
-            line-height: 1.35;
-        }
-
-        .org {
-            font-size: 14px;
-            color: var(--muted);
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex-wrap: wrap;
-        }
-
-        .org i {
-            color: var(--teal);
-            font-size: 13px;
-        }
-
-        .org a {
-            color: var(--teal);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .org a:hover {
-            text-decoration: underline;
-        }
-
-        .desc {
-            margin: 10px 0 0;
-            font-size: 14.5px;
-            color: var(--ink);
-            line-height: 1.6;
-        }
-
-        .empty-state {
-            display: none;
-            text-align: center;
-            padding: 40px 20px;
-            background: var(--bg-surface);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius-md);
-            color: var(--muted);
-        }
-
-        /* =========================
-           HIGHLIGHTS GALLERY
-        ========================== */
-
-        .section-heading {
-            margin: 56px 0 8px;
-            font-family: "Fraunces", serif;
-            font-size: 28px;
-            font-weight: 600;
-            color: var(--forest);
-        }
-
-        .section-sub {
-            margin: 0 0 24px;
-            color: var(--muted);
-            font-size: 15.5px;
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 18px;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            background: var(--bg-surface);
-            box-shadow: var(--shadow-sm);
-            cursor: pointer;
-            aspect-ratio: 4 / 3;
-        }
-
+        /* Gallery Item Hover */
         .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
             transition: transform 0.35s ease;
         }
 
@@ -454,502 +117,371 @@
         }
 
         .gallery-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(31, 58, 53, 0.55), transparent 50%);
             opacity: 0;
             transition: opacity 0.25s ease;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 12px;
-            color: #ffffff;
         }
 
         .gallery-item:hover .gallery-overlay {
             opacity: 1;
         }
-
-        /* =========================
-           LIGHTBOX MODAL
-        ========================== */
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            background: rgba(18, 28, 26, 0.92);
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .lightbox.open {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: min(92vw, 1000px);
-            max-height: 82vh;
-            border-radius: 10px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-        }
-
-        .lb-btn {
-            position: fixed;
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease;
-        }
-
-        .lb-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        .lb-close {
-            top: 22px;
-            right: 22px;
-        }
-
-        .lb-prev {
-            left: 22px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .lb-next {
-            right: 22px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 24px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 13.5px;
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================== */
-
-        @media (max-width: 860px) {
-            .stats-strip {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .nav-links {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                padding-top: 10px;
-                border-top: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-container {
-                flex-wrap: wrap;
-            }
-
-            .menu-toggle {
-                display: inline-flex;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .page-wrapper {
-                padding: 32px 16px 56px;
-            }
-
-            .achievement-card {
-                grid-template-columns: 1fr;
-                gap: 10px;
-                padding: 18px 20px;
-            }
-
-            .year-col {
-                flex-direction: row;
-                align-items: center;
-                gap: 10px;
-            }
-
-            .search-wrap {
-                max-width: 100%;
-            }
-        }
     </style>
 </head>
 
-<body>
+<body class="antialiased selection:bg-emerald-100 selection:text-ink min-h-screen flex flex-col">
 
-    <!-- STICKY HEADER -->
-    <header class="site-header">
-        <div class="nav-container">
-            <a href="index.html" class="brand">Amit <span>Patil</span></a>
+    <!-- =========================================
+         STICKY FROSTED-GLASS TOP NAVBAR
+    ========================================== -->
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <!-- Brand Mark -->
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sea transition-colors duration-200">
+                    AP
+                </span>
+                <div class="leading-tight">
+                    <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">Researcher · CAS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
+                <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
+                <a href="research.html" class="nav-link hover:text-ink transition-colors">Research</a>
+                <a href="publications.html" class="nav-link hover:text-ink transition-colors">Publications</a>
+                <a href="talks.html" class="nav-link hover:text-ink transition-colors">Talks</a>
+                <a href="news.html" class="nav-link hover:text-ink transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="nav-link active text-ink font-semibold">Achievements</a>
+                <a href="life.html" class="nav-link hover:text-ink transition-colors">Life Beyond Research</a>
+                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sea transition-colors shadow-sm">
+                    <i class="fas fa-file-lines text-[11px]"></i> CV
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-ink hover:bg-slate-100 transition-colors">
+                <i class="fas fa-bars text-base" id="menu-icon"></i>
             </button>
+        </div>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="research.html">Research</a>
-                <a href="publications.html">Publications</a>
-                <a href="talks.html">Talks</a>
-                <a href="news.html">News &amp; Events</a>
-                <a href="achievements.html" class="active">Achievements</a>
-                <a href="cv.html">CV</a>
-                <a href="life.html">Life Beyond Research</a>
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-river" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Home</a>
+                <a href="research.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Research</a>
+                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Publications</a>
+                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Talks</a>
+                <a href="news.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sea font-semibold">Achievements</a>
+                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">CV</a>
+                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Life Beyond Research</a>
             </nav>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="page-wrapper">
 
-        <section class="page-hero">
-            <div class="eyebrow"><i class="fas fa-award"></i> Honors &amp; Recognition</div>
-            <h1>Achievements</h1>
-            <p>
-                Selected academic awards, scholarships, government recognitions, and milestones
-                from my academic journey across China and India.
-            </p>
-        </section>
+    <!-- =========================================
+         EDITORIAL PAGE HEADER
+    ========================================== -->
+    <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-3xl space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Honors &amp; Recognition</p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.1]">
+                        Achievements
+                    </h1>
+                    <p class="text-base sm:text-lg text-river leading-relaxed">
+                        Selected academic awards, scholarships, government recognitions, and milestones from my academic journey across China and India.
+                    </p>
+                </div>
 
-        <!-- SUMMARY STATS -->
-        <section class="stats-strip" aria-label="Achievement summary">
-            <div class="stat-card">
-                <div class="stat-value" id="statTotal">8</div>
-                <div class="stat-label">Total Honors</div>
+                <!-- Quick Summary Pill -->
+                <div class="flex items-center gap-4 bg-white/90 border border-emerald-900/10 rounded-2xl px-5 py-4 shadow-xs shrink-0">
+                    <div>
+                        <span id="statTotal" class="block font-serif text-2xl font-semibold text-ink">8</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Honors · 2017–2026</span>
+                    </div>
+                </div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">2026</div>
-                <div class="stat-label">Latest Recognition</div>
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14 space-y-8">
+
+        <!-- SUMMARY STATS STRIP -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Achievement summary">
+            <div class="bg-white rounded-2xl border border-emerald-900/10 p-5 shadow-sm">
+                <div class="font-serif text-3xl font-semibold text-ink leading-none mb-1.5">8</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Honors</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">2</div>
-                <div class="stat-label">Countries</div>
+            <div class="bg-white rounded-2xl border border-emerald-900/10 p-5 shadow-sm">
+                <div class="font-serif text-3xl font-semibold text-ink leading-none mb-1.5">2026</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Latest Recognition</div>
             </div>
-            <div class="stat-card">
-                <div class="stat-value">10 yrs</div>
-                <div class="stat-label">Span (2017–2026)</div>
+            <div class="bg-white rounded-2xl border border-emerald-900/10 p-5 shadow-sm">
+                <div class="font-serif text-3xl font-semibold text-ink leading-none mb-1.5">2</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Countries</div>
+            </div>
+            <div class="bg-white rounded-2xl border border-emerald-900/10 p-5 shadow-sm">
+                <div class="font-serif text-3xl font-semibold text-ink leading-none mb-1.5">10 yrs</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Span (2017–2026)</div>
             </div>
         </section>
 
         <!-- FILTER & SEARCH BAR -->
-        <div class="controls-bar">
-            <div class="filter-group" role="group" aria-label="Filter by category">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="recognition">Recognition</button>
-                <button class="filter-btn" data-filter="award">Awards</button>
-                <button class="filter-btn" data-filter="scholarship">Scholarships</button>
-                <button class="filter-btn" data-filter="leadership">Leadership</button>
-            </div>
+        <section aria-label="Filter Achievements" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+                <!-- Search Input -->
+                <div class="relative flex-1">
+                    <i class="fas fa-magnifying-glass text-slate-400 text-sm absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="searchInput" type="search"
+                        placeholder="Search honors, year, or organization..."
+                        aria-label="Search achievements"
+                        class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-sea focus:bg-white transition-all">
+                </div>
 
-            <div class="search-wrap">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" class="search-input" placeholder="Search honors, year, or org...">
+                <!-- Category Filter Chips -->
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+                    <button type="button" data-filter="all" class="filter-chip is-active px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold transition-all cursor-pointer">All</button>
+                    <button type="button" data-filter="recognition" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Recognition</button>
+                    <button type="button" data-filter="award" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Awards</button>
+                    <button type="button" data-filter="scholarship" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Scholarships</button>
+                    <button type="button" data-filter="leadership" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Leadership</button>
+                </div>
             </div>
-        </div>
+        </section>
 
         <!-- TIMELINE LISTING -->
-        <section class="timeline" id="timeline">
+        <section class="space-y-4" id="timeline" aria-label="Achievements Timeline">
 
-            <article class="achievement-card featured" data-category="recognition">
-                <div class="year-col">
-                    <span class="year-badge">2026</span>
-                    <span class="category-pill">Recognition</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Recognized High-Level Talent, Xiamen Municipal Government</h3>
-                    <div class="org">
-                        <i class="fas fa-landmark"></i>
-                        <span>Xiamen Municipal Human Resources and Social Security Bureau</span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea" data-category="recognition">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">2026</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Recognition</span>
                     </div>
-                    <p class="desc">
-                        Awarded official High-Level Talent status in recognition of research excellence in global change
-                        and aquatic ecology, international scientific leadership, and academic contributions at CAS.
-                    </p>
+                    <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Recognized High-Level Talent, Xiamen Municipal Government
+                </h2>
+                <p class="text-sm text-river leading-relaxed mb-2">
+                    <i class="fas fa-landmark text-sea mr-1.5"></i>
+                    Xiamen Municipal Human Resources and Social Security Bureau
+                </p>
+                <p class="text-sm text-river leading-relaxed">
+                    Awarded official High-Level Talent status in recognition of research excellence in global change and aquatic ecology, international scientific leadership, and academic contributions at CAS.
+                </p>
             </article>
 
-            <article class="achievement-card featured" data-category="award">
-                <div class="year-col">
-                    <span class="year-badge">2025</span>
-                    <span class="category-pill">Competition</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Second Prize – SUSONG BRICS Track Final Competition (Future Information Category)</h3>
-                    <div class="org">
-                        <i class="fas fa-trophy"></i>
-                        <a href="https://mp.weixin.qq.com/s/UT0N3FWfFZOLodv4ZmHhKw" target="_blank" rel="noopener noreferrer">
-                            SUSONG BRICS Track Organization Committee
-                        </a>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea" data-category="award">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">2025</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Competition</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">BRICS Track</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Second Prize – SUSONG BRICS Track Final Competition (Future Information Category)
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-trophy text-sea mr-1.5"></i>
+                    <a href="https://mp.weixin.qq.com/s/UT0N3FWfFZOLodv4ZmHhKw" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">
+                        SUSONG BRICS Track Organization Committee
+                    </a>
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="recognition">
-                <div class="year-col">
-                    <span class="year-badge">2020</span>
-                    <span class="category-pill">Recognition</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Chinese Government Outstanding International Student</h3>
-                    <div class="org">
-                        <i class="fas fa-medal"></i>
-                        <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">
-                            Chinese Scholarship Council (CSC)
-                        </a>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="recognition">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2020</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Recognition</span>
                     </div>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Chinese Government Outstanding International Student
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-medal text-sea mr-1.5"></i>
+                    <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">
+                        Chinese Scholarship Council (CSC)
+                    </a>
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="award">
-                <div class="year-col">
-                    <span class="year-badge">2020</span>
-                    <span class="category-pill">Award</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Academic Star Award</h3>
-                    <div class="org">
-                        <i class="fas fa-star"></i>
-                        <span>
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="award">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2020</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Award</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Xi'an, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Academic Star Award
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-star text-sea mr-1.5"></i>
+                    <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">International Education School</a>,
+                    <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">Chang'an University</a> (Xi'an, China)
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="award">
-                <div class="year-col">
-                    <span class="year-badge">2019</span>
-                    <span class="category-pill">Award</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Best Paper Presenter</h3>
-                    <div class="org">
-                        <i class="fas fa-microphone"></i>
-                        <span>The 2nd River Basin Ecology Forum (Nanchang, China)</span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="award">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Award</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Nanchang, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Best Paper Presenter
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-microphone text-sea mr-1.5"></i>
+                    The 2nd River Basin Ecology Forum (Nanchang, China)
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="award">
-                <div class="year-col">
-                    <span class="year-badge">2019</span>
-                    <span class="category-pill">Award</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Excellent International Student &amp; Academic Star Award</h3>
-                    <div class="org">
-                        <i class="fas fa-star"></i>
-                        <span>
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="award">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Award</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Xi'an, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Excellent International Student &amp; Academic Star Award
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-star text-sea mr-1.5"></i>
+                    <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">International Education School</a>,
+                    <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">Chang'an University</a> (Xi'an, China)
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="leadership">
-                <div class="year-col">
-                    <span class="year-badge">2018</span>
-                    <span class="category-pill">Leadership</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>Excellent Ambassador</h3>
-                    <div class="org">
-                        <i class="fas fa-globe"></i>
-                        <span>
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="leadership">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2018</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Leadership</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Xi'an, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    Excellent Ambassador
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-globe text-sea mr-1.5"></i>
+                    <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">International Education School</a>,
+                    <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">Chang'an University</a> (Xi'an, China)
+                </p>
             </article>
 
-            <article class="achievement-card" data-category="scholarship">
-                <div class="year-col">
-                    <span class="year-badge">2017</span>
-                    <span class="category-pill">Scholarship</span>
-                </div>
-                <div class="achievement-body">
-                    <h3>MHRD (India) – CSC (China) Bilateral Scholarship Award</h3>
-                    <div class="org">
-                        <i class="fas fa-graduation-cap"></i>
-                        <span>
-                            <a href="https://indiaai.gov.in/ministries/ministry-of-human-resource-development" target="_blank" rel="noopener noreferrer">MHRD India</a> &amp;
-                            <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">Chinese Scholarship Council</a>
-                        </span>
+            <article class="achievement-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70" data-category="scholarship">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">2017</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Scholarship</span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">India &amp; China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-2">
+                    MHRD (India) – CSC (China) Bilateral Scholarship Award
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    <i class="fas fa-graduation-cap text-sea mr-1.5"></i>
+                    <a href="https://indiaai.gov.in/ministries/ministry-of-human-resource-development" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">MHRD India</a> &amp;
+                    <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink transition-colors">Chinese Scholarship Council</a>
+                </p>
             </article>
-
-            <div class="empty-state" id="emptyState">
-                No achievements match your current filter or search.
-            </div>
 
         </section>
 
-        <!-- HIGHLIGHTS GALLERY -->
-        <h2 class="section-heading">Highlights</h2>
-        <p class="section-sub">A few moments from my academic journey and recognitions.</p>
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden rounded-2xl bg-white border border-emerald-900/10 p-10 text-center space-y-3">
+            <i class="fas fa-award text-3xl text-slate-300"></i>
+            <h3 class="font-serif text-xl font-semibold text-ink">No matching achievements</h3>
+            <p class="text-sm text-slate-500">Try adjusting the category filter or search keywords.</p>
+            <button id="resetFiltersBtn" type="button"
+                class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-sea transition-colors cursor-pointer">
+                Reset Filters
+            </button>
+        </div>
 
-        <section class="gallery-grid" id="galleryGrid">
-            <div class="gallery-item" data-index="0">
-                <img src="award1.jpg" alt="Academic achievement highlight 1">
-                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+        <!-- HIGHLIGHTS GALLERY -->
+        <section class="space-y-6">
+            <div class="space-y-1.5 border-b border-emerald-900/10 pb-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Visual Archive</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Highlights</h2>
+                <p class="text-sm text-river">A few moments from my academic journey and recognitions.</p>
             </div>
-            <div class="gallery-item" data-index="1">
-                <img src="award2.jpg" alt="Academic achievement highlight 2">
-                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="gallery-item" data-index="2">
-                <img src="award3.jpg" alt="Academic achievement highlight 3">
-                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-            </div>
-            <div class="gallery-item" data-index="3">
-                <img src="award4.jpg" alt="Academic achievement highlight 4">
-                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="galleryGrid">
+                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="0">
+                    <img src="award1.jpg" alt="Academic achievement highlight 1" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                        <i class="fas fa-expand text-sm"></i>
+                    </div>
+                </button>
+                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="1">
+                    <img src="award2.jpg" alt="Academic achievement highlight 2" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                        <i class="fas fa-expand text-sm"></i>
+                    </div>
+                </button>
+                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="2">
+                    <img src="award3.jpg" alt="Academic achievement highlight 3" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                        <i class="fas fa-expand text-sm"></i>
+                    </div>
+                </button>
+                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="3">
+                    <img src="award4.jpg" alt="Academic achievement highlight 4" class="w-full h-full object-cover">
+                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                        <i class="fas fa-expand text-sm"></i>
+                    </div>
+                </button>
             </div>
         </section>
 
     </main>
 
-    <!-- LIGHTBOX MODAL -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lb-btn lb-close" id="lbClose" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
-        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-        <img id="lbImage" src="" alt="Expanded highlight">
-        <button class="lb-btn lb-next" id="lbNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+
+    <!-- =========================================
+         LIGHTBOX MODAL
+    ========================================== -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/90 backdrop-blur-xs p-4 sm:p-8 items-center justify-center" role="dialog" aria-modal="true" aria-hidden="true">
+        <button id="lbClose" type="button" aria-label="Close lightbox"
+            class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-xmark text-lg"></i>
+        </button>
+        <button id="lbPrev" type="button" aria-label="Previous image"
+            class="fixed left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-chevron-left text-lg"></i>
+        </button>
+        <img id="lbImage" src="" alt="Expanded highlight" class="max-w-[92vw] max-h-[82vh] rounded-xl shadow-2xl object-contain">
+        <button id="lbNext" type="button" aria-label="Next image"
+            class="fixed right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-chevron-right text-lg"></i>
+        </button>
     </div>
 
-    <footer class="site-footer">
-        © Amit Patil · Built with GitHub Pages
-    </footer>
 
-    <script>
-        // Mobile navigation toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
-
-        // Category filter + search
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const searchInput = document.getElementById('searchInput');
-        const cards = document.querySelectorAll('.achievement-card');
-        const emptyState = document.getElementById('emptyState');
-        let activeFilter = 'all';
-
-        function applyFilters() {
-            const query = searchInput.value.trim().toLowerCase();
-            let visibleCount = 0;
-
-            cards.forEach(card => {
-                const cat = card.dataset.category;
-                const text = card.textContent.toLowerCase();
-                const matchesCat = activeFilter === 'all' || cat === activeFilter;
-                const matchesSearch = text.includes(query);
-
-                if (matchesCat && matchesSearch) {
-                    card.classList.remove('hidden');
-                    visibleCount++;
-                } else {
-                    card.classList.add('hidden');
-                }
-            });
-
-            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
-        }
-
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                activeFilter = btn.dataset.filter;
-                applyFilters();
-            });
-        });
-
-        searchInput.addEventListener('input', applyFilters);
-
-        // Lightbox gallery
-        const galleryItems = document.querySelectorAll('.gallery-item');
-        const galleryImgs = Array.from(galleryItems).map(item => item.querySelector('img'));
-        const lightbox = document.getElementById('lightbox');
-        const lbImage = document.getElementById('lbImage');
-        const lbClose = document.getElementById('lbClose');
-        const lbPrev = document.getElementById('lbPrev');
-        const lbNext = document.getElementById('lbNext');
-        let currentIndex = 0;
-
-        function openLightbox(index) {
-            currentIndex = index;
-            lbImage.src = galleryImgs[currentIndex].src;
-            lbImage.alt = galleryImgs[currentIndex].alt;
-            lightbox.classList.add('open');
-            lightbox.setAttribute('aria-hidden', 'false');
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove('open');
-            lightbox.setAttribute('aria-hidden', 'true');
-        }
-
-        function showPrev() {
-            currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length;
-            openLightbox(currentIndex);
-        }
-
-        function showNext() {
-            currentIndex = (currentIndex + 1) % galleryImgs.length;
-            openLightbox(currentIndex);
-        }
-
-        galleryItems.forEach(item => {
-            item.addEventListener('click', () => openLightbox(Number(item.dataset.index)));
-        });
-
-        lbClose.addEventListener('click', closeLightbox);
-        lbPrev.addEventListener('click', showPrev);
-        lbNext.addEventListener('click', showNext);
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') showPrev();
-            if (e.key === 'ArrowRight') showNext();
-        });
-    </script>
-
-</body>
-
-</html>
+    <!-- =========================================
+         MINIMAL EDITORIAL FOOTER
+    ========================================== -->
+    <footer class="border-t border-slate-200/80 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto
