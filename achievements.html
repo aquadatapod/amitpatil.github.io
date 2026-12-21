@@ -6,404 +6,595 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amit Patil | Achievements</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #1a5276;
-            --accent: #1abc9c;
-            --bg: #f4f6f7;
-            --card-bg: #ffffff;
-            --text: #333333;
-            --muted: #666666;
-            --sidebar-width: 280px;
+            --bg-parchment: #f6f3ec;
+            --bg-surface: #ffffff;
+            --bg-tint: #edf3f0;
+            --forest: #1f3a35;
+            --slate: #2c4a4e;
+            --teal: #2a7b76;
+            --teal-soft: rgba(42, 123, 118, 0.12);
+            --ink: #24302d;
+            --muted: #5b6a66;
+            --border: rgba(31, 58, 53, 0.12);
+            --shadow-sm: 0 2px 10px rgba(31, 58, 53, 0.05);
+            --shadow-md: 0 10px 28px rgba(31, 58, 53, 0.08);
+            --radius-md: 12px;
+            --radius-lg: 18px;
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: "Helvetica Neue", Arial, sans-serif;
             margin: 0;
-            background: var(--bg);
-            color: var(--text);
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            background-color: var(--bg-parchment);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(42, 123, 118, 0.06), transparent 40%),
+                radial-gradient(circle at 88% 85%, rgba(44, 74, 78, 0.06), transparent 42%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q45 20 90 45 T180 40 M0 90 Q50 65 100 95 T180 85 M0 140 Q40 120 90 145 T180 135' fill='none' stroke='%232a7b76' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E");
             line-height: 1.65;
         }
 
         /* =========================
-           SIDEBAR
+           STICKY GLASS NAVBAR
         ========================== */
 
-        .sidebar {
-            position: fixed;
-            left: 0;
+        .site-header {
+            position: sticky;
             top: 0;
-            width: var(--sidebar-width);
-            height: 100vh;
-            overflow-y: auto;
-            background: var(--card-bg);
-            padding: 32px 22px;
-            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
-            text-align: center;
             z-index: 100;
+            background: rgba(246, 243, 236, 0.86);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
         }
 
-        .sidebar img {
-            width: 180px;
-            height: auto;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-        }
-
-        .sidebar img:hover {
-            transform: scale(1.03);
-        }
-
-        .sidebar h2 {
-            margin: 5px 0 8px 0;
-            color: var(--primary);
-            font-size: 24px;
-        }
-
-        .sidebar p {
-            font-size: 14px;
-            color: var(--muted);
-            line-height: 1.5;
-            margin: 0 0 14px 0;
-        }
-
-        .editorial-badge {
-            display: inline-block;
-            background: #eef7f6;
-            color: var(--secondary);
-            border: 1px solid #cce8e4;
-            border-radius: 6px;
-            padding: 8px 10px;
-            font-size: 12.5px;
-            line-height: 1.4;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
-
-        .editorial-badge i {
-            color: var(--accent);
-            margin-right: 5px;
-        }
-
-        .links {
-            margin-top: 10px;
-            text-align: left;
-            border-top: 1px solid #eef2f5;
-            padding-top: 14px;
-        }
-
-        .links a {
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            font-family: "Fraunces", serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--forest);
             text-decoration: none;
-            color: var(--primary);
-            padding: 8px 10px;
-            border-radius: 6px;
-            font-size: 14.5px;
-            transition: all 0.2s ease;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
         }
 
-        .links a i {
-            margin-right: 12px;
-            width: 18px;
-            text-align: center;
-            color: var(--secondary);
-            transition: color 0.2s ease;
+        .brand span {
+            color: var(--teal);
         }
 
-        .links a:hover {
-            background: #f0f7f6;
-            color: var(--accent);
-            transform: translateX(4px);
-        }
-
-        .links a:hover i {
-            color: var(--accent);
-        }
-
-        /* =========================
-           MAIN CONTENT WRAPPER
-        ========================== */
-
-        .main {
-            margin-left: var(--sidebar-width);
-            padding: 36px 48px;
-            width: calc(100% - var(--sidebar-width));
-        }
-
-        .content-container {
-            max-width: 1320px;
-            margin: 0 auto;
-        }
-
-        /* =========================
-           NAVIGATION
-        ========================== */
-
-        .navbar {
-            background: var(--primary);
-            padding: 12px 18px;
-            margin-bottom: 35px;
-            border-radius: 6px;
+        .nav-links {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 8px 18px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            gap: 6px;
         }
 
-        .navbar a {
-            color: #ecf0f1;
+        .nav-links a {
             text-decoration: none;
-            font-weight: 500;
-            font-size: 14.5px;
-            padding: 6px 10px;
-            border-radius: 4px;
+            color: var(--muted);
+            font-size: 13.5px;
+            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
             transition: all 0.2s ease;
         }
 
-        .navbar a:hover,
-        .navbar a.active {
-            background: rgba(26, 188, 156, 0.18);
-            color: var(--accent);
+        .nav-links a:hover {
+            color: var(--forest);
+            background: rgba(31, 58, 53, 0.06);
         }
 
-        /* =========================
-           PAGE HEADING
-        ========================== */
-
-        h1 {
-            margin-top: 0;
-            margin-bottom: 12px;
-            color: var(--primary);
-            font-size: 32px;
+        .nav-links a.active {
+            color: var(--bg-surface);
+            background: var(--forest);
         }
 
-        .intro {
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--forest);
+            border-radius: 8px;
+            padding: 6px 10px;
             font-size: 16px;
-            color: var(--muted);
-            margin-bottom: 35px;
+            cursor: pointer;
         }
 
         /* =========================
-           TIMELINE SECTION LAYOUT
+           MAIN LAYOUT
         ========================== */
 
-        .timeline-group {
-            display: grid;
-            grid-template-columns: 110px 1fr;
-            gap: 20px;
-            margin-bottom: 24px;
-            align-items: start;
+        .page-wrapper {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 48px 24px 72px;
         }
 
-        .timeline-year {
-            font-size: 20px;
+        .page-hero {
+            margin-bottom: 34px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
             font-weight: 700;
-            color: var(--secondary);
-            padding-top: 14px;
-            border-top: 2px solid var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--teal);
+            margin-bottom: 10px;
         }
 
-        .timeline-content {
+        .page-hero h1 {
+            font-family: "Fraunces", serif;
+            font-size: clamp(32px, 4.5vw, 46px);
+            font-weight: 600;
+            color: var(--forest);
+            margin: 0 0 12px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .page-hero p {
+            margin: 0;
+            max-width: 680px;
+            color: var(--muted);
+            font-size: 16.5px;
+        }
+
+        /* =========================
+           SUMMARY STATS STRIP
+        ========================== */
+
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-value {
+            font-family: "Fraunces", serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--forest);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* =========================
+           FILTER & SEARCH BAR
+        ========================== */
+
+        .controls-bar {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-parchment);
+            color: var(--slate);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--teal);
+            color: var(--forest);
+        }
+
+        .filter-btn.active {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #ffffff;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 220px;
+            max-width: 300px;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px 8px 34px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--ink);
+            background: var(--bg-parchment);
+            outline: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--teal);
+            background: #ffffff;
+        }
+
+        /* =========================
+           ACHIEVEMENTS TIMELINE
+        ========================== */
+
+        .timeline {
+            position: relative;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 16px;
         }
 
         .achievement-card {
-            background: var(--card-bg);
-            padding: 18px 22px;
-            border-left: 4px solid var(--accent);
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: grid;
+            grid-template-columns: 96px 1fr;
+            gap: 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--radius-md);
+            padding: 22px 26px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
         }
 
         .achievement-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.07);
+            box-shadow: var(--shadow-md);
         }
 
         .achievement-card.featured {
-            border-left-color: var(--secondary);
-            background: #fafcfd;
+            border-left-color: var(--forest);
+            background: linear-gradient(135deg, #ffffff 0%, #f4f8f6 100%);
         }
 
-        .achievement-title {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 16.5px;
-            line-height: 1.4;
-            margin-bottom: 4px;
+        .achievement-card.hidden {
+            display: none;
         }
 
-        .achievement-card.featured .achievement-title {
-            color: var(--secondary);
-            font-size: 17.5px;
+        .year-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .year-badge {
+            font-family: "Fraunces", serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--forest);
+            line-height: 1;
+        }
+
+        .category-pill {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--teal-soft);
+            color: var(--teal);
+        }
+
+        .featured .category-pill {
+            background: rgba(31, 58, 53, 0.1);
+            color: var(--forest);
+        }
+
+        .achievement-body h3 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--forest);
+            line-height: 1.35;
         }
 
         .org {
             font-size: 14px;
             color: var(--muted);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .org i {
+            color: var(--teal);
+            font-size: 13px;
         }
 
         .org a {
-            color: var(--secondary);
+            color: var(--teal);
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         .org a:hover {
-            color: var(--accent);
             text-decoration: underline;
         }
 
         .desc {
-            font-size: 13.5px;
-            color: #555;
-            margin-top: 6px;
-            line-height: 1.5;
+            margin: 10px 0 0;
+            font-size: 14.5px;
+            color: var(--ink);
+            line-height: 1.6;
         }
 
-        .tag {
-            display: inline-block;
-            margin-bottom: 6px;
-            padding: 2px 8px;
-            background: #eef7f6;
-            color: var(--secondary);
-            border-radius: 10px;
-            font-size: 11.5px;
-            font-weight: 600;
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            color: var(--muted);
         }
 
         /* =========================
            HIGHLIGHTS GALLERY
         ========================== */
 
-        .section-title {
-            margin-top: 50px;
-            margin-bottom: 20px;
-            color: var(--secondary);
-            font-size: 23px;
-            border-bottom: 2px solid #dfe6e9;
-            padding-bottom: 8px;
+        .section-heading {
+            margin: 56px 0 8px;
+            font-family: "Fraunces", serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--forest);
         }
 
-        .gallery {
-            margin-top: 25px;
+        .section-sub {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-size: 15.5px;
+        }
+
+        .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
         }
 
-        .gallery img {
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+        }
+
+        .gallery-item img {
             width: 100%;
-            height: 220px;
+            height: 100%;
             object-fit: cover;
-            border-radius: 6px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: block;
+            transition: transform 0.35s ease;
         }
 
-        .gallery img:hover {
-            transform: scale(1.02);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(31, 58, 53, 0.55), transparent 50%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 12px;
+            color: #ffffff;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* =========================
+           LIGHTBOX MODAL
+        ========================== */
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(18, 28, 26, 0.92);
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: min(92vw, 1000px);
+            max-height: 82vh;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+
+        .lb-btn {
+            position: fixed;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .lb-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .lb-close {
+            top: 22px;
+            right: 22px;
+        }
+
+        .lb-prev {
+            left: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-next {
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
         }
 
         /* =========================
            FOOTER
         ========================== */
 
-        .footer {
-            margin-top: 60px;
-            padding: 22px;
+        .site-footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 24px;
             text-align: center;
-            color: #777;
-            font-size: 14px;
-            border-top: 1px solid #dfe6e9;
+            color: var(--muted);
+            font-size: 13.5px;
         }
 
         /* =========================
-           TABLET & MOBILE RESPONSIVE
+           RESPONSIVE
         ========================== */
 
-        @media (max-width: 960px) {
-            .sidebar {
-                position: relative;
+        @media (max-width: 860px) {
+            .stats-strip {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
                 width: 100%;
-                height: auto;
-                padding: 28px 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
             }
 
-            .sidebar img {
-                width: 150px;
-                height: auto;
-            }
-
-            .links {
+            .nav-links.open {
                 display: flex;
+            }
+
+            .nav-container {
                 flex-wrap: wrap;
-                justify-content: center;
-                gap: 8px;
-                text-align: center;
             }
 
-            .links a {
+            .menu-toggle {
                 display: inline-flex;
-                padding: 6px 12px;
-                background: #f8f9fa;
-                border: 1px solid #eef2f5;
-            }
-
-            .links a:hover {
-                transform: translateY(-2px);
-            }
-
-            .main {
-                margin-left: 0;
-                width: 100%;
-                padding: 24px 20px;
-            }
-
-            .navbar {
-                justify-content: center;
-            }
-
-            .timeline-group {
-                grid-template-columns: 1fr;
-                gap: 8px;
-            }
-
-            .timeline-year {
-                padding-top: 0;
-                border-top: none;
-                font-size: 17px;
-                color: var(--secondary);
-                margin-top: 10px;
             }
         }
 
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 26px;
+        @media (max-width: 640px) {
+            .page-wrapper {
+                padding: 32px 16px 56px;
             }
 
             .achievement-card {
-                padding: 16px;
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 18px 20px;
             }
 
-            .gallery img {
-                height: 200px;
+            .year-col {
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .search-wrap {
+                max-width: 100%;
             }
         }
     </style>
@@ -411,210 +602,353 @@
 
 <body>
 
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
+    <!-- STICKY HEADER -->
+    <header class="site-header">
+        <div class="nav-container">
+            <a href="index.html" class="brand">Amit <span>Patil</span></a>
 
-    <aside class="sidebar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
 
-        <img src="profile.png" alt="Amit Patil">
-
-        <h2>Amit Patil</h2>
-
-        <p>
-            Postdoctoral Researcher<br>
-            Institute of Urban Environment<br>
-            Chinese Academy of Sciences
-        </p>
-
-        <div class="editorial-badge">
-            <i class="fas fa-award"></i>
-            Associate Editor for Data Integrity<br>
-            <em>Journal of Ecology</em> (BES)
-        </div>
-
-        <div class="links">
-
-            <a href="mailto:amit@iue.ac.cn">
-                <i class="fas fa-envelope"></i>Email
-            </a>
-
-            <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener">
-                <i class="fab fa-researchgate"></i>ResearchGate
-            </a>
-
-            <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener">
-                <i class="fab fa-orcid"></i>ORCID
-            </a>
-
-            <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener">
-                <i class="fas fa-graduation-cap"></i>Google Scholar
-            </a>
-
-            <a href="https://github.com/aquadatapod" target="_blank" rel="noopener">
-                <i class="fab fa-github"></i>GitHub
-            </a>
-
-        </div>
-
-    </aside>
-
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-
-    <main class="main">
-        <div class="content-container">
-
-            <!-- NAVIGATION -->
-
-            <nav class="navbar">
+            <nav class="nav-links" id="navLinks">
                 <a href="index.html">Home</a>
                 <a href="research.html">Research</a>
                 <a href="publications.html">Publications</a>
                 <a href="talks.html">Talks</a>
-                <a href="news.html">News & Events</a>
+                <a href="news.html">News &amp; Events</a>
                 <a href="achievements.html" class="active">Achievements</a>
                 <a href="cv.html">CV</a>
                 <a href="life.html">Life Beyond Research</a>
             </nav>
-
-
-            <!-- PAGE INTRODUCTION -->
-
-            <h1>Achievements</h1>
-
-            <p class="intro">
-                Selected academic awards, scholarships, recognitions, and milestones
-                from my academic journey.
-            </p>
-
-
-            <!-- =========================
-                 TIMELINE LISTING
-            ========================== -->
-
-            <!-- 2026 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2026</div>
-                <div class="timeline-content">
-                    <div class="achievement-card featured">
-                        <div class="tag">Government Recognition</div>
-                        <div class="achievement-title">Recognized High-Level Talent, Xiamen Municipal Government</div>
-                        <div class="org">Xiamen Municipal Human Resources and Social Security Bureau</div>
-                        <div class="desc">Awarded official High-Level Talent status in recognition of research excellence in global change and aquatic ecology, international scientific leadership, and academic contributions at CAS.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2025 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2025</div>
-                <div class="timeline-content">
-                    <div class="achievement-card featured">
-                        <div class="tag">Competition Award</div>
-                        <div class="achievement-title">Second Prize – SUSONG BRICS Track Final Competition (Future Information Category)</div>
-                        <div class="org">
-                            <a href="https://mp.weixin.qq.com/s/UT0N3FWfFZOLodv4ZmHhKw" target="_blank" rel="noopener noreferrer">SUSONG BRICS Track Organization Committee</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2020 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2020</div>
-                <div class="timeline-content">
-                    <div class="achievement-card">
-                        <div class="achievement-title">Chinese Government Outstanding International Student</div>
-                        <div class="org">
-                            <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">Chinese Scholarship Council (CSC)</a>
-                        </div>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-title">Academic Star Award</div>
-                        <div class="org">
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>, 
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2019 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2019</div>
-                <div class="timeline-content">
-                    <div class="achievement-card">
-                        <div class="achievement-title">Best Paper Presenter</div>
-                        <div class="org">The 2nd River Basin Ecology Forum (Nanchang, China)</div>
-                    </div>
-                    <div class="achievement-card">
-                        <div class="achievement-title">Excellent International Student & Academic Star Award</div>
-                        <div class="org">
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>, 
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2018 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2018</div>
-                <div class="timeline-content">
-                    <div class="achievement-card">
-                        <div class="achievement-title">Excellent Ambassador</div>
-                        <div class="org">
-                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>, 
-                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 2017 -->
-            <div class="timeline-group">
-                <div class="timeline-year">2017</div>
-                <div class="timeline-content">
-                    <div class="achievement-card">
-                        <div class="achievement-title">MHRD (India) – CSC (China) Bilateral Scholarship Award</div>
-                        <div class="org">
-                            <a href="https://indiaai.gov.in/ministries/ministry-of-human-resource-development" target="_blank" rel="noopener noreferrer">MHRD India</a> &amp; 
-                            <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">Chinese Scholarship Council</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <!-- =========================
-                 HIGHLIGHTS
-            ========================== -->
-
-            <h2 class="section-title">Highlights</h2>
-
-            <p class="intro">
-                A few moments from my academic journey and recognitions.
-            </p>
-
-            <div class="gallery">
-                <img src="award1.jpg" alt="Academic achievement">
-                <img src="award2.jpg" alt="Academic achievement">
-                <img src="award3.jpg" alt="Academic achievement">
-                <img src="award4.jpg" alt="Academic achievement">
-            </div>
-
-
-            <!-- FOOTER -->
-
-            <footer class="footer">
-                © Amit Patil | Built with GitHub Pages
-            </footer>
-
         </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="page-wrapper">
+
+        <section class="page-hero">
+            <div class="eyebrow"><i class="fas fa-award"></i> Honors &amp; Recognition</div>
+            <h1>Achievements</h1>
+            <p>
+                Selected academic awards, scholarships, government recognitions, and milestones
+                from my academic journey across China and India.
+            </p>
+        </section>
+
+        <!-- SUMMARY STATS -->
+        <section class="stats-strip" aria-label="Achievement summary">
+            <div class="stat-card">
+                <div class="stat-value" id="statTotal">8</div>
+                <div class="stat-label">Total Honors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2026</div>
+                <div class="stat-label">Latest Recognition</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">2</div>
+                <div class="stat-label">Countries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">10 yrs</div>
+                <div class="stat-label">Span (2017–2026)</div>
+            </div>
+        </section>
+
+        <!-- FILTER & SEARCH BAR -->
+        <div class="controls-bar">
+            <div class="filter-group" role="group" aria-label="Filter by category">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="recognition">Recognition</button>
+                <button class="filter-btn" data-filter="award">Awards</button>
+                <button class="filter-btn" data-filter="scholarship">Scholarships</button>
+                <button class="filter-btn" data-filter="leadership">Leadership</button>
+            </div>
+
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search honors, year, or org...">
+            </div>
+        </div>
+
+        <!-- TIMELINE LISTING -->
+        <section class="timeline" id="timeline">
+
+            <article class="achievement-card featured" data-category="recognition">
+                <div class="year-col">
+                    <span class="year-badge">2026</span>
+                    <span class="category-pill">Recognition</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Recognized High-Level Talent, Xiamen Municipal Government</h3>
+                    <div class="org">
+                        <i class="fas fa-landmark"></i>
+                        <span>Xiamen Municipal Human Resources and Social Security Bureau</span>
+                    </div>
+                    <p class="desc">
+                        Awarded official High-Level Talent status in recognition of research excellence in global change
+                        and aquatic ecology, international scientific leadership, and academic contributions at CAS.
+                    </p>
+                </div>
+            </article>
+
+            <article class="achievement-card featured" data-category="award">
+                <div class="year-col">
+                    <span class="year-badge">2025</span>
+                    <span class="category-pill">Competition</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Second Prize – SUSONG BRICS Track Final Competition (Future Information Category)</h3>
+                    <div class="org">
+                        <i class="fas fa-trophy"></i>
+                        <a href="https://mp.weixin.qq.com/s/UT0N3FWfFZOLodv4ZmHhKw" target="_blank" rel="noopener noreferrer">
+                            SUSONG BRICS Track Organization Committee
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="recognition">
+                <div class="year-col">
+                    <span class="year-badge">2020</span>
+                    <span class="category-pill">Recognition</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Chinese Government Outstanding International Student</h3>
+                    <div class="org">
+                        <i class="fas fa-medal"></i>
+                        <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">
+                            Chinese Scholarship Council (CSC)
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="award">
+                <div class="year-col">
+                    <span class="year-badge">2020</span>
+                    <span class="category-pill">Award</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Academic Star Award</h3>
+                    <div class="org">
+                        <i class="fas fa-star"></i>
+                        <span>
+                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
+                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="award">
+                <div class="year-col">
+                    <span class="year-badge">2019</span>
+                    <span class="category-pill">Award</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Best Paper Presenter</h3>
+                    <div class="org">
+                        <i class="fas fa-microphone"></i>
+                        <span>The 2nd River Basin Ecology Forum (Nanchang, China)</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="award">
+                <div class="year-col">
+                    <span class="year-badge">2019</span>
+                    <span class="category-pill">Award</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Excellent International Student &amp; Academic Star Award</h3>
+                    <div class="org">
+                        <i class="fas fa-star"></i>
+                        <span>
+                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
+                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="leadership">
+                <div class="year-col">
+                    <span class="year-badge">2018</span>
+                    <span class="category-pill">Leadership</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>Excellent Ambassador</h3>
+                    <div class="org">
+                        <i class="fas fa-globe"></i>
+                        <span>
+                            <a href="https://ies.chd.edu.cn/en/" target="_blank" rel="noopener noreferrer">International Education School</a>,
+                            <a href="https://en.chd.edu.cn/" target="_blank" rel="noopener noreferrer">Chang'an University</a> (Xi'an, China)
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="achievement-card" data-category="scholarship">
+                <div class="year-col">
+                    <span class="year-badge">2017</span>
+                    <span class="category-pill">Scholarship</span>
+                </div>
+                <div class="achievement-body">
+                    <h3>MHRD (India) – CSC (China) Bilateral Scholarship Award</h3>
+                    <div class="org">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>
+                            <a href="https://indiaai.gov.in/ministries/ministry-of-human-resource-development" target="_blank" rel="noopener noreferrer">MHRD India</a> &amp;
+                            <a href="https://www.chinesescholarshipcouncil.com/" target="_blank" rel="noopener noreferrer">Chinese Scholarship Council</a>
+                        </span>
+                    </div>
+                </div>
+            </article>
+
+            <div class="empty-state" id="emptyState">
+                No achievements match your current filter or search.
+            </div>
+
+        </section>
+
+        <!-- HIGHLIGHTS GALLERY -->
+        <h2 class="section-heading">Highlights</h2>
+        <p class="section-sub">A few moments from my academic journey and recognitions.</p>
+
+        <section class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" data-index="0">
+                <img src="award1.jpg" alt="Academic achievement highlight 1">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="1">
+                <img src="award2.jpg" alt="Academic achievement highlight 2">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="2">
+                <img src="award3.jpg" alt="Academic achievement highlight 3">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+            <div class="gallery-item" data-index="3">
+                <img src="award4.jpg" alt="Academic achievement highlight 4">
+                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+            </div>
+        </section>
+
     </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lb-btn lb-close" id="lbClose" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
+        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+        <img id="lbImage" src="" alt="Expanded highlight">
+        <button class="lb-btn lb-next" id="lbNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <footer class="site-footer">
+        © Amit Patil · Built with GitHub Pages
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Category filter + search
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.achievement-card');
+        const emptyState = document.getElementById('emptyState');
+        let activeFilter = 'all';
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cat = card.dataset.category;
+                const text = card.textContent.toLowerCase();
+                const matchesCat = activeFilter === 'all' || cat === activeFilter;
+                const matchesSearch = text.includes(query);
+
+                if (matchesCat && matchesSearch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener('input', applyFilters);
+
+        // Lightbox gallery
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const galleryImgs = Array.from(galleryItems).map(item => item.querySelector('img'));
+        const lightbox = document.getElementById('lightbox');
+        const lbImage = document.getElementById('lbImage');
+        const lbClose = document.getElementById('lbClose');
+        const lbPrev = document.getElementById('lbPrev');
+        const lbNext = document.getElementById('lbNext');
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            lbImage.src = galleryImgs[currentIndex].src;
+            lbImage.alt = galleryImgs[currentIndex].alt;
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+        }
+
+        function showPrev() {
+            currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length;
+            openLightbox(currentIndex);
+        }
+
+        function showNext() {
+            currentIndex = (currentIndex + 1) % galleryImgs.length;
+            openLightbox(currentIndex);
+        }
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => openLightbox(Number(item.dataset.index)));
+        });
+
+        lbClose.addEventListener('click', closeLightbox);
+        lbPrev.addEventListener('click', showPrev);
+        lbNext.addEventListener('click', showNext);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'ArrowRight') showNext();
+        });
+    </script>
 
 </body>
 
