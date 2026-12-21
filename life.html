@@ -1,326 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amit Patil | Life Beyond Research</title>
 
+    <!-- Fonts: Fraunces (Editorial Display Serif) & Inter (Clean Sans-Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#163a35',
+                        forest: '#1b4332',
+                        sea: '#2d6a4f',
+                        seaDark: '#21523d',
+                        river: '#4a5d58',
+                        parchment: '#f6f7f2',
+                        mist: '#edf1e8',
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
         :root {
-            --bg-parchment: #f6f3ec;
-            --bg-surface: #ffffff;
-            --bg-tint: #edf3f0;
-            --forest: #1f3a35;
-            --slate: #2c4a4e;
-            --teal: #2a7b76;
-            --teal-soft: rgba(42, 123, 118, 0.12);
-            --ink: #24302d;
-            --muted: #5b6a66;
-            --border: rgba(31, 58, 53, 0.12);
-            --shadow-sm: 0 2px 10px rgba(31, 58, 53, 0.05);
-            --shadow-md: 0 12px 30px rgba(31, 58, 53, 0.09);
-            --radius-md: 14px;
-            --radius-lg: 18px;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
+            --ink: #163a35;
+            --sea: #2d6a4f;
+            --bg: #f6f7f2;
         }
 
         body {
-            margin: 0;
-            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
             color: var(--ink);
-            background-color: var(--bg-parchment);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Organic Topographic Contour Background */
+        .topo-bg {
+            background-color: #f4f6f1;
             background-image:
-                radial-gradient(circle at 12% 10%, rgba(42, 123, 118, 0.07), transparent 42%),
-                radial-gradient(circle at 88% 85%, rgba(44, 74, 78, 0.06), transparent 44%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40 Q45 20 90 45 T180 40 M0 90 Q50 65 100 95 T180 85 M0 140 Q40 120 90 145 T180 135' fill='none' stroke='%232a7b76' stroke-opacity='0.06' stroke-width='1.1'/%3E%3C/svg%3E");
-            line-height: 1.65;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+                radial-gradient(at 88% 12%, rgba(45, 106, 79, 0.08) 0px, transparent 52%),
+                radial-gradient(at 8% 85%, rgba(42, 157, 143, 0.06) 0px, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232d6a4f' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 180px 180px;
         }
 
-        /* =========================
-           STICKY GLASS NAVBAR
-        ========================== */
-
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(246, 243, 236, 0.86);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
+        /* Animated Nav Underline */
+        .nav-link {
+            position: relative;
         }
 
-        .nav-container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: #2d6a4f;
+            transition: width 0.25s ease;
+            border-radius: 9999px;
         }
 
-        .brand {
-            font-family: "Fraunces", serif;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--forest);
-            text-decoration: none;
-            letter-spacing: -0.02em;
-            white-space: nowrap;
-        }
-
-        .brand span {
-            color: var(--teal);
-        }
-
-        .nav-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--muted);
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 7px 12px;
-            border-radius: 999px;
-            transition: all 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--forest);
-            background: rgba(31, 58, 53, 0.06);
-        }
-
-        .nav-links a.active {
-            color: var(--bg-surface);
-            background: var(--forest);
-        }
-
-        .menu-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid var(--border);
-            color: var(--forest);
-            border-radius: 8px;
-            padding: 6px 10px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        /* =========================
-           MAIN LAYOUT
-        ========================== */
-
-        .page-wrapper {
-            flex: 1;
+        .nav-link:hover::after,
+        .nav-link.active::after {
             width: 100%;
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 48px 24px 72px;
         }
 
-        .page-hero {
-            margin-bottom: 30px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--teal);
-            margin-bottom: 10px;
-        }
-
-        .page-hero h1 {
-            font-family: "Fraunces", serif;
-            font-size: clamp(32px, 4.5vw, 46px);
-            font-weight: 600;
-            color: var(--forest);
-            margin: 0 0 14px;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-        }
-
-        .page-hero p {
-            margin: 0;
-            max-width: 780px;
-            color: var(--muted);
-            font-size: 16.5px;
-            line-height: 1.7;
-        }
-
-        /* =========================
-           YEAR FILTER PILLS
-        ========================== */
-
-        .filter-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 28px;
-        }
-
-        .filter-btn {
-            border: 1px solid var(--border);
-            background: var(--bg-surface);
-            color: var(--slate);
-            font-family: inherit;
-            font-size: 13.5px;
-            font-weight: 600;
-            padding: 7px 16px;
-            border-radius: 999px;
-            cursor: pointer;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.2s ease;
-        }
-
-        .filter-btn:hover {
-            border-color: var(--teal);
-            color: var(--forest);
-        }
-
-        .filter-btn.active {
-            background: var(--teal);
-            border-color: var(--teal);
+        /* Filter Chip Active State */
+        .filter-chip.is-active {
+            background-color: #163a35;
             color: #ffffff;
+            border-color: #163a35;
+            box-shadow: 0 4px 12px -4px rgba(22, 58, 53, 0.28);
         }
 
-        /* =========================
-           EDITORIAL STORY CARDS
-        ========================== */
-
-        .life-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-        }
-
+        /* Life Card Transitions */
         .life-card {
-            background: var(--bg-surface);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--teal);
-            border-radius: var(--radius-lg);
-            padding: 28px 32px;
-            box-shadow: var(--shadow-sm);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .life-card:hover {
             transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-            border-left-color: var(--forest);
+            box-shadow: 0 16px 32px -14px rgba(22, 58, 53, 0.13);
+            border-color: rgba(45, 106, 79, 0.36);
         }
 
         .life-card.hidden {
             display: none;
         }
 
-        .card-meta {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px 14px;
-            margin-bottom: 12px;
-        }
-
-        .life-date {
-            font-family: "Fraunces", serif;
-            font-size: 15px;
-            font-weight: 600;
-            color: var(--forest);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .life-date i {
-            color: var(--teal);
-            font-size: 13px;
-        }
-
-        .category-pill {
-            display: inline-flex;
-            align-items: center;
-            font-size: 11.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 4px 11px;
-            border-radius: 999px;
-            background: var(--teal-soft);
-            color: var(--teal);
-        }
-
-        .life-card h3 {
-            margin: 0 0 12px;
-            font-family: "Fraunces", serif;
-            font-size: clamp(21px, 2.4vw, 26px);
-            font-weight: 600;
-            color: var(--forest);
-            line-height: 1.28;
-        }
-
-        .life-card p {
-            margin: 0;
-            font-size: 15.5px;
-            color: var(--ink);
-            line-height: 1.72;
-            max-width: 920px;
-        }
-
-        /* =========================
-           PHOTO GALLERY GRID
-        ========================== */
-
-        .life-gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-            margin-top: 24px;
-        }
-
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            background: var(--bg-tint);
-            aspect-ratio: 16 / 10;
-            cursor: pointer;
-            box-shadow: var(--shadow-sm);
-        }
-
+        /* Gallery Item Hover */
         .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
             transition: transform 0.4s ease;
         }
 
@@ -329,417 +117,444 @@
         }
 
         .gallery-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(31, 58, 53, 0.52), transparent 55%);
             opacity: 0;
             transition: opacity 0.25s ease;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 14px;
-            color: #ffffff;
-            font-size: 15px;
         }
 
         .gallery-item:hover .gallery-overlay {
             opacity: 1;
         }
-
-        /* =========================
-           LIGHTBOX MODAL
-        ========================== */
-
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            background: rgba(18, 28, 26, 0.92);
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
-
-        .lightbox.open {
-            display: flex;
-        }
-
-        .lightbox-inner {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            max-width: min(92vw, 1080px);
-        }
-
-        .lightbox img {
-            max-width: min(92vw, 1080px);
-            max-height: 78vh;
-            border-radius: 10px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-            object-fit: contain;
-        }
-
-        .lightbox-caption {
-            color: rgba(246, 243, 236, 0.9);
-            font-size: 14px;
-            text-align: center;
-            margin: 0;
-        }
-
-        .lb-btn {
-            position: fixed;
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s ease;
-        }
-
-        .lb-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-        }
-
-        .lb-close {
-            top: 22px;
-            right: 22px;
-        }
-
-        .lb-prev {
-            left: 22px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .lb-next {
-            right: 22px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        .site-footer {
-            border-top: 1px solid var(--border);
-            padding: 28px 24px;
-            text-align: center;
-            color: var(--muted);
-            font-size: 13.5px;
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================== */
-
-        @media (max-width: 860px) {
-            .nav-links {
-                display: none;
-                width: 100%;
-                flex-direction: column;
-                align-items: flex-start;
-                padding-top: 10px;
-                border-top: 1px solid var(--border);
-            }
-
-            .nav-links.open {
-                display: flex;
-            }
-
-            .nav-container {
-                flex-wrap: wrap;
-            }
-
-            .menu-toggle {
-                display: inline-flex;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .page-wrapper {
-                padding: 32px 16px 56px;
-            }
-
-            .life-card {
-                padding: 22px 20px;
-            }
-
-            .life-gallery {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .lb-prev {
-                left: 12px;
-            }
-
-            .lb-next {
-                right: 12px;
-            }
-        }
     </style>
 </head>
 
-<body>
+<body class="antialiased selection:bg-emerald-100 selection:text-ink min-h-screen flex flex-col">
 
-    <!-- STICKY FROSTED-GLASS HEADER -->
-    <header class="site-header">
-        <div class="nav-container">
-            <a href="index.html" class="brand">Amit <span>Patil</span></a>
+    <!-- =========================================
+         STICKY FROSTED-GLASS TOP NAVBAR
+    ========================================== -->
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
+            <!-- Brand Mark -->
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sea transition-colors duration-200">
+                    AP
+                </span>
+                <div class="leading-tight">
+                    <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">Researcher · CAS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
+                <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
+                <a href="research.html" class="nav-link hover:text-ink transition-colors">Research</a>
+                <a href="publications.html" class="nav-link hover:text-ink transition-colors">Publications</a>
+                <a href="talks.html" class="nav-link hover:text-ink transition-colors">Talks</a>
+                <a href="news.html" class="nav-link hover:text-ink transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="nav-link hover:text-ink transition-colors">Achievements</a>
+                <a href="life.html" class="nav-link active text-ink font-semibold">Life Beyond Research</a>
+                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sea transition-colors shadow-sm">
+                    <i class="fas fa-file-lines text-[11px]"></i> CV
+                </a>
+            </nav>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-ink hover:bg-slate-100 transition-colors">
+                <i class="fas fa-bars text-base" id="menu-icon"></i>
             </button>
+        </div>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="index.html">Home</a>
-                <a href="research.html">Research</a>
-                <a href="publications.html">Publications</a>
-                <a href="talks.html">Talks</a>
-                <a href="news.html">News &amp; Events</a>
-                <a href="achievements.html">Achievements</a>
-                <a href="cv.html">CV</a>
-                <a href="life.html" class="active">Life Beyond Research</a>
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-river" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Home</a>
+                <a href="research.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Research</a>
+                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Publications</a>
+                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Talks</a>
+                <a href="news.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Achievements</a>
+                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">CV</a>
+                <a href="life.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sea font-semibold">Life Beyond Research</a>
             </nav>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="page-wrapper">
 
-        <section class="page-hero">
-            <div class="eyebrow"><i class="fas fa-compass"></i> Culture &amp; Exploration</div>
-            <h1>Life Beyond Research</h1>
-            <p>
-                Life as a researcher is also shaped by the places we visit, people we meet,
-                cultures we experience, and opportunities to explore beyond our usual academic
-                environment. I am grateful for the experiences and cultural activities that
-                have allowed me to discover different aspects of life in Xiamen and China.
-            </p>
-        </section>
+    <!-- =========================================
+         EDITORIAL PAGE HEADER
+    ========================================== -->
+    <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-3xl space-y-4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Culture &amp; Exploration</p>
+                    <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.1]">
+                        Life Beyond Research
+                    </h1>
+                    <p class="text-base sm:text-lg text-river leading-relaxed">
+                        Life as a researcher is also shaped by the places we visit, people we meet, cultures we experience, and opportunities to explore beyond our usual academic environment. I am grateful for the experiences and cultural activities that have allowed me to discover different aspects of life in Xiamen and China.
+                    </p>
+                </div>
+
+                <!-- Quick Summary Pill -->
+                <div class="flex items-center gap-4 bg-white/90 border border-emerald-900/10 rounded-2xl px-5 py-4 shadow-xs shrink-0">
+                    <div>
+                        <span id="total-count" class="block font-serif text-2xl font-semibold text-ink">3</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Stories · 2025–2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14 space-y-8">
 
         <!-- YEAR FILTER PILLS -->
-        <div class="filter-bar" role="group" aria-label="Filter entries by year">
-            <button class="filter-btn active" data-year="all">All</button>
-            <button class="filter-btn" data-year="2026">2026</button>
-            <button class="filter-btn" data-year="2025">2025</button>
-        </div>
+        <section aria-label="Filter by year" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div id="year-filters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter entries by year">
+                    <button type="button" data-year="all" class="filter-chip is-active px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold transition-all cursor-pointer">All Years</button>
+                    <button type="button" data-year="2026" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">2026</button>
+                    <button type="button" data-year="2025" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">2025</button>
+                </div>
+
+                <p id="results-status" class="text-xs font-medium text-slate-500">
+                    Showing <strong id="visible-count" class="text-ink">3</strong> of 3 stories
+                </p>
+            </div>
+        </section>
+
 
         <!-- STORY CARDS -->
-        <section class="life-stack" id="lifeStack">
+        <section class="space-y-6" id="lifeStack" aria-label="Life Beyond Research Stories">
 
             <!-- ENTRY 1: JULY 2026 -->
-            <article class="life-card" data-year="2026">
-                <div class="card-meta">
-                    <span class="life-date"><i class="far fa-calendar"></i> July 2026</span>
-                    <span class="category-pill">Nature &amp; Botany</span>
+            <article class="life-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea" data-year="2026">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">
+                            <i class="far fa-calendar text-[10px]"></i> July 2026
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Nature &amp; Botany</span>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
                 </div>
-                <h3>Exploring Xiamen Botanical Garden</h3>
-                <p>
-                    As part of a talent-oriented cultural and social programme organised by
-                    the Xiamen Municipal Bureau of Human Resources and Social Affairs, I had
-                    the opportunity to visit the Xiamen Botanical Garden. The visit offered
-                    a wonderful opportunity to explore the diversity of plants and experience
-                    the natural beauty of Xiamen. We were guided by experts who provided a
-                    bilingual tour, sharing not only fascinating information about the plants
-                    but also the history of the garden and interesting stories behind its
-                    botanical collections.
+
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-3">
+                    Exploring Xiamen Botanical Garden
+                </h3>
+
+                <p class="text-sm sm:text-[15px] text-river leading-relaxed max-w-4xl">
+                    As part of a talent-oriented cultural and social programme organised by the Xiamen Municipal Bureau of Human Resources and Social Affairs, I had the opportunity to visit the Xiamen Botanical Garden. The visit offered a wonderful opportunity to explore the diversity of plants and experience the natural beauty of Xiamen. We were guided by experts who provided a bilingual tour, sharing not only fascinating information about the plants but also the history of the garden and interesting stories behind its botanical collections.
                 </p>
 
-                <div class="life-gallery">
-                    <div class="gallery-item" data-index="0">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="0">
                         <img src="botanical-garden-2026-1.jpg"
-                             alt="Exploring Xiamen Botanical Garden"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=Xiamen+Botanical+Garden+1'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
-                    <div class="gallery-item" data-index="1">
+                            alt="Exploring Xiamen Botanical Garden"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=Xiamen+Botanical+Garden+1';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="1">
                         <img src="botanical-garden-2026-2.jpg"
-                             alt="Xiamen Botanical Garden visit"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=Xiamen+Botanical+Garden+2'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
+                            alt="Xiamen Botanical Garden visit"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=Xiamen+Botanical+Garden+2';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
                 </div>
             </article>
 
             <!-- ENTRY 2: FEBRUARY 2026 -->
-            <article class="life-card" data-year="2026">
-                <div class="card-meta">
-                    <span class="life-date"><i class="far fa-calendar"></i> February 2026</span>
-                    <span class="category-pill">Heritage &amp; Craft</span>
+            <article class="life-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70" data-year="2026">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">
+                            <i class="far fa-calendar text-[10px]"></i> February 2026
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Heritage &amp; Craft</span>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
                 </div>
-                <h3>Stone Museum, Traditional Craft and New Year Celebration</h3>
-                <p>
-                    Another cultural experience brought us to a stone museum as part of a
-                    New Year celebration programme. We explored the history and cultural
-                    significance of stone craftsmanship, learned about traditional
-                    lithography, and enjoyed a puppet performance. It was a memorable
-                    opportunity to experience local traditions and creative craftsmanship
-                    beyond the academic environment.
+
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-3">
+                    Stone Museum, Traditional Craft and New Year Celebration
+                </h3>
+
+                <p class="text-sm sm:text-[15px] text-river leading-relaxed max-w-4xl">
+                    Another cultural experience brought us to a stone museum as part of a New Year celebration programme. We explored the history and cultural significance of stone craftsmanship, learned about traditional lithography, and enjoyed a puppet performance. It was a memorable opportunity to experience local traditions and creative craftsmanship beyond the academic environment.
                 </p>
 
-                <div class="life-gallery">
-                    <div class="gallery-item" data-index="2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="2">
                         <img src="stone-museum-2026-1.jpg"
-                             alt="Stone Museum cultural visit"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=Stone+Museum+1'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
-                    <div class="gallery-item" data-index="3">
+                            alt="Stone Museum cultural visit"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=Stone+Museum+1';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="3">
                         <img src="stone-museum-2026-2.jpg"
-                             alt="Traditional craft and New Year celebration"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=Stone+Museum+2'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
+                            alt="Traditional craft and New Year celebration"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=Stone+Museum+2';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
                 </div>
             </article>
 
             <!-- ENTRY 3: SEPTEMBER 2025 -->
-            <article class="life-card" data-year="2025">
-                <div class="card-meta">
-                    <span class="life-date"><i class="far fa-calendar"></i> September 2025</span>
-                    <span class="category-pill">Culture &amp; Wellness</span>
+            <article class="life-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-8 shadow-sm border-l-4 border-l-sea/70" data-year="2025">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-parchment text-ink border border-slate-200 text-xs font-semibold">
+                            <i class="far fa-calendar text-[10px]"></i> September 2025
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">Culture &amp; Wellness</span>
+                    </div>
+                    <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
                 </div>
-                <h3>Traditional Chinese Medicine and Cultural Experience</h3>
-                <p>
-                    Through a talent programme organised by the Xiamen Municipal Bureau of
-                    Human Resources and Social Affairs, I had the opportunity to visit a
-                    Traditional Chinese Medicine hospital in Xiamen. We explored the
-                    hospital facilities, met experienced doctors, and learned about
-                    traditional approaches to healthcare. One of the highlights was a
-                    demonstration of acupuncture by a physician, followed by a hands-on
-                    cultural workshop where we learned how to make a traditional medicinal
-                    acupressure hammer using herbs, including mugwort. It was a fascinating
-                    experience combining traditional knowledge, cultural learning, and
-                    hands-on participation.
+
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-3">
+                    Traditional Chinese Medicine and Cultural Experience
+                </h3>
+
+                <p class="text-sm sm:text-[15px] text-river leading-relaxed max-w-4xl">
+                    Through a talent programme organised by the Xiamen Municipal Bureau of Human Resources and Social Affairs, I had the opportunity to visit a Traditional Chinese Medicine hospital in Xiamen. We explored the hospital facilities, met experienced doctors, and learned about traditional approaches to healthcare. One of the highlights was a demonstration of acupuncture by a physician, followed by a hands-on cultural workshop where we learned how to make a traditional medicinal acupressure hammer using herbs, including mugwort. It was a fascinating experience combining traditional knowledge, cultural learning, and hands-on participation.
                 </p>
 
-                <div class="life-gallery">
-                    <div class="gallery-item" data-index="4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="4">
                         <img src="tcm-xiamen-2025-1.jpg"
-                             alt="Traditional Chinese Medicine hospital visit"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=TCM+Experience+1'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
-                    <div class="gallery-item" data-index="5">
+                            alt="Traditional Chinese Medicine hospital visit"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=TCM+Experience+1';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
+                    <button type="button" class="gallery-item group relative rounded-xl overflow-hidden border border-slate-200/80 bg-mist aspect-[16/10] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="5">
                         <img src="tcm-xiamen-2025-2.jpg"
-                             alt="Making a traditional medicinal acupressure hammer"
-                             onerror="this.src='https://placehold.co/800x500/edf3f0/1f3a35?text=TCM+Experience+2'">
-                        <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
-                    </div>
+                            alt="Making a traditional medicinal acupressure hammer"
+                            class="w-full h-full object-cover"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x500/edf1e8/163a35?text=TCM+Experience+2';">
+                        <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
+                            <i class="fas fa-expand text-sm"></i>
+                        </div>
+                    </button>
                 </div>
             </article>
 
         </section>
 
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden rounded-2xl bg-white border border-emerald-900/10 p-10 text-center space-y-3">
+            <i class="fas fa-compass text-3xl text-slate-300"></i>
+            <h3 class="font-serif text-xl font-semibold text-ink">No stories for this year</h3>
+            <p class="text-sm text-slate-500">Try selecting a different year filter.</p>
+            <button id="resetFiltersBtn" type="button"
+                class="mt-2 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-sea transition-colors cursor-pointer">
+                Reset Filters
+            </button>
+        </div>
+
     </main>
 
-    <!-- LIGHTBOX MODAL -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lb-btn lb-close" id="lbClose" aria-label="Close lightbox"><i class="fas fa-times"></i></button>
-        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
-        <div class="lightbox-inner">
-            <img id="lbImage" src="" alt="Expanded photo">
-            <p class="lightbox-caption" id="lbCaption"></p>
+
+    <!-- =========================================
+         LIGHTBOX MODAL
+    ========================================== -->
+    <div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/90 backdrop-blur-xs p-4 sm:p-8 items-center justify-center" role="dialog" aria-modal="true" aria-hidden="true">
+        <button id="lbClose" type="button" aria-label="Close lightbox"
+            class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-xmark text-lg"></i>
+        </button>
+        <button id="lbPrev" type="button" aria-label="Previous image"
+            class="fixed left-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-chevron-left text-lg"></i>
+        </button>
+        <div class="flex flex-col items-center gap-3 max-w-[92vw]">
+            <img id="lbImage" src="" alt="Expanded photo" class="max-w-[92vw] max-h-[78vh] rounded-xl shadow-2xl object-contain">
+            <p id="lbCaption" class="text-sm text-parchment/90 text-center"></p>
         </div>
-        <button class="lb-btn lb-next" id="lbNext" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+        <button id="lbNext" type="button" aria-label="Next image"
+            class="fixed right-5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
+            <i class="fas fa-chevron-right text-lg"></i>
+        </button>
     </div>
 
-    <footer class="site-footer">
-        © Amit Patil · Built with GitHub Pages
+
+    <!-- =========================================
+         MINIMAL EDITORIAL FOOTER
+    ========================================== -->
+    <footer class="border-t border-slate-200/80 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-serif font-semibold text-ink text-lg">Amit Patil</p>
+                <p class="text-xs text-slate-500 mt-0.5">© Amit Patil · Built with GitHub Pages</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-5 text-slate-500 text-sm">
+                <a href="mailto:amit@iue.ac.cn" aria-label="Email" class="hover:text-sea transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="hover:text-sea transition-colors"><i class="fab fa-researchgate"></i></a>
+                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" aria-label="ORCID" class="hover:text-sea transition-colors"><i class="fab fa-orcid"></i></a>
+                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" class="hover:text-sea transition-colors"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-sea transition-colors"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
     </footer>
 
+
+    <!-- =========================================
+         INTERACTIVITY SCRIPT
+    ========================================== -->
     <script>
-        // Mobile navigation toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('open');
-        });
+        try {
+            // 1. Mobile Navigation Drawer Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
 
-        // Year filter pills
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const cards = document.querySelectorAll('.life-card');
+            if (menuBtn && mobileMenu && menuIcon) {
+                menuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', String(isHidden));
+                    menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
+                });
+            }
 
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const year = btn.dataset.year;
+            // 2. Sticky Header Shadow on Scroll
+            const header = document.getElementById('site-header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    header.classList.toggle('shadow-md', window.scrollY > 12);
+                }, { passive: true });
+            }
 
+            // 3. Year Filtering
+            const yearButtons = Array.from(document.querySelectorAll('#year-filters .filter-chip'));
+            const cards = Array.from(document.querySelectorAll('#lifeStack .life-card'));
+            const visibleCountEl = document.getElementById('visible-count');
+            const emptyState = document.getElementById('empty-state');
+            const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+            let selectedYear = 'all';
+
+            function applyFilters() {
+                let shown = 0;
                 cards.forEach(card => {
-                    if (year === 'all' || card.dataset.year === year) {
-                        card.classList.remove('hidden');
-                    } else {
-                        card.classList.add('hidden');
-                    }
+                    const matchesYear = selectedYear === 'all' || card.dataset.year === selectedYear;
+                    card.classList.toggle('hidden', !matchesYear);
+                    if (matchesYear) shown += 1;
+                });
+
+                if (visibleCountEl) visibleCountEl.textContent = String(shown);
+                if (emptyState) emptyState.classList.toggle('hidden', shown > 0);
+                if (resetFiltersBtn) resetFiltersBtn.classList.toggle('hidden', selectedYear === 'all');
+            }
+
+            yearButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedYear = btn.dataset.year || 'all';
+                    yearButtons.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    applyFilters();
                 });
             });
-        });
 
-        // Lightbox gallery
-        const galleryItems = document.querySelectorAll('.gallery-item');
-        const galleryImgs = Array.from(galleryItems).map(item => item.querySelector('img'));
-        const lightbox = document.getElementById('lightbox');
-        const lbImage = document.getElementById('lbImage');
-        const lbCaption = document.getElementById('lbCaption');
-        const lbClose = document.getElementById('lbClose');
-        const lbPrev = document.getElementById('lbPrev');
-        const lbNext = document.getElementById('lbNext');
-        let currentIndex = 0;
+            if (resetFiltersBtn) {
+                resetFiltersBtn.addEventListener('click', () => {
+                    selectedYear = 'all';
+                    yearButtons.forEach(b => b.classList.toggle('is-active', b.dataset.year === 'all'));
+                    applyFilters();
+                });
+            }
 
-        function openLightbox(index) {
-            currentIndex = index;
-            lbImage.src = galleryImgs[currentIndex].src;
-            lbImage.alt = galleryImgs[currentIndex].alt;
-            lbCaption.textContent = galleryImgs[currentIndex].alt;
-            lightbox.classList.add('open');
-            lightbox.setAttribute('aria-hidden', 'false');
+            // 4. Lightbox Gallery
+            const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+            const galleryImgs = galleryItems.map(item => item.querySelector('img'));
+            const lightbox = document.getElementById('lightbox');
+            const lbImage = document.getElementById('lbImage');
+            const lbCaption = document.getElementById('lbCaption');
+            const lbClose = document.getElementById('lbClose');
+            const lbPrev = document.getElementById('lbPrev');
+            const lbNext = document.getElementById('lbNext');
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                if (!lightbox || !lbImage) return;
+                currentIndex = index;
+                const img = galleryImgs[currentIndex];
+                if (!img) return;
+                lbImage.src = img.src;
+                lbImage.alt = img.alt;
+                if (lbCaption) lbCaption.textContent = img.alt || '';
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                if (!lightbox) return;
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            function showPrev() {
+                if (galleryImgs.length === 0) return;
+                currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length;
+                openLightbox(currentIndex);
+            }
+
+            function showNext() {
+                if (galleryImgs.length === 0) return;
+                currentIndex = (currentIndex + 1) % galleryImgs.length;
+                openLightbox(currentIndex);
+            }
+
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => openLightbox(Number(item.dataset.index)));
+            });
+
+            if (lbClose) lbClose.addEventListener('click', closeLightbox);
+            if (lbPrev) lbPrev.addEventListener('click', showPrev);
+            if (lbNext) lbNext.addEventListener('click', showNext);
+
+            if (lightbox) {
+                lightbox.addEventListener('click', (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+            }
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox || lightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrev();
+                if (e.key === 'ArrowRight') showNext();
+            });
+        } catch (err) {
+            console.error('Life page script error:', err);
         }
-
-        function closeLightbox() {
-            lightbox.classList.remove('open');
-            lightbox.setAttribute('aria-hidden', 'true');
-        }
-
-        function showPrev() {
-            currentIndex = (currentIndex - 1 + galleryImgs.length) % galleryImgs.length;
-            openLightbox(currentIndex);
-        }
-
-        function showNext() {
-            currentIndex = (currentIndex + 1) % galleryImgs.length;
-            openLightbox(currentIndex);
-        }
-
-        galleryItems.forEach(item => {
-            item.addEventListener('click', () => openLightbox(Number(item.dataset.index)));
-        });
-
-        lbClose.addEventListener('click', closeLightbox);
-        lbPrev.addEventListener('click', showPrev);
-        lbNext.addEventListener('click', showNext);
-
-        lightbox.addEventListener('click', (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') showPrev();
-            if (e.key === 'ArrowRight') showNext();
-        });
     </script>
 
 </body>
