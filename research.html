@@ -25,14 +25,13 @@
                         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
                     },
                     colors: {
-                        ink: '#1b3a32',
-                        forest: '#23473e',
-                        sage: '#2e7d6b',
-                        sageLight: '#3a8b77',
-                        charcoal: '#222927',
-                        stone: '#5b6662',
-                        parchment: '#f7f6f0',
-                        parchmentAlt: '#f5f4ed',
+                        ink: '#163a35',
+                        forest: '#1b4332',
+                        sea: '#2d6a4f',
+                        seaDark: '#21523d',
+                        river: '#4a5d58',
+                        parchment: '#f6f7f2',
+                        mist: '#edf1e8',
                     }
                 }
             }
@@ -41,25 +40,25 @@
 
     <style>
         :root {
-            --ink: #1b3a32;
-            --sage: #2e7d6b;
-            --bg: #f7f6f0;
+            --ink: #163a35;
+            --sea: #2d6a4f;
+            --bg: #f6f7f2;
         }
 
         body {
             background-color: var(--bg);
-            color: #222927;
+            color: var(--ink);
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
         }
 
         /* Subtle Organic Topographic Contour Background */
         .topo-bg {
-            background-color: #f5f4ed;
+            background-color: #f4f6f1;
             background-image:
-                radial-gradient(at 88% 12%, rgba(46, 125, 107, 0.08) 0px, transparent 52%),
-                radial-gradient(at 8% 85%, rgba(58, 139, 119, 0.06) 0px, transparent 48%),
-                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232e7d6b' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+                radial-gradient(at 88% 12%, rgba(45, 106, 79, 0.08) 0px, transparent 52%),
+                radial-gradient(at 8% 85%, rgba(42, 157, 143, 0.06) 0px, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232d6a4f' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
             background-size: 100% 100%, 100% 100%, 180px 180px;
         }
 
@@ -75,7 +74,7 @@
             bottom: -4px;
             width: 0;
             height: 2px;
-            background-color: #2e7d6b;
+            background-color: #2d6a4f;
             transition: width 0.25s ease;
             border-radius: 9999px;
         }
@@ -92,8 +91,8 @@
 
         .bento-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 18px 34px -14px rgba(27, 58, 50, 0.14);
-            border-color: rgba(46, 125, 107, 0.38);
+            box-shadow: 0 18px 34px -14px rgba(22, 58, 53, 0.14);
+            border-color: rgba(45, 106, 79, 0.38);
         }
 
         /* Subtle Hover for Toolkit Items */
@@ -103,7 +102,7 @@
 
         .toolkit-card:hover {
             transform: translateY(-2px);
-            border-color: rgba(46, 125, 107, 0.45);
+            border-color: rgba(45, 106, 79, 0.45);
             background-color: #ffffff;
         }
     </style>
@@ -114,19 +113,22 @@
     <!-- =========================================
          STICKY FROSTED-GLASS TOP NAVBAR
     ========================================== -->
-    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-stone-200/80 transition-shadow duration-300">
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
             <!-- Brand Mark -->
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
-                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sage transition-colors duration-200">
+                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sea transition-colors duration-200">
                     AP
                 </span>
-                <span class="font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
+                <div class="leading-tight">
+                    <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">Researcher · CAS</span>
+                </div>
             </a>
 
             <!-- Desktop Navigation Links -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone" aria-label="Primary Navigation">
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
                 <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
                 <a href="research.html" class="nav-link active text-ink font-semibold">Research</a>
                 <a href="publications.html" class="nav-link hover:text-ink transition-colors">Publications</a>
@@ -134,29 +136,29 @@
                 <a href="news.html" class="nav-link hover:text-ink transition-colors">News &amp; Events</a>
                 <a href="achievements.html" class="nav-link hover:text-ink transition-colors">Achievements</a>
                 <a href="life.html" class="nav-link hover:text-ink transition-colors">Life Beyond Research</a>
-                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sage transition-colors shadow-sm">
+                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sea transition-colors shadow-sm">
                     <i class="fas fa-file-lines text-[11px]"></i> CV
                 </a>
             </nav>
 
             <!-- Mobile Hamburger Toggle -->
             <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
-                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 text-ink hover:bg-stone-100 transition-colors">
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-ink hover:bg-slate-100 transition-colors">
                 <i class="fas fa-bars text-base" id="menu-icon"></i>
             </button>
         </div>
 
         <!-- Mobile Drawer Menu -->
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-stone-200/80 bg-white/95 backdrop-blur-md">
-            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-stone" aria-label="Mobile Navigation">
-                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Home</a>
-                <a href="research.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sage font-semibold">Research</a>
-                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Publications</a>
-                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Talks</a>
-                <a href="news.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">News &amp; Events</a>
-                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Achievements</a>
-                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">CV</a>
-                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Life Beyond Research</a>
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-river" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Home</a>
+                <a href="research.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sea font-semibold">Research</a>
+                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Publications</a>
+                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Talks</a>
+                <a href="news.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Achievements</a>
+                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">CV</a>
+                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Life Beyond Research</a>
             </nav>
         </div>
     </header>
@@ -168,11 +170,11 @@
     <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <div class="max-w-3xl space-y-4">
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Inquiry &amp; Synthesis</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Inquiry &amp; Synthesis</p>
                 <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.1]">
                     Research Focus
                 </h1>
-                <p class="text-base sm:text-lg text-stone leading-relaxed">
+                <p class="text-base sm:text-lg text-river leading-relaxed">
                     I investigate how anthropogenic stressors, emerging contaminants, and habitat structure govern species vulnerability and ecosystem functioning—bridging field observations with global macroecological synthesis.
                 </p>
             </div>
@@ -189,10 +191,10 @@
         <section class="space-y-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-4">
                 <div class="space-y-1.5">
-                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Active Directions</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Active Directions</p>
                     <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Active Research Pillars</h2>
                 </div>
-                <a href="publications.html" class="inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-ink transition-colors">
+                <a href="publications.html" class="inline-flex items-center gap-2 text-sm font-semibold text-sea hover:text-ink transition-colors">
                     Related publications <i class="fas fa-arrow-right text-xs"></i>
                 </a>
             </div>
@@ -203,17 +205,17 @@
                 <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sea">
                                 Trait-Based Ecotoxicology
                             </span>
-                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sea flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
                                 <i class="fas fa-crow"></i>
                             </div>
                         </div>
                         <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                             Microplastic Exposure &amp; Wildlife Vulnerability
                         </h3>
-                        <p class="text-stone text-[15px] leading-relaxed">
+                        <p class="text-river text-[15px] leading-relaxed">
                             Quantifying how biological traits—such as body size thresholds, trophic position, and habitat affinity—predict microplastic accumulation across avian, crustacean, and benthic taxa.
                         </p>
                     </div>
@@ -223,17 +225,17 @@
                 <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sea">
                                 Contaminant Dynamics
                             </span>
-                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sea flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
                                 <i class="fas fa-vial"></i>
                             </div>
                         </div>
                         <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                             Emerging Pollutants in Aquatic Systems
                         </h3>
-                        <p class="text-stone text-[15px] leading-relaxed">
+                        <p class="text-river text-[15px] leading-relaxed">
                             Mapping spatial hierarchies and ecological risks of psychoactive substances, pesticides, and heavy metals across river-groundwater interfaces and coastal food webs.
                         </p>
                     </div>
@@ -243,17 +245,17 @@
                 <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sea">
                                 Community &amp; Geomorphology
                             </span>
-                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sea flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
                                 <i class="fas fa-water"></i>
                             </div>
                         </div>
                         <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                             Riverine Biodiversity &amp; Mesohabitats
                         </h3>
-                        <p class="text-stone text-[15px] leading-relaxed">
+                        <p class="text-river text-[15px] leading-relaxed">
                             Evaluating how hydrological connectivity, river geomorphology, and environmental gradients structure macroinvertebrate assemblages and functional diversity.
                         </p>
                     </div>
@@ -263,17 +265,17 @@
                 <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between gap-3">
-                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sea">
                                 Macroecology
                             </span>
-                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sea flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
                                 <i class="fas fa-globe-americas"></i>
                             </div>
                         </div>
                         <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
                             Global Ecological Synthesis &amp; Sampling Bias
                         </h3>
-                        <p class="text-stone text-[15px] leading-relaxed">
+                        <p class="text-river text-[15px] leading-relaxed">
                             Integrating multi-continental datasets to uncover macroecological trends while correcting for geographic and taxonomic sampling biases in environmental research.
                         </p>
                     </div>
@@ -286,7 +288,7 @@
         <!-- SECTION 2: METHODOLOGICAL TOOLKIT (4-COLUMN RESPONSIVE GRID) -->
         <section class="space-y-8">
             <div class="space-y-1.5 border-b border-emerald-900/10 pb-4">
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Analytical Stack</p>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Analytical Stack</p>
                 <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Methodological Toolkit</h2>
             </div>
 
@@ -294,52 +296,52 @@
 
                 <!-- Tool 1 -->
                 <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sea flex items-center justify-center text-sm">
                         <i class="fas fa-project-diagram"></i>
                     </div>
                     <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
                         Phylogenetic &amp; Trait Modelling
                     </h3>
-                    <p class="text-sm text-stone leading-relaxed">
+                    <p class="text-sm text-river leading-relaxed">
                         PGLS, functional trait coding, and comparative cross-species analyses.
                     </p>
                 </div>
 
                 <!-- Tool 2 -->
                 <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sea flex items-center justify-center text-sm">
                         <i class="fas fa-sitemap"></i>
                     </div>
                     <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
                         Structural &amp; Hierarchical Models
                     </h3>
-                    <p class="text-sm text-stone leading-relaxed">
+                    <p class="text-sm text-river leading-relaxed">
                         Piecewise structural equation modelling (pSEM), mixed-effects models, and threshold detection.
                     </p>
                 </div>
 
                 <!-- Tool 3 -->
                 <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sea flex items-center justify-center text-sm">
                         <i class="fas fa-database"></i>
                     </div>
                     <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
                         Global Meta-Analysis &amp; Synthesis
                     </h3>
-                    <p class="text-sm text-stone leading-relaxed">
+                    <p class="text-sm text-river leading-relaxed">
                         Standardized data curation, sensitivity validation, and multi-scale spatial analysis.
                     </p>
                 </div>
 
                 <!-- Tool 4 -->
                 <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
-                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sea flex items-center justify-center text-sm">
                         <i class="fas fa-code"></i>
                     </div>
                     <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
                         Reproducible Data Science
                     </h3>
-                    <p class="text-sm text-stone leading-relaxed">
+                    <p class="text-sm text-river leading-relaxed">
                         Automated R workflows, data integrity verification, and multi-panel scientific visualization.
                     </p>
                 </div>
@@ -353,28 +355,19 @@
     <!-- =========================================
          MINIMAL MATCHING FOOTER
     ========================================== -->
-    <footer class="border-t border-emerald-900/10 bg-white mt-auto">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-9 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <p class="text-xs sm:text-sm text-stone text-center sm:text-left">
-                © Amit Patil | Built with GitHub Pages
-            </p>
+    <footer class="border-t border-slate-200/80 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <p class="font-serif font-semibold text-ink text-lg">Amit Patil</p>
+                <p class="text-xs text-slate-500 mt-0.5">© Amit Patil · Built with GitHub Pages</p>
+            </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-5 text-stone text-base">
-                <a href="mailto:amit@iue.ac.cn" aria-label="Email" title="Email" class="hover:text-sage transition-colors">
-                    <i class="fas fa-envelope"></i>
-                </a>
-                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate" class="hover:text-sage transition-colors">
-                    <i class="fab fa-researchgate"></i>
-                </a>
-                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID" class="hover:text-sage transition-colors">
-                    <i class="fab fa-orcid"></i>
-                </a>
-                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar" class="hover:text-sage transition-colors">
-                    <i class="fas fa-graduation-cap"></i>
-                </a>
-                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="hover:text-sage transition-colors">
-                    <i class="fab fa-github"></i>
-                </a>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-slate-500 text-sm">
+                <a href="mailto:amit@iue.ac.cn" aria-label="Email" class="hover:text-sea transition-colors"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="hover:text-sea transition-colors"><i class="fab fa-researchgate"></i></a>
+                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" aria-label="ORCID" class="hover:text-sea transition-colors"><i class="fab fa-orcid"></i></a>
+                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" class="hover:text-sea transition-colors"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-sea transition-colors"><i class="fab fa-github"></i></a>
             </div>
         </div>
     </footer>
@@ -384,27 +377,31 @@
          INTERACTIVITY SCRIPT
     ========================================== -->
     <script>
-        // Mobile Navigation Drawer Toggle
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const menuIcon = document.getElementById('menu-icon');
+        try {
+            // 1. Mobile Navigation Drawer Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
 
-        menuBtn.addEventListener('click', () => {
-            const isHidden = mobileMenu.classList.contains('hidden');
-            mobileMenu.classList.toggle('hidden');
-            menuBtn.setAttribute('aria-expanded', String(isHidden));
-            menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
-        });
-
-        // Sticky Header Shadow on Scroll
-        const header = document.getElementById('site-header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 12) {
-                header.classList.add('shadow-md');
-            } else {
-                header.classList.remove('shadow-md');
+            if (menuBtn && mobileMenu && menuIcon) {
+                menuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    menuBtn.setAttribute('aria-expanded', String(isHidden));
+                    menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
+                });
             }
-        }, { passive: true });
+
+            // 2. Sticky Header Shadow on Scroll
+            const header = document.getElementById('site-header');
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    header.classList.toggle('shadow-md', window.scrollY > 12);
+                }, { passive: true });
+            }
+        } catch (err) {
+            console.error('Research page script error:', err);
+        }
     </script>
 
 </body>
