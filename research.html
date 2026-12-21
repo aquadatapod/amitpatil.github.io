@@ -1,572 +1,411 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Amit Patil | Research</title>
 
+    <!-- Fonts: Fraunces (Editorial Display Serif) & Inter (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: '#1b3a32',
+                        forest: '#23473e',
+                        sage: '#2e7d6b',
+                        sageLight: '#3a8b77',
+                        charcoal: '#222927',
+                        stone: '#5b6662',
+                        parchment: '#f7f6f0',
+                        parchmentAlt: '#f5f4ed',
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #1a5276;
-            --accent: #1abc9c;
-            --bg: #f4f6f7;
-            --card-bg: #ffffff;
-            --text: #333333;
-            --muted: #666666;
-            --sidebar-width: 280px;
-        }
-
-        * {
-            box-sizing: border-box;
+            --ink: #1b3a32;
+            --sage: #2e7d6b;
+            --bg: #f7f6f0;
         }
 
         body {
-            font-family: "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.65;
+            background-color: var(--bg);
+            color: #222927;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            overflow-x: hidden;
         }
 
-        /* =========================
-           SIDEBAR
-        ========================== */
+        /* Subtle Organic Topographic Contour Background */
+        .topo-bg {
+            background-color: #f5f4ed;
+            background-image:
+                radial-gradient(at 88% 12%, rgba(46, 125, 107, 0.08) 0px, transparent 52%),
+                radial-gradient(at 8% 85%, rgba(58, 139, 119, 0.06) 0px, transparent 48%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%232e7d6b' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M-20 40 C 30 10, 70 70, 120 40 S 170 10, 200 40'/%3E%3Cpath d='M-20 90 C 35 60, 75 120, 125 90 S 175 60, 200 90'/%3E%3Cpath d='M-20 140 C 25 110, 65 170, 115 140 S 165 110, 200 140'/%3E%3Ccircle cx='90' cy='90' r='58' stroke-dasharray='4 6'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 100% 100%, 180px 180px;
+        }
 
-        .sidebar {
-            position: fixed;
+        /* Animated Nav Underline */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
             left: 0;
-            top: 0;
-            width: var(--sidebar-width);
-            height: 100vh;
-            overflow-y: auto;
-            background: var(--card-bg);
-            padding: 32px 22px;
-            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.06);
-            text-align: center;
-            z-index: 100;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background-color: #2e7d6b;
+            transition: width 0.25s ease;
+            border-radius: 9999px;
         }
 
-        .sidebar img {
-            width: 180px;
-            height: auto;
-            border-radius: 6px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
         }
 
-        .sidebar img:hover {
-            transform: scale(1.03);
+        /* Subtle Hover Lift for Bento Cards */
+        .bento-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
         }
 
-        .sidebar h2 {
-            margin: 5px 0 8px 0;
-            color: var(--primary);
-            font-size: 24px;
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 34px -14px rgba(27, 58, 50, 0.14);
+            border-color: rgba(46, 125, 107, 0.38);
         }
 
-        .sidebar p {
-            font-size: 14px;
-            color: var(--muted);
-            line-height: 1.5;
-            margin: 0 0 14px 0;
+        /* Subtle Hover for Toolkit Items */
+        .toolkit-card {
+            transition: transform 0.24s ease, border-color 0.24s ease, background-color 0.24s ease;
         }
 
-        .editorial-badge {
-            display: inline-block;
-            background: #eef7f6;
-            color: var(--secondary);
-            border: 1px solid #cce8e4;
-            border-radius: 6px;
-            padding: 8px 10px;
-            font-size: 12.5px;
-            line-height: 1.4;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
-
-        .editorial-badge i {
-            color: var(--accent);
-            margin-right: 5px;
-        }
-
-        .links {
-            margin-top: 10px;
-            text-align: left;
-            border-top: 1px solid #eef2f5;
-            padding-top: 14px;
-        }
-
-        .links a {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            color: var(--primary);
-            padding: 8px 10px;
-            border-radius: 6px;
-            font-size: 14.5px;
-            transition: all 0.2s ease;
-        }
-
-        .links a i {
-            margin-right: 12px;
-            width: 18px;
-            text-align: center;
-            color: var(--secondary);
-            transition: color 0.2s ease;
-        }
-
-        .links a:hover {
-            background: #f0f7f6;
-            color: var(--accent);
-            transform: translateX(4px);
-        }
-
-        .links a:hover i {
-            color: var(--accent);
-        }
-
-        /* =========================
-           MAIN CONTENT WRAPPER
-        ========================== */
-
-        .main {
-            margin-left: var(--sidebar-width);
-            padding: 36px 48px;
-            width: calc(100% - var(--sidebar-width));
-        }
-
-        .content-container {
-            max-width: 1320px;
-            margin: 0 auto;
-        }
-
-        /* =========================
-           NAVIGATION
-        ========================== */
-
-        .navbar {
-            background: var(--primary);
-            padding: 12px 18px;
-            margin-bottom: 35px;
-            border-radius: 6px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px 18px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        }
-
-        .navbar a {
-            color: #ecf0f1;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 14.5px;
-            padding: 6px 10px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .navbar a:hover,
-        .navbar a.active {
-            background: rgba(26, 188, 156, 0.18);
-            color: var(--accent);
-        }
-
-        /* =========================
-           HEADINGS
-        ========================== */
-
-        h1 {
-            margin-top: 0;
-            margin-bottom: 12px;
-            color: var(--primary);
-            font-size: 32px;
-        }
-
-        .intro {
-            font-size: 16px;
-            margin-bottom: 35px;
-            color: var(--muted);
-            max-width: 900px;
-        }
-
-        .section-title {
-            margin-top: 42px;
-            margin-bottom: 22px;
-            color: var(--secondary);
-            font-size: 23px;
-            border-bottom: 2px solid #dfe6e9;
-            padding-bottom: 8px;
-        }
-
-        /* =========================
-           ACTIVE RESEARCH PROJECTS
-        ========================== */
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 20px;
-            margin-bottom: 35px;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            padding: 24px 26px;
-            border-left: 4px solid var(--accent);
-            border-radius: 6px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-            border-left-color: var(--secondary);
-        }
-
-        .project-tag {
-            display: inline-block;
-            font-size: 11.5px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            color: var(--secondary);
-            background: #eef7f6;
-            padding: 3px 9px;
-            border-radius: 12px;
-            margin-bottom: 10px;
-        }
-
-        .project-card h3 {
-            margin: 0 0 10px 0;
-            color: var(--primary);
-            font-size: 18.5px;
-            display: flex;
-            align-items: center;
-        }
-
-        .project-card h3 i {
-            color: var(--accent);
-            margin-right: 10px;
-            font-size: 17px;
-        }
-
-        .project-card p {
-            margin: 0;
-            font-size: 14.5px;
-            color: #444;
-            line-height: 1.6;
-        }
-
-        /* =========================
-           METHODOLOGICAL TOOLKIT
-        ========================== */
-
-        .toolkit-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .toolkit-item {
-            background: var(--card-bg);
-            padding: 18px 20px;
-            border-radius: 6px;
-            border: 1px solid #e6ecee;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .toolkit-item:hover {
-            border-color: var(--accent);
+        .toolkit-card:hover {
             transform: translateY(-2px);
-        }
-
-        .toolkit-item h4 {
-            margin: 0 0 6px 0;
-            color: var(--secondary);
-            font-size: 15.5px;
-            display: flex;
-            align-items: center;
-        }
-
-        .toolkit-item h4 i {
-            color: var(--accent);
-            margin-right: 9px;
-            width: 16px;
-            text-align: center;
-        }
-
-        .toolkit-item p {
-            margin: 0;
-            font-size: 13.5px;
-            color: var(--muted);
-            line-height: 1.5;
-        }
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        .footer {
-            margin-top: 60px;
-            padding: 22px;
-            text-align: center;
-            color: #777;
-            font-size: 14px;
-            border-top: 1px solid #dfe6e9;
-        }
-
-        /* =========================
-           TABLET & MOBILE RESPONSIVE
-        ========================== */
-
-        @media (max-width: 960px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
-                padding: 28px 20px;
-            }
-
-            .sidebar img {
-                width: 150px;
-                height: auto;
-            }
-
-            .links {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 8px;
-                text-align: center;
-            }
-
-            .links a {
-                display: inline-flex;
-                padding: 6px 12px;
-                background: #f8f9fa;
-                border: 1px solid #eef2f5;
-            }
-
-            .links a:hover {
-                transform: translateY(-2px);
-            }
-
-            .main {
-                margin-left: 0;
-                width: 100%;
-                padding: 24px 20px;
-            }
-
-            .navbar {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 26px;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-card {
-                padding: 20px;
-            }
+            border-color: rgba(46, 125, 107, 0.45);
+            background-color: #ffffff;
         }
     </style>
 </head>
 
-<body>
+<body class="antialiased selection:bg-emerald-100 selection:text-ink min-h-screen flex flex-col">
 
-    <!-- =========================
-         SIDEBAR
-    ========================== -->
+    <!-- =========================================
+         STICKY FROSTED-GLASS TOP NAVBAR
+    ========================================== -->
+    <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-stone-200/80 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
-    <aside class="sidebar">
-
-        <img src="profile.png" alt="Amit Patil">
-
-        <h2>Amit Patil</h2>
-
-        <p>
-            Postdoctoral Researcher<br>
-            Institute of Urban Environment<br>
-            Chinese Academy of Sciences
-        </p>
-
-        <div class="editorial-badge">
-            <i class="fas fa-award"></i>
-            Associate Editor for Data Integrity<br>
-            <em>Journal of Ecology</em> (BES)
-        </div>
-
-        <div class="links">
-
-            <a href="mailto:amit@iue.ac.cn">
-                <i class="fas fa-envelope"></i>Email
+            <!-- Brand Mark -->
+            <a href="index.html" class="flex items-center gap-3 group shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sage transition-colors duration-200">
+                    AP
+                </span>
+                <span class="font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
             </a>
 
-            <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener">
-                <i class="fab fa-researchgate"></i>ResearchGate
-            </a>
-
-            <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener">
-                <i class="fab fa-orcid"></i>ORCID
-            </a>
-
-            <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener">
-                <i class="fas fa-graduation-cap"></i>Google Scholar
-            </a>
-
-            <a href="https://github.com/aquadatapod" target="_blank" rel="noopener">
-                <i class="fab fa-github"></i>GitHub
-            </a>
-
-        </div>
-
-    </aside>
-
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-
-    <main class="main">
-        <div class="content-container">
-
-            <!-- NAVIGATION -->
-
-            <nav class="navbar">
-                <a href="index.html">Home</a>
-                <a href="research.html" class="active">Research</a>
-                <a href="publications.html">Publications</a>
-                <a href="talks.html">Talks</a>
-                <a href="news.html">News & Events</a>
-                <a href="achievements.html">Achievements</a>
-                <a href="cv.html">CV</a>
-                <a href="life.html">Life Beyond Research</a>
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone" aria-label="Primary Navigation">
+                <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
+                <a href="research.html" class="nav-link active text-ink font-semibold">Research</a>
+                <a href="publications.html" class="nav-link hover:text-ink transition-colors">Publications</a>
+                <a href="talks.html" class="nav-link hover:text-ink transition-colors">Talks</a>
+                <a href="news.html" class="nav-link hover:text-ink transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="nav-link hover:text-ink transition-colors">Achievements</a>
+                <a href="life.html" class="nav-link hover:text-ink transition-colors">Life Beyond Research</a>
+                <a href="cv.html" class="ml-1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold tracking-wide hover:bg-sage transition-colors shadow-sm">
+                    <i class="fas fa-file-lines text-[11px]"></i> CV
+                </a>
             </nav>
 
+            <!-- Mobile Hamburger Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
+                class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-200 text-ink hover:bg-stone-100 transition-colors">
+                <i class="fas fa-bars text-base" id="menu-icon"></i>
+            </button>
+        </div>
 
-            <!-- PAGE INTRODUCTION -->
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-stone-200/80 bg-white/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-stone" aria-label="Mobile Navigation">
+                <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Home</a>
+                <a href="research.html" class="px-3 py-2.5 rounded-lg bg-emerald-50 text-sage font-semibold">Research</a>
+                <a href="publications.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Publications</a>
+                <a href="talks.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Talks</a>
+                <a href="news.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">News &amp; Events</a>
+                <a href="achievements.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Achievements</a>
+                <a href="cv.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">CV</a>
+                <a href="life.html" class="px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors">Life Beyond Research</a>
+            </nav>
+        </div>
+    </header>
 
-            <h1>Research Focus</h1>
 
-            <p class="intro">
-                I investigate how anthropogenic stressors, emerging contaminants, and habitat structure govern
-                species vulnerability and ecosystem functioning—bridging field observations with global
-                macroecological synthesis.
+    <!-- =========================================
+         COMPACT EDITORIAL PAGE HEADER
+    ========================================== -->
+    <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="max-w-3xl space-y-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Inquiry &amp; Synthesis</p>
+                <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-ink tracking-tight leading-[1.1]">
+                    Research Focus
+                </h1>
+                <p class="text-base sm:text-lg text-stone leading-relaxed">
+                    I investigate how anthropogenic stressors, emerging contaminants, and habitat structure govern species vulnerability and ecosystem functioning—bridging field observations with global macroecological synthesis.
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-18 space-y-16 sm:space-y-20">
+
+        <!-- SECTION 1: ACTIVE RESEARCH PILLARS (2x2 BENTO GRID) -->
+        <section class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-4">
+                <div class="space-y-1.5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Active Directions</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Active Research Pillars</h2>
+                </div>
+                <a href="publications.html" class="inline-flex items-center gap-2 text-sm font-semibold text-sage hover:text-ink transition-colors">
+                    Related publications <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- Pillar 1 -->
+                <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                                Trait-Based Ecotoxicology
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                                <i class="fas fa-crow"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                            Microplastic Exposure &amp; Wildlife Vulnerability
+                        </h3>
+                        <p class="text-stone text-[15px] leading-relaxed">
+                            Quantifying how biological traits—such as body size thresholds, trophic position, and habitat affinity—predict microplastic accumulation across avian, crustacean, and benthic taxa.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pillar 2 -->
+                <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                                Contaminant Dynamics
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                            Emerging Pollutants in Aquatic Systems
+                        </h3>
+                        <p class="text-stone text-[15px] leading-relaxed">
+                            Mapping spatial hierarchies and ecological risks of psychoactive substances, pesticides, and heavy metals across river-groundwater interfaces and coastal food webs.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pillar 3 -->
+                <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                                Community &amp; Geomorphology
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                                <i class="fas fa-water"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                            Riverine Biodiversity &amp; Mesohabitats
+                        </h3>
+                        <p class="text-stone text-[15px] leading-relaxed">
+                            Evaluating how hydrological connectivity, river geomorphology, and environmental gradients structure macroinvertebrate assemblages and functional diversity.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pillar 4 -->
+                <article class="bento-card bg-white rounded-2xl border border-emerald-900/10 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/70 text-[11px] font-semibold uppercase tracking-wider text-sage">
+                                Macroecology
+                            </span>
+                            <div class="w-10 h-10 rounded-xl bg-parchment text-sage flex items-center justify-center text-base border border-emerald-900/10 shrink-0">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug">
+                            Global Ecological Synthesis &amp; Sampling Bias
+                        </h3>
+                        <p class="text-stone text-[15px] leading-relaxed">
+                            Integrating multi-continental datasets to uncover macroecological trends while correcting for geographic and taxonomic sampling biases in environmental research.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: METHODOLOGICAL TOOLKIT (4-COLUMN RESPONSIVE GRID) -->
+        <section class="space-y-8">
+            <div class="space-y-1.5 border-b border-emerald-900/10 pb-4">
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sage">Analytical Stack</p>
+                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Methodological Toolkit</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+                <!-- Tool 1 -->
+                <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
+                        Phylogenetic &amp; Trait Modelling
+                    </h3>
+                    <p class="text-sm text-stone leading-relaxed">
+                        PGLS, functional trait coding, and comparative cross-species analyses.
+                    </p>
+                </div>
+
+                <!-- Tool 2 -->
+                <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
+                        Structural &amp; Hierarchical Models
+                    </h3>
+                    <p class="text-sm text-stone leading-relaxed">
+                        Piecewise structural equation modelling (pSEM), mixed-effects models, and threshold detection.
+                    </p>
+                </div>
+
+                <!-- Tool 3 -->
+                <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
+                        Global Meta-Analysis &amp; Synthesis
+                    </h3>
+                    <p class="text-sm text-stone leading-relaxed">
+                        Standardized data curation, sensitivity validation, and multi-scale spatial analysis.
+                    </p>
+                </div>
+
+                <!-- Tool 4 -->
+                <div class="toolkit-card rounded-2xl border border-emerald-900/10 bg-white/75 p-6 space-y-3">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-50 text-sage flex items-center justify-center text-sm">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-ink leading-snug">
+                        Reproducible Data Science
+                    </h3>
+                    <p class="text-sm text-stone leading-relaxed">
+                        Automated R workflows, data integrity verification, and multi-panel scientific visualization.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         MINIMAL MATCHING FOOTER
+    ========================================== -->
+    <footer class="border-t border-emerald-900/10 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-9 flex flex-col sm:flex-row items-center justify-between gap-5">
+            <p class="text-xs sm:text-sm text-stone text-center sm:text-left">
+                © Amit Patil | Built with GitHub Pages
             </p>
 
-
-            <!-- =========================
-                 ACTIVE RESEARCH PILLARS
-            ========================== -->
-
-            <h2 class="section-title">Active Research Pillars</h2>
-
-            <div class="project-grid">
-
-                <div class="project-card">
-                    <span class="project-tag">Trait-Based Ecotoxicology</span>
-                    <h3>
-                        <i class="fas fa-crow"></i>
-                        Microplastic Exposure &amp; Wildlife Vulnerability
-                    </h3>
-                    <p>
-                        Quantifying how biological traits—such as body size thresholds, trophic position, and
-                        habitat affinity—predict microplastic accumulation across avian, crustacean, and benthic taxa.
-                    </p>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-tag">Contaminant Dynamics</span>
-                    <h3>
-                        <i class="fas fa-vial"></i>
-                        Emerging Pollutants in Aquatic Systems
-                    </h3>
-                    <p>
-                        Mapping spatial hierarchies and ecological risks of psychoactive substances, pesticides,
-                        and heavy metals across river-groundwater interfaces and coastal food webs.
-                    </p>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-tag">Community &amp; Geomorphology</span>
-                    <h3>
-                        <i class="fas fa-water"></i>
-                        Riverine Biodiversity &amp; Mesohabitats
-                    </h3>
-                    <p>
-                        Evaluating how hydrological connectivity, river geomorphology, and environmental gradients
-                        structure macroinvertebrate assemblages and functional diversity.
-                    </p>
-                </div>
-
-                <div class="project-card">
-                    <span class="project-tag">Macroecology</span>
-                    <h3>
-                        <i class="fas fa-globe-americas"></i>
-                        Global Ecological Synthesis &amp; Sampling Bias
-                    </h3>
-                    <p>
-                        Integrating multi-continental datasets to uncover macroecological trends while correcting for
-                        geographic and taxonomic sampling biases in environmental research.
-                    </p>
-                </div>
-
+            <div class="flex flex-wrap items-center justify-center gap-5 text-stone text-base">
+                <a href="mailto:amit@iue.ac.cn" aria-label="Email" title="Email" class="hover:text-sage transition-colors">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener" aria-label="ResearchGate" title="ResearchGate" class="hover:text-sage transition-colors">
+                    <i class="fab fa-researchgate"></i>
+                </a>
+                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener" aria-label="ORCID" title="ORCID" class="hover:text-sage transition-colors">
+                    <i class="fab fa-orcid"></i>
+                </a>
+                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar" class="hover:text-sage transition-colors">
+                    <i class="fas fa-graduation-cap"></i>
+                </a>
+                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="hover:text-sage transition-colors">
+                    <i class="fab fa-github"></i>
+                </a>
             </div>
-
-
-            <!-- =========================
-                 METHODOLOGICAL TOOLKIT
-            ========================== -->
-
-            <h2 class="section-title">Methodological Toolkit</h2>
-
-            <div class="toolkit-grid">
-
-                <div class="toolkit-item">
-                    <h4><i class="fas fa-project-diagram"></i>Phylogenetic &amp; Trait Modelling</h4>
-                    <p>PGLS, functional trait coding, and comparative cross-species analyses.</p>
-                </div>
-
-                <div class="toolkit-item">
-                    <h4><i class="fas fa-sitemap"></i>Structural &amp; Hierarchical Models</h4>
-                    <p>Piecewise structural equation modelling (pSEM), mixed-effects models, and threshold detection.</p>
-                </div>
-
-                <div class="toolkit-item">
-                    <h4><i class="fas fa-database"></i>Global Meta-Analysis &amp; Synthesis</h4>
-                    <p>Standardized data curation, sensitivity validation, and multi-scale spatial analysis.</p>
-                </div>
-
-                <div class="toolkit-item">
-                    <h4><i class="fas fa-code"></i>Reproducible Data Science</h4>
-                    <p>Automated R workflows, data integrity verification, and multi-panel scientific visualization.</p>
-                </div>
-
-            </div>
-
-
-            <!-- FOOTER -->
-
-            <footer class="footer">
-                © Amit Patil | Built with GitHub Pages
-            </footer>
-
         </div>
-    </main>
+    </footer>
+
+
+    <!-- =========================================
+         INTERACTIVITY SCRIPT
+    ========================================== -->
+    <script>
+        // Mobile Navigation Drawer Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(isHidden));
+            menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
+        });
+
+        // Sticky Header Shadow on Scroll
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 12) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        }, { passive: true });
+    </script>
 
 </body>
 
