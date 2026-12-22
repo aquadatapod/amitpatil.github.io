@@ -120,7 +120,7 @@
                 </span>
                 <div class="leading-tight">
                     <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
-                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">MACROECOLOGY & AQUATIC ECOLOGY</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">MACROECOLOGY &amp; AQUATIC ECOLOGY</span>
                 </div>
             </a>
 
@@ -173,7 +173,7 @@
                         Talks &amp; Academic Engagement
                     </h1>
                     <p class="text-base sm:text-lg text-river leading-relaxed">
-                        A selection of invited talks, research presentations, resource-person lectures, and scholarly engagements across institutions and conferences.
+                        Invited talks, research presentations, resource-person lectures, professor assistantships, and delegate engagements across institutions and conferences.
                     </p>
                 </div>
 
@@ -194,14 +194,14 @@
     ========================================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14 space-y-8">
 
-        <!-- FILTER & SEARCH TOOLBAR -->
-        <section aria-label="Filter Talks" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-4">
+        <!-- FILTER & SORT TOOLBAR (MATCHING PUBLICATIONS.HTML) -->
+        <section aria-label="Filter and Sort Talks" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
                 <!-- Search Input -->
                 <div class="relative flex-1">
                     <i class="fas fa-magnifying-glass text-slate-400 text-sm absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input id="talk-search" type="search"
-                        placeholder="Search by topic, venue, city, or keyword..."
+                        placeholder="Search by topic, venue, city, role, or year..."
                         aria-label="Search talks"
                         class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-sea focus:bg-white transition-all">
                     <button id="clear-search" type="button" title="Clear search"
@@ -210,19 +210,33 @@
                     </button>
                 </div>
 
-                <!-- Role Filter Select -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <label for="role-filter" class="text-xs font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">
-                        Role
-                    </label>
-                    <select id="role-filter"
-                        class="px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm font-medium text-ink focus:outline-none focus:border-sea focus:bg-white transition-all cursor-pointer">
-                        <option value="all">All Roles</option>
-                        <option value="featured">Featured &amp; Invited</option>
-                        <option value="resource">Resource Person</option>
-                        <option value="assistantship">Professor Assistantship</option>
-                        <option value="delegate">Delegate &amp; Alumni</option>
-                    </select>
+                <!-- Role Filter & Sort Controls -->
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <div class="flex items-center gap-2">
+                        <label for="role-filter" class="text-xs font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+                            Role
+                        </label>
+                        <select id="role-filter"
+                            class="px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm font-medium text-ink focus:outline-none focus:border-sea focus:bg-white transition-all cursor-pointer">
+                            <option value="all">All Roles</option>
+                            <option value="invited">Invited &amp; Featured Talks</option>
+                            <option value="resource">Resource Person</option>
+                            <option value="assistantship">Professor Assistantship</option>
+                            <option value="delegate">Delegate &amp; Alumni</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <label for="sort-select" class="text-xs font-semibold uppercase tracking-wider text-slate-400 whitespace-nowrap">
+                            Sort
+                        </label>
+                        <select id="sort-select"
+                            class="px-3.5 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm font-medium text-ink focus:outline-none focus:border-sea focus:bg-white transition-all cursor-pointer">
+                            <option value="year-desc">Newest First</option>
+                            <option value="year-asc">Oldest First</option>
+                            <option value="role">By Role</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -248,242 +262,217 @@
         </section>
 
 
-        <!-- TIMELINE STREAM -->
-        <section id="talks-timeline" class="space-y-10" aria-label="Talks Timeline">
+        <!-- UNIFIED TALKS STREAM (NO YEAR SIDE RAIL, MATCHING PUBLICATIONS.HTML) -->
+        <section id="talks-list" class="space-y-4" aria-label="Talks & Academic Engagement">
 
-            <!-- 2026 -->
-            <div class="year-group grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8 items-start" data-year="2026">
-                <div class="md:sticky md:top-24 pt-1">
-                    <div class="inline-flex md:flex items-baseline gap-2 border-b-2 md:border-b-0 md:border-l-2 border-sea pb-1 md:pb-0 md:pl-4">
-                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink">2026</span>
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea"
+                data-year="2026" data-order="1" data-role="invited" data-role-rank="1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">2026</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            <i class="fas fa-microphone-lines text-[10px]"></i> Invited Talk
+                        </span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Xi'an, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5">
+                    My Days at Chang'an
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    International School, Chang'an University · Xi'an, China · 2026
+                </p>
+            </article>
 
-                <div class="space-y-4">
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea relative overflow-hidden"
-                        data-year="2026"
-                        data-role="featured"
-                        data-search="2026 invited talk my days at changan international school changan university xian china">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
-                                    <i class="fas fa-microphone-lines text-[10px]"></i> Invited Talk
-                                </span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-river">Featured</span>
-                            </div>
-                            <span class="text-xs font-medium text-slate-400">Xi'an, China</span>
-                        </div>
-                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5">
-                            My Days at Chang'an
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            International School, Chang'an University · Xi'an, China
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea relative overflow-hidden"
-                        data-year="2026"
-                        data-role="featured"
-                        data-search="2026 research talk research journey past and present institute of urban environment chinese academy of sciences xiamen china">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
-                                    <i class="fas fa-chalkboard-user text-[10px]"></i> Research Talk
-                                </span>
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-river">Featured</span>
-                            </div>
-                            <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
-                        </div>
-                        <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5">
-                            Research Journey — Past and Present
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            Institute of Urban Environment, Chinese Academy of Sciences · Xiamen, China
-                        </p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- 2020 -->
-            <div class="year-group grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8 items-start" data-year="2020">
-                <div class="md:sticky md:top-24 pt-1">
-                    <div class="inline-flex md:flex items-baseline gap-2 border-b-2 md:border-b-0 md:border-l-2 border-emerald-900/20 pb-1 md:pb-0 md:pl-4">
-                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink">2020</span>
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/15 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea"
+                data-year="2026" data-order="2" data-role="invited" data-role-rank="1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-ink text-white text-xs font-semibold">2026</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            <i class="fas fa-chalkboard-user text-[10px]"></i> Research Talk
+                        </span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Xiamen, China</span>
                 </div>
+                <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug mb-1.5">
+                    Research Journey — Past and Present
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    Institute of Urban Environment, Chinese Academy of Sciences · Xiamen, China · 2026
+                </p>
+            </article>
 
-                <div class="space-y-4">
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2020"
-                        data-role="featured"
-                        data-search="2020 marine and aquatic research challenges adventure faunal diversity oikoessence expert invitation mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
-                                    Expert Invitation
-                                </span>
-                            </div>
-                            <span class="text-xs font-medium text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Marine and Aquatic Research – Challenges, Adventure and Faunal Diversity
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            OikoEssence — Expert Invitation · Mumbai, India
-                        </p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- 2019 -->
-            <div class="year-group grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8 items-start" data-year="2019">
-                <div class="md:sticky md:top-24 pt-1">
-                    <div class="inline-flex md:flex items-baseline gap-2 border-b-2 md:border-b-0 md:border-l-2 border-emerald-900/20 pb-1 md:pb-0 md:pl-4">
-                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink">2019</span>
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 sm:p-7 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2020" data-order="3" data-role="invited" data-role-rank="1">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2020</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            Expert Invitation
+                        </span>
                     </div>
+                    <span class="text-xs font-medium text-slate-400">Mumbai, India</span>
                 </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1.5">
+                    Marine and Aquatic Research – Challenges, Adventure and Faunal Diversity
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    OikoEssence — Expert Invitation · Mumbai, India · 2020
+                </p>
+            </article>
 
-                <div class="space-y-3.5">
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="resource"
-                        data-search="2019 career opportunity abroad r j college arts science and commerce resource person mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sea">Resource Person</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Career Opportunity Abroad
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            R. J. College Arts, Science and Commerce — Resource Person · Mumbai, India
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="delegate"
-                        data-search="2019 international conference on ecology ethology and environment management b n bandodkar college delegate mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-river">Delegate</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            International Conference on Ecology, Ethology and Environment Management
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            B. N. Bandodkar College — Delegate · Mumbai, India
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="resource"
-                        data-search="2019 statistical techniques in ecology m d college of arts science and commerce resource person mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sea">Resource Person</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Statistical Techniques in Ecology
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            M.D. College of Arts, Science and Commerce — Resource Person · Mumbai, India
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="assistantship"
-                        data-search="2019 biological diversity changan university professor assistantship xian china">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-river">Professor Assistantship</span>
-                            <span class="text-xs text-slate-400">Xi'an, China</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Biological Diversity
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            Chang'an University — Professor Assistantship · Xi'an, China
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="resource"
-                        data-search="2019 avenues and scholarships for higher education in zoology d g ruparel college resource person mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sea">Resource Person</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Avenues and Scholarships for Higher Education in Zoology
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            D. G. Ruparel College — Resource Person · Mumbai, India
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="delegate"
-                        data-search="2019 zoology alumni achievers talk sathaye college invitee alumni speaker mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-river">Alumni Speaker</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Zoology Alumni Achiever's Talk
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            Sathaye College — Invitee and Alumni Speaker · Mumbai, India
-                        </p>
-                    </article>
-
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2019"
-                        data-role="resource"
-                        data-search="2019 wetland research m d college of arts science and commerce resource person mumbai india">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-sea">Resource Person</span>
-                            <span class="text-xs text-slate-400">Mumbai, India</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Wetland Research
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            M.D. College of Arts, Science and Commerce — Resource Person · Mumbai, India
-                        </p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- 2018 -->
-            <div class="year-group grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 md:gap-8 items-start" data-year="2018">
-                <div class="md:sticky md:top-24 pt-1">
-                    <div class="inline-flex md:flex items-baseline gap-2 border-b-2 md:border-b-0 md:border-l-2 border-emerald-900/20 pb-1 md:pb-0 md:pl-4">
-                        <span class="font-serif text-2xl sm:text-3xl font-semibold text-ink">2018</span>
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="4" data-role="resource" data-role-rank="2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            Resource Person
+                        </span>
                     </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
                 </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Career Opportunity Abroad
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    R. J. College Arts, Science and Commerce — Resource Person · Mumbai, India · 2019
+                </p>
+            </article>
 
-                <div class="space-y-4">
-                    <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
-                        data-year="2018"
-                        data-role="assistantship"
-                        data-search="2018 marine biodiversity ecology changan university professor assistantship xian china">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-[11px] font-semibold uppercase tracking-wider text-river">Professor Assistantship</span>
-                            <span class="text-xs text-slate-400">Xi'an, China</span>
-                        </div>
-                        <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
-                            Marine Biodiversity &amp; Ecology
-                        </h2>
-                        <p class="text-sm text-river leading-relaxed">
-                            Chang'an University — Professor Assistantship · Xi'an, China
-                        </p>
-                    </article>
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="5" data-role="delegate" data-role-rank="4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-river">
+                            Delegate
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
                 </div>
-            </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    International Conference on Ecology, Ethology and Environment Management
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    B. N. Bandodkar College — Delegate · Mumbai, India · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="6" data-role="resource" data-role-rank="2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            Resource Person
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Statistical Techniques in Ecology
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    M.D. College of Arts, Science and Commerce — Resource Person · Mumbai, India · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="7" data-role="assistantship" data-role-rank="3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/70 text-[11px] font-semibold text-sky-900">
+                            Professor Assistantship
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Xi'an, China</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Biological Diversity
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    Chang'an University — Professor Assistantship · Xi'an, China · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="8" data-role="resource" data-role-rank="2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            Resource Person
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Avenues and Scholarships for Higher Education in Zoology
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    D. G. Ruparel College — Resource Person · Mumbai, India · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="9" data-role="delegate" data-role-rank="4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-100 text-[11px] font-semibold text-river">
+                            Alumni Speaker
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Zoology Alumni Achiever's Talk
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    Sathaye College — Invitee and Alumni Speaker · Mumbai, India · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2019" data-order="10" data-role="resource" data-role-rank="2">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2019</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-semibold text-sea">
+                            Resource Person
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Mumbai, India</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Wetland Research
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    M.D. College of Arts, Science and Commerce — Resource Person · Mumbai, India · 2019
+                </p>
+            </article>
+
+            <article class="talk-card bg-white rounded-2xl border border-emerald-900/10 p-6 shadow-sm border-l-4 border-l-sea/70"
+                data-year="2018" data-order="11" data-role="assistantship" data-role-rank="3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-parchment border border-slate-200 text-xs font-semibold text-ink">2018</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-sky-50 border border-sky-200/70 text-[11px] font-semibold text-sky-900">
+                            Professor Assistantship
+                        </span>
+                    </div>
+                    <span class="text-xs text-slate-400">Xi'an, China</span>
+                </div>
+                <h2 class="font-serif text-lg sm:text-xl font-semibold text-ink leading-snug mb-1">
+                    Marine Biodiversity &amp; Ecology
+                </h2>
+                <p class="text-sm text-river leading-relaxed">
+                    Chang'an University — Professor Assistantship · Xi'an, China · 2018
+                </p>
+            </article>
 
         </section>
 
@@ -505,44 +494,139 @@
          MINIMAL EDITORIAL FOOTER
     ========================================== -->
     <footer class="border-t border-slate-200/80 bg-white mt-auto">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="text-center sm:text-left">
-                <p class="font-serif font-semibold text-ink text-lg">Amit Patil</p>
-                <p class="text-xs text-slate-500 mt-0.5">© Amit Patil · Built with GitHub Pages</p>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-5 text-slate-500 text-sm">
-                <a href="mailto:amit@iue.ac.cn" aria-label="Email" class="hover:text-sea transition-colors"><i class="fas fa-envelope"></i></a>
-                <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" class="hover:text-sea transition-colors"><i class="fab fa-researchgate"></i></a>
-                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" aria-label="ORCID" class="hover:text-sea transition-colors"><i class="fab fa-orcid"></i></a>
-                <a href="https://scholar.google.com/citations?user=wu_CuqoAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" class="hover:text-sea transition-colors"><i class="fas fa-graduation-cap"></i></a>
-                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-sea transition-colors"><i class="fab fa-github"></i></a>
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <span>© Amit Patil · Built with GitHub Pages</span>
+            <div class="flex items-center gap-5">
+                <a href="mailto:amit@iue.ac.cn" class="hover:text-ink transition-colors">Email</a>
+                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">ORCID</a>
+                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
             </div>
         </div>
     </footer>
 
-
-    <!-- =========================================
-         INTERACTIVITY SCRIPT
-    ========================================== -->
     <script>
-        try {
-            // 1. Mobile Navigation Drawer Toggle
-            const menuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', isOpen);
+                menuBtn.setAttribute('aria-expanded', String(!isOpen));
+                if (menuIcon) menuIcon.className = isOpen ? 'fas fa-bars text-base' : 'fas fa-xmark text-base';
+            });
+        }
 
-            if (menuBtn && mobileMenu && menuIcon) {
-                menuBtn.addEventListener('click', () => {
-                    const isHidden = mobileMenu.classList.contains('hidden');
-                    mobileMenu.classList.toggle('hidden');
-                    menuBtn.setAttribute('aria-expanded', String(isHidden));
-                    menuIcon.className = isHidden ? 'fas fa-xmark text-base' : 'fas fa-bars text-base';
-                });
+        // Filtering & sorting state
+        const talksList = document.getElementById('talks-list');
+        const cards = Array.from(document.querySelectorAll('#talks-list .talk-card'));
+        const yearChips = Array.from(document.querySelectorAll('#year-filters .filter-chip'));
+        const roleFilter = document.getElementById('role-filter');
+        const sortSelect = document.getElementById('sort-select');
+        const searchInput = document.getElementById('talk-search');
+        const clearSearch = document.getElementById('clear-search');
+        const resetFiltersLink = document.getElementById('reset-filters');
+        const resetFiltersBtn = document.getElementById('reset-filters-btn');
+        const visibleCountEl = document.getElementById('visible-count');
+        const totalCountEl = document.getElementById('total-count');
+        const emptyState = document.getElementById('empty-state');
+
+        if (totalCountEl) totalCountEl.textContent = String(cards.length);
+
+        let activeYear = 'all';
+
+        function applySort() {
+            const mode = sortSelect.value;
+            const sorted = [...cards].sort((a, b) => {
+                const yearA = Number(a.dataset.year) || 0;
+                const yearB = Number(b.dataset.year) || 0;
+                const orderA = Number(a.dataset.order) || 0;
+                const orderB = Number(b.dataset.order) || 0;
+                const rankA = Number(a.dataset.roleRank) || 9;
+                const rankB = Number(b.dataset.roleRank) || 9;
+
+                if (mode === 'year-asc') {
+                    return yearA - yearB || orderA - orderB;
+                }
+                if (mode === 'role') {
+                    return rankA - rankB || yearB - yearA || orderA - orderB;
+                }
+                return yearB - yearA || orderA - orderB;
+            });
+
+            sorted.forEach(card => talksList.appendChild(card));
+        }
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            const roleVal = roleFilter.value;
+
+            if (clearSearch) {
+                clearSearch.classList.toggle('hidden', query.length === 0);
             }
 
-            // 2. Sticky Header Shadow on Scroll
-            const header = document.getElementById('site-header');
-            if (header) {
-                window.addEventListener('scroll', () => {
-                    header.classList
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardYear = card.dataset.year || '';
+                const cardRole = card.dataset.role || '';
+                const text = card.textContent.toLowerCase();
+
+                const matchYear = activeYear === 'all' || cardYear === activeYear;
+                const matchRole = roleVal === 'all' || cardRole === roleVal;
+                const matchSearch = query === '' || text.includes(query);
+
+                const show = matchYear && matchRole && matchSearch;
+                card.classList.toggle('hidden', !show);
+                if (show) visibleCount++;
+            });
+
+            if (visibleCountEl) visibleCountEl.textContent = String(visibleCount);
+            if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+
+            const hasActiveFilter = activeYear !== 'all' || roleVal !== 'all' || query.length > 0;
+            if (resetFiltersLink) resetFiltersLink.classList.toggle('hidden', !hasActiveFilter);
+        }
+
+        function resetAll() {
+            activeYear = 'all';
+            yearChips.forEach(c => c.classList.toggle('is-active', c.dataset.year === 'all'));
+            roleFilter.value = 'all';
+            sortSelect.value = 'year-desc';
+            searchInput.value = '';
+            applySort();
+            applyFilters();
+        }
+
+        yearChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                activeYear = chip.dataset.year || 'all';
+                yearChips.forEach(c => c.classList.toggle('is-active', c === chip));
+                applyFilters();
+            });
+        });
+
+        roleFilter.addEventListener('change', applyFilters);
+        sortSelect.addEventListener('change', () => {
+            applySort();
+            applyFilters();
+        });
+        searchInput.addEventListener('input', applyFilters);
+
+        if (clearSearch) {
+            clearSearch.addEventListener('click', () => {
+                searchInput.value = '';
+                applyFilters();
+            });
+        }
+        if (resetFiltersLink) resetFiltersLink.addEventListener('click', resetAll);
+        if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetAll);
+
+        applySort();
+        applyFilters();
+    </script>
+
+</body>
+
+</html>
