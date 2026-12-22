@@ -103,25 +103,72 @@
             border-color: rgba(45, 106, 79, 0.36);
         }
 
-        .achievement-card.hidden {
-            display: none;
+        /* Rolling Center-Focus Reel */
+        .reel-viewport {
+            position: relative;
+            overflow: hidden;
+            padding: 28px 0 34px;
         }
 
-        /* Gallery Item Hover */
-        .gallery-item img {
-            transition: transform 0.35s ease;
+        .reel-track {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            will-change: transform;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.05);
+        .reel-slide {
+            flex: 0 0 62%;
+            max-width: 520px;
+            aspect-ratio: 4 / 3;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 58, 53, 0.12);
+            background: #ffffff;
+            transform: scale(0.84);
+            opacity: 0.62;
+            filter: saturate(0.82);
+            box-shadow: 0 8px 20px -12px rgba(22, 58, 53, 0.18);
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, box-shadow 0.45s ease;
+            cursor: pointer;
         }
 
-        .gallery-overlay {
+        @media (min-width: 640px) {
+            .reel-slide {
+                flex: 0 0 42%;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .reel-slide {
+                flex: 0 0 34%;
+            }
+        }
+
+        .reel-slide.is-center {
+            transform: scale(1.06);
+            opacity: 1;
+            filter: saturate(1);
+            border-color: rgba(45, 106, 79, 0.45);
+            box-shadow: 0 24px 48px -18px rgba(22, 58, 53, 0.34);
+            z-index: 2;
+        }
+
+        .reel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .reel-expand {
             opacity: 0;
             transition: opacity 0.25s ease;
         }
 
-        .gallery-item:hover .gallery-overlay {
+        .reel-slide.is-center:hover .reel-expand,
+        .reel-slide:hover .reel-expand {
             opacity: 1;
         }
     </style>
@@ -129,24 +176,20 @@
 
 <body class="antialiased selection:bg-emerald-100 selection:text-ink min-h-screen flex flex-col">
 
-    <!-- =========================================
-         STICKY FROSTED-GLASS TOP NAVBAR
-    ========================================== -->
+    <!-- STICKY FROSTED-GLASS TOP NAVBAR -->
     <header id="site-header" class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-shadow duration-300">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-3.5 flex items-center justify-between gap-4">
 
-            <!-- Brand Mark -->
             <a href="index.html" class="flex items-center gap-3 group shrink-0">
                 <span class="w-9 h-9 rounded-xl bg-ink text-white font-serif font-semibold text-base flex items-center justify-center shadow-sm group-hover:bg-sea transition-colors duration-200">
                     AP
                 </span>
                 <div class="leading-tight">
                     <span class="block font-serif font-semibold text-ink text-lg tracking-tight">Amit Patil</span>
-                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">MACROECOLOGY & AQUATIC ECOLOGY</span>
+                    <span class="block text-[11px] font-medium uppercase tracking-widest text-slate-500">MACROECOLOGY &amp; AQUATIC ECOLOGY</span>
                 </div>
             </a>
 
-            <!-- Desktop Navigation Links -->
             <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
                 <a href="index.html" class="nav-link hover:text-ink transition-colors">Home</a>
                 <a href="research.html" class="nav-link hover:text-ink transition-colors">Research</a>
@@ -160,14 +203,12 @@
                 </a>
             </nav>
 
-            <!-- Mobile Hamburger Toggle -->
             <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false"
                 class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 text-ink hover:bg-slate-100 transition-colors">
                 <i class="fas fa-bars text-base" id="menu-icon"></i>
             </button>
         </div>
 
-        <!-- Mobile Drawer Menu -->
         <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 bg-white/95 backdrop-blur-md">
             <nav class="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1 text-sm font-medium text-river" aria-label="Mobile Navigation">
                 <a href="index.html" class="px-3 py-2.5 rounded-lg hover:bg-mist transition-colors">Home</a>
@@ -182,10 +223,7 @@
         </div>
     </header>
 
-
-    <!-- =========================================
-         EDITORIAL PAGE HEADER
-    ========================================== -->
+    <!-- EDITORIAL PAGE HEADER -->
     <section class="topo-bg border-b border-emerald-900/10 py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -199,7 +237,6 @@
                     </p>
                 </div>
 
-                <!-- Quick Summary Pill -->
                 <div class="flex items-center gap-4 bg-white/90 border border-emerald-900/10 rounded-2xl px-5 py-4 shadow-xs shrink-0">
                     <div>
                         <span id="statTotal" class="block font-serif text-2xl font-semibold text-ink">8</span>
@@ -210,10 +247,7 @@
         </div>
     </section>
 
-
-    <!-- =========================================
-         MAIN CONTENT
-    ========================================== -->
+    <!-- MAIN CONTENT -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-14 space-y-8">
 
         <!-- SUMMARY STATS STRIP -->
@@ -237,9 +271,8 @@
         </section>
 
         <!-- FILTER & SEARCH BAR -->
-        <section aria-label="Filter Achievements" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-4">
+        <section aria-label="Filter Achievements" class="bg-white rounded-2xl border border-emerald-900/10 p-5 sm:p-6 shadow-sm space-y-3">
             <div class="flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
-                <!-- Search Input -->
                 <div class="relative flex-1">
                     <i class="fas fa-magnifying-glass text-slate-400 text-sm absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     <input id="searchInput" type="search"
@@ -248,14 +281,17 @@
                         class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-parchment border border-slate-200/90 text-sm text-ink placeholder:text-slate-400 focus:outline-none focus:border-sea focus:bg-white transition-all">
                 </div>
 
-                <!-- Category Filter Chips -->
-                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+                <div id="filterChips" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
                     <button type="button" data-filter="all" class="filter-chip is-active px-3.5 py-1.5 rounded-full border border-slate-200 text-xs font-semibold transition-all cursor-pointer">All</button>
                     <button type="button" data-filter="recognition" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Recognition</button>
                     <button type="button" data-filter="award" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Awards</button>
                     <button type="button" data-filter="scholarship" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Scholarships</button>
                     <button type="button" data-filter="leadership" class="filter-chip px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-river hover:border-sea hover:text-sea transition-all cursor-pointer">Leadership</button>
                 </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <span id="visibleStatus">Showing 8 of 8 achievements</span>
+                <button id="clearFilterLink" type="button" class="hidden font-semibold text-sea hover:text-ink cursor-pointer">Reset filters</button>
             </div>
         </section>
 
@@ -421,48 +457,69 @@
             </button>
         </div>
 
-        <!-- HIGHLIGHTS GALLERY -->
-        <section class="space-y-6">
-            <div class="space-y-1.5 border-b border-emerald-900/10 pb-4">
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Visual Archive</p>
-                <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Highlights</h2>
-                <p class="text-sm text-river">A few moments from my academic journey and recognitions.</p>
+        <!-- HIGHLIGHTS MOVING CENTER-FOCUS REEL -->
+        <section class="space-y-5" aria-label="Highlights Reel">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-emerald-900/10 pb-4">
+                <div class="space-y-1">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Visual Archive</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink tracking-tight">Highlights</h2>
+                    <p class="text-sm text-river">Auto-rolling reel with center focus · hover to pause · click to expand.</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="reelPrev" type="button" aria-label="Previous highlight"
+                        class="w-10 h-10 rounded-full bg-white border border-slate-200 text-ink hover:border-sea hover:text-sea flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fas fa-chevron-left text-xs"></i>
+                    </button>
+                    <button id="reelToggle" type="button" aria-label="Pause or play reel"
+                        class="w-10 h-10 rounded-full bg-white border border-slate-200 text-ink hover:border-sea hover:text-sea flex items-center justify-center transition-colors cursor-pointer">
+                        <i id="reelToggleIcon" class="fas fa-pause text-xs"></i>
+                    </button>
+                    <button id="reelNext" type="button" aria-label="Next highlight"
+                        class="w-10 h-10 rounded-full bg-white border border-slate-200 text-ink hover:border-sea hover:text-sea flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fas fa-chevron-right text-xs"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" id="galleryGrid">
-                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="0">
-                    <img src="award1.jpg" alt="Academic achievement highlight 1" class="w-full h-full object-cover">
-                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
-                        <i class="fas fa-expand text-sm"></i>
+            <div id="reelViewport" class="reel-viewport rounded-2xl bg-white/75 border border-emerald-900/10 shadow-sm">
+                <div id="reelTrack" class="reel-track">
+                    <div class="reel-slide" data-src="award1.jpg" data-alt="Academic achievement highlight 1">
+                        <img src="award1.jpg" alt="Academic achievement highlight 1"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/163a35/f6f7f2?text=Highlight+1';">
+                        <span class="reel-expand absolute bottom-3 right-3 w-8 h-8 rounded-full bg-ink/80 text-white text-xs flex items-center justify-center">
+                            <i class="fas fa-expand"></i>
+                        </span>
                     </div>
-                </button>
-                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="1">
-                    <img src="award2.jpg" alt="Academic achievement highlight 2" class="w-full h-full object-cover">
-                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
-                        <i class="fas fa-expand text-sm"></i>
+                    <div class="reel-slide" data-src="award2.jpg" data-alt="Academic achievement highlight 2">
+                        <img src="award2.jpg" alt="Academic achievement highlight 2"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/2d6a4f/f6f7f2?text=Highlight+2';">
+                        <span class="reel-expand absolute bottom-3 right-3 w-8 h-8 rounded-full bg-ink/80 text-white text-xs flex items-center justify-center">
+                            <i class="fas fa-expand"></i>
+                        </span>
                     </div>
-                </button>
-                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="2">
-                    <img src="award3.jpg" alt="Academic achievement highlight 3" class="w-full h-full object-cover">
-                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
-                        <i class="fas fa-expand text-sm"></i>
+                    <div class="reel-slide" data-src="award3.jpg" data-alt="Academic achievement highlight 3">
+                        <img src="award3.jpg" alt="Academic achievement highlight 3"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/4a5d58/f6f7f2?text=Highlight+3';">
+                        <span class="reel-expand absolute bottom-3 right-3 w-8 h-8 rounded-full bg-ink/80 text-white text-xs flex items-center justify-center">
+                            <i class="fas fa-expand"></i>
+                        </span>
                     </div>
-                </button>
-                <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden border border-emerald-900/10 bg-white aspect-[4/3] cursor-pointer focus:outline-none focus:ring-2 focus:ring-sea" data-index="3">
-                    <img src="award4.jpg" alt="Academic achievement highlight 4" class="w-full h-full object-cover">
-                    <div class="gallery-overlay absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent flex items-end justify-end p-3 text-white">
-                        <i class="fas fa-expand text-sm"></i>
+                    <div class="reel-slide" data-src="award4.jpg" data-alt="Academic achievement highlight 4">
+                        <img src="award4.jpg" alt="Academic achievement highlight 4"
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x600/1b4332/f6f7f2?text=Highlight+4';">
+                        <span class="reel-expand absolute bottom-3 right-3 w-8 h-8 rounded-full bg-ink/80 text-white text-xs flex items-center justify-center">
+                            <i class="fas fa-expand"></i>
+                        </span>
                     </div>
-                </button>
+                </div>
             </div>
+
+            <div id="reelDots" class="flex items-center justify-center gap-2" aria-label="Reel slide indicators"></div>
         </section>
 
     </main>
 
-
-    <!-- =========================================
-         LIGHTBOX MODAL
-    ========================================== -->
+    <!-- LIGHTBOX MODAL -->
     <div id="lightbox" class="hidden fixed inset-0 z-50 bg-ink/90 backdrop-blur-xs p-4 sm:p-8 items-center justify-center" role="dialog" aria-modal="true" aria-hidden="true">
         <button id="lbClose" type="button" aria-label="Close lightbox"
             class="fixed top-5 right-5 w-11 h-11 rounded-full bg-white/15 border border-white/25 text-white hover:bg-white/30 transition-colors flex items-center justify-center cursor-pointer">
@@ -479,9 +536,227 @@
         </button>
     </div>
 
-
-    <!-- =========================================
-         MINIMAL EDITORIAL FOOTER
-    ========================================== -->
+    <!-- FOOTER -->
     <footer class="border-t border-slate-200/80 bg-white mt-auto">
-        <div class="max-w-7xl mx-auto
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <span>© Amit Patil · Built with GitHub Pages</span>
+            <div class="flex items-center gap-5">
+                <a href="mailto:amit@iue.ac.cn" class="hover:text-ink transition-colors">Email</a>
+                <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">ORCID</a>
+                <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                const open = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', open);
+                menuBtn.setAttribute('aria-expanded', String(!open));
+                if (menuIcon) menuIcon.className = open ? 'fas fa-bars text-base' : 'fas fa-xmark text-base';
+            });
+        }
+
+        // Filtering & Search
+        const filterChips = Array.from(document.querySelectorAll('#filterChips .filter-chip'));
+        const cards = Array.from(document.querySelectorAll('#timeline .achievement-card'));
+        const searchInput = document.getElementById('searchInput');
+        const visibleStatus = document.getElementById('visibleStatus');
+        const clearFilterLink = document.getElementById('clearFilterLink');
+        const emptyState = document.getElementById('emptyState');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+        let activeCategory = 'all';
+
+        function applyFilters() {
+            const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+            let shown = 0;
+
+            cards.forEach(card => {
+                const cat = card.dataset.category || '';
+                const text = card.textContent.toLowerCase();
+                const matchCat = activeCategory === 'all' || cat === activeCategory;
+                const matchQuery = !q || text.includes(q);
+                const visible = matchCat && matchQuery;
+                card.classList.toggle('hidden', !visible);
+                if (visible) shown++;
+            });
+
+            if (visibleStatus) visibleStatus.textContent = `Showing ${shown} of ${cards.length} achievements`;
+            if (emptyState) emptyState.classList.toggle('hidden', shown > 0);
+            if (clearFilterLink) clearFilterLink.classList.toggle('hidden', activeCategory === 'all' && !q);
+        }
+
+        function resetFilters() {
+            activeCategory = 'all';
+            if (searchInput) searchInput.value = '';
+            filterChips.forEach(chip => chip.classList.toggle('is-active', chip.dataset.filter === 'all'));
+            applyFilters();
+        }
+
+        filterChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                activeCategory = chip.dataset.filter || 'all';
+                filterChips.forEach(c => c.classList.toggle('is-active', c === chip));
+                applyFilters();
+            });
+        });
+
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+        if (clearFilterLink) clearFilterLink.addEventListener('click', resetFilters);
+        if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', resetFilters);
+        applyFilters();
+
+        // Auto-Rolling Center-Focus Reel
+        const viewport = document.getElementById('reelViewport');
+        const track = document.getElementById('reelTrack');
+        const baseSlides = Array.from(track.querySelectorAll('.reel-slide'));
+        const dotsContainer = document.getElementById('reelDots');
+        const prevBtn = document.getElementById('reelPrev');
+        const nextBtn = document.getElementById('reelNext');
+        const toggleBtn = document.getElementById('reelToggle');
+        const toggleIcon = document.getElementById('reelToggleIcon');
+
+        const baseCount = baseSlides.length;
+        // Clone before & after for seamless infinite rolling
+        const preClones = baseSlides.map(s => s.cloneNode(true));
+        const postClones = baseSlides.map(s => s.cloneNode(true));
+        preClones.reverse().forEach(clone => track.insertBefore(clone, track.firstChild));
+        postClones.forEach(clone => track.appendChild(clone));
+
+        const allSlides = Array.from(track.querySelectorAll('.reel-slide'));
+        let currentIndex = baseCount;
+        let isPlaying = true;
+        let timer = null;
+
+        const dots = baseSlides.map((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.ariaLabel = `Go to highlight ${idx + 1}`;
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer';
+            dot.addEventListener('click', () => {
+                currentIndex = baseCount + idx;
+                updateReel(true);
+            });
+            dotsContainer.appendChild(dot);
+            return dot;
+        });
+
+        function updateReel(animate = true) {
+            const target = allSlides[currentIndex];
+            if (!target) return;
+
+            track.style.transition = animate ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+            const viewportCenter = viewport.clientWidth / 2;
+            const slideCenter = target.offsetLeft + target.offsetWidth / 2;
+            track.style.transform = `translateX(${viewportCenter - slideCenter}px)`;
+
+            allSlides.forEach((s, i) => s.classList.toggle('is-center', i === currentIndex));
+
+            const realIdx = ((currentIndex - baseCount) % baseCount + baseCount) % baseCount;
+            dots.forEach((d, i) => {
+                d.className = i === realIdx
+                    ? 'w-6 h-2.5 rounded-full bg-ink transition-all cursor-pointer'
+                    : 'w-2.5 h-2.5 rounded-full bg-slate-300 transition-all cursor-pointer';
+            });
+        }
+
+        function stepReel(delta) {
+            currentIndex += delta;
+            updateReel(true);
+
+            window.setTimeout(() => {
+                if (currentIndex >= baseCount * 2) {
+                    currentIndex -= baseCount;
+                    updateReel(false);
+                } else if (currentIndex < baseCount) {
+                    currentIndex += baseCount;
+                    updateReel(false);
+                }
+            }, 560);
+        }
+
+        function startTimer() {
+            stopTimer();
+            if (isPlaying) timer = window.setInterval(() => stepReel(1), 2800);
+        }
+
+        function stopTimer() {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        prevBtn.addEventListener('click', () => { stepReel(-1); startTimer(); });
+        nextBtn.addEventListener('click', () => { stepReel(1); startTimer(); });
+        toggleBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            toggleIcon.className = isPlaying ? 'fas fa-pause text-xs' : 'fas fa-play text-xs';
+            startTimer();
+        });
+
+        viewport.addEventListener('mouseenter', stopTimer);
+        viewport.addEventListener('mouseleave', startTimer);
+        window.addEventListener('resize', () => updateReel(false));
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lbImage = document.getElementById('lbImage');
+        const lbClose = document.getElementById('lbClose');
+        const lbPrev = document.getElementById('lbPrev');
+        const lbNext = document.getElementById('lbNext');
+        let lbIndex = 0;
+
+        function openLightbox(idx) {
+            lbIndex = ((idx % baseCount) + baseCount) % baseCount;
+            const slide = baseSlides[lbIndex];
+            const img = slide.querySelector('img');
+            lbImage.src = img ? (img.currentSrc || img.src) : slide.dataset.src;
+            lbImage.alt = slide.dataset.alt || '';
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            lightbox.setAttribute('aria-hidden', 'false');
+            stopTimer();
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            lightbox.setAttribute('aria-hidden', 'true');
+            startTimer();
+        }
+
+        allSlides.forEach((slide, idx) => {
+            slide.addEventListener('click', () => {
+                if (idx !== currentIndex) {
+                    currentIndex = idx;
+                    updateReel(true);
+                }
+                openLightbox(idx % baseCount);
+            });
+        });
+
+        lbClose.addEventListener('click', closeLightbox);
+        lbPrev.addEventListener('click', () => openLightbox(lbIndex - 1));
+        lbNext.addEventListener('click', () => openLightbox(lbIndex + 1));
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') openLightbox(lbIndex - 1);
+            if (e.key === 'ArrowRight') openLightbox(lbIndex + 1);
+        });
+
+        updateReel(false);
+        startTimer();
+    </script>
+
+</body>
+
+</html>
