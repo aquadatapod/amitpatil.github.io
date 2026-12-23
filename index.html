@@ -85,11 +85,11 @@
         .taxa-img {
             mix-blend-mode: multiply;
             filter: contrast(1.04);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .taxa-item:hover .taxa-img {
-            transform: translateY(-4px) scale(1.05);
+            transform: translateY(-2px) scale(1.06);
         }
 
         .bento-card {
@@ -129,14 +129,13 @@
         }
 
         .ga-rollover-cta {
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.25s ease, transform 0.25s ease;
+            opacity: 0.92;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
         .ga-window:hover .ga-rollover-cta {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(-1px);
         }
     </style>
 </head>
@@ -190,36 +189,69 @@
         </div>
     </header>
 
-    <!-- COMPACT ASYMMETRIC EDITORIAL HERO -->
+    <!-- COMPACT ASYMMETRIC EDITORIAL HERO WITH STUDY SYSTEMS BESIDE NAME & TAG -->
     <section class="hero-bg border-b border-emerald-900/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-9 sm:py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
-                <div class="lg:col-span-8 space-y-5">
-                    <div class="space-y-2.5">
-                        <h1 class="font-serif font-semibold text-4xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
-                            Amit Patil
-                        </h1>
-                        <p class="text-lg font-medium text-sea tracking-tight">
-                            Macroecologist &amp; Aquatic Ecologist
-                        </p>
-                        <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
-                            target="_blank" rel="noopener noreferrer"
-                            class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
-                            <span class="w-2 h-2 rounded-full bg-sea"></span>
-                            <span><em>Journal of Ecology</em> · British Ecological Society</span>
-                            <span class="hidden sm:inline text-slate-300">|</span>
-                            <span class="text-sea font-semibold">Data Associate Editor</span>
-                            <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
-                        </a>
+                <div class="lg:col-span-9 space-y-5">
+                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
+                        <div class="space-y-2">
+                            <h1 class="font-serif font-semibold text-4xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
+                                Amit Patil
+                            </h1>
+                            <p class="text-base sm:text-lg font-medium text-sea tracking-tight">
+                                Macroecologist &amp; Aquatic Ecologist
+                            </p>
+                            <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
+                                target="_blank" rel="noopener noreferrer"
+                                class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
+                                <span class="w-2 h-2 rounded-full bg-sea"></span>
+                                <span><em>Journal of Ecology</em> · BES</span>
+                                <span class="text-slate-300">|</span>
+                                <span class="text-sea font-semibold">Data Associate Editor</span>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
+                            </a>
+                        </div>
+
+                        <!-- Study Systems right next to Name & Editorial Tag -->
+                        <div class="bg-white/90 border border-emerald-900/10 rounded-2xl px-4 py-3 shadow-xs shrink-0">
+                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sea mb-2">Study Systems</p>
+                            <div class="grid grid-cols-4 gap-3 items-center">
+                                <div class="taxa-item flex flex-col items-center gap-1">
+                                    <img src="bird.png" alt="Avian" class="taxa-img h-9 w-auto object-contain"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-crow"></i></span>
+                                    <span class="text-[11px] font-medium text-river leading-none">Avian</span>
+                                </div>
+                                <div class="taxa-item flex flex-col items-center gap-1">
+                                    <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img h-9 w-auto object-contain"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-shrimp"></i></span>
+                                    <span class="text-[11px] font-medium text-river leading-none">Crustaceans</span>
+                                </div>
+                                <div class="taxa-item flex flex-col items-center gap-1">
+                                    <img src="coral.jpg" alt="Corals" class="taxa-img h-9 w-auto object-contain"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-water"></i></span>
+                                    <span class="text-[11px] font-medium text-river leading-none">Corals</span>
+                                </div>
+                                <div class="taxa-item flex flex-col items-center gap-1">
+                                    <img src="clam.jpg" alt="Bivalves" class="taxa-img h-9 w-auto object-contain"
+                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-shell"></i></span>
+                                    <span class="text-[11px] font-medium text-river leading-none">Bivalves</span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <p class="text-base text-river leading-relaxed max-w-2xl">
+                    <p class="text-sm sm:text-base text-river leading-relaxed max-w-3xl">
                         Postdoctoral Researcher at the <strong class="font-semibold text-ink">Institute of Urban Environment, Chinese Academy of Sciences</strong>.
                         I investigate how environmental change and emerging pollutants reshape biodiversity, species traits, and ecological functioning across aquatic and semi-aquatic ecosystems.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
                         <a href="publications.html"
                             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-sea transition-all shadow-sm">
                             Publications <i class="fas fa-arrow-right text-xs"></i>
@@ -234,7 +266,7 @@
                         </a>
                     </div>
 
-                    <div class="pt-3 border-t border-emerald-900/10 flex flex-wrap items-center gap-2.5">
+                    <div class="pt-3 border-t border-emerald-900/10 flex flex-wrap items-center gap-2">
                         <a href="mailto:amit@iue.ac.cn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/10 text-xs font-medium text-river hover:border-sea hover:text-sea transition-all">
                             <i class="fas fa-envelope text-sea"></i> Email
                         </a>
@@ -254,14 +286,14 @@
                 </div>
 
                 <!-- Compact Portrait -->
-                <div class="lg:col-span-4 flex justify-center lg:justify-end">
-                    <div class="relative w-full max-w-[250px]">
+                <div class="lg:col-span-3 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[230px]">
                         <div class="rounded-2xl overflow-hidden bg-white border border-emerald-900/10 p-1.5 portrait-frame">
                             <img src="profile.png" alt="Amit Patil — Postdoctoral Researcher"
                                 class="w-full h-auto rounded-xl object-cover block"
                                 onerror="this.onerror=null;this.src='https://placehold.co/320x380/163a35/f6f7f2?text=Amit+Patil';">
                         </div>
-                        <div class="mt-2.5 bg-white/95 border border-emerald-900/10 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2.5">
+                        <div class="mt-2 bg-white/95 border border-emerald-900/10 rounded-xl px-3 py-2 shadow-xs flex items-center gap-2">
                             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-sea flex items-center justify-center shrink-0 text-xs">
                                 <i class="fas fa-building-columns"></i>
                             </span>
@@ -307,161 +339,137 @@
             </div>
 
             <!-- Single Window -->
-            <div id="gaWindow" class="ga-window relative w-full h-[360px] sm:h-[430px] lg:h-[470px] rounded-3xl overflow-hidden border border-emerald-900/15 bg-ink shadow-md">
+            <div id="gaWindow" class="ga-window relative w-full h-[390px] sm:h-[460px] lg:h-[500px] rounded-3xl overflow-hidden border border-emerald-900/15 bg-parchment shadow-md">
 
                 <!-- 1. 2027-Patil-EP -->
-                <a href="publications.html#pub-2027-patil-ep" class="ga-slide is-active group block w-full h-full">
-                    <img src="2027-Patil-EP.JPG" alt="Graphical abstract: Microplastic Load in Birds Shaped by Habitat and Wing Morphology, Not Trophic Position"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/163a35/f6f7f2?text=2027-Patil-EP';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2027 · Environmental Pollution</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Microplastic Load in Birds Shaped by Habitat and Wing Morphology, Not Trophic Position
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <a href="publications.html#pub-2027-patil-ep" class="ga-slide is-active group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2027-Patil-EP.JPG" data-fallbacks="2027-Patil-EP.jpg,2027-Patil-EP.png"
+                            alt="Graphical abstract: Microplastic Load in Birds Shaped by Habitat and Wing Morphology, Not Trophic Position"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2027-Patil-EP');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2027 · Environmental Pollution</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Microplastic Load in Birds Shaped by Habitat and Wing Morphology, Not Trophic Position
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
 
                 <!-- 2. 2027-Melnikova-EP -->
-                <a href="publications.html#pub-2027-melnikova-ep" class="ga-slide group block w-full h-full">
-                    <img src="2027-Melnikova-EP.JPG" alt="Graphical abstract: Hierarchical Distribution and Patterns of Psychoactive Substances in Global Rivers"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/1b4332/f6f7f2?text=2027-Melnikova-EP';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2027 · Environmental Pollution</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Hierarchical Distribution and Patterns of Psychoactive Substances in Global Rivers
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <a href="publications.html#pub-2027-melnikova-ep" class="ga-slide group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2027-Melnikova-EP.JPG" data-fallbacks="2027-Melnikova-EP.jpg,2027-Melnikova-EP.png"
+                            alt="Graphical abstract: Hierarchical Distribution and Patterns of Psychoactive Substances in Global Rivers"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2027-Melnikova-EP');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2027 · Environmental Pollution</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Hierarchical Distribution and Patterns of Psychoactive Substances in Global Rivers
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
 
-                <!-- 3. 2026-Melnikova-EST -->
-                <a href="publications.html#pub-2026-melnikova-est" class="ga-slide group block w-full h-full">
-                    <img src="2026-Melnikova-EST.png" alt="Graphical abstract: Multiscale Contrasts in Occurrences and Patterns of Pesticide Contamination between River Water and Groundwater"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/2d6a4f/f6f7f2?text=2026-Melnikova-EST';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2026 · Environmental Science &amp; Technology</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Multiscale Contrasts in Occurrences and Patterns of Pesticide Contamination between River Water and Groundwater
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <!-- 3. 2026-Melnikova-EST (.png) -->
+                <a href="publications.html#pub-2026-melnikova-est" class="ga-slide group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2026-Melnikova-EST.png" data-fallbacks="2026-Melnikova-EST.JPG,2026-Melnikova-EST.jpg"
+                            alt="Graphical abstract: Multiscale Contrasts in Occurrences and Patterns of Pesticide Contamination between River Water and Groundwater"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2026-Melnikova-EST');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2026 · Environmental Science &amp; Technology</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Multiscale Contrasts in Occurrences and Patterns of Pesticide Contamination between River Water and Groundwater
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
 
                 <!-- 4. 2026-Gavas-RSMS -->
-                <a href="publications.html#pub-2026-gavas-rsms" class="ga-slide group block w-full h-full">
-                    <img src="2026-Gavas-RSMS.jpg" alt="Graphical abstract: Global research trends on heavy metal contamination in bivalve"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/21523d/f6f7f2?text=2026-Gavas-RSMS';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2026 · Regional Studies in Marine Science</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Global research trends on heavy metal contamination in bivalve
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <a href="publications.html#pub-2026-gavas-rsms" class="ga-slide group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2026-Gavas-RSMS.jpg" data-fallbacks="2026-Gavas-RSMS.JPG,2026-Gavas-RSMS.png"
+                            alt="Graphical abstract: Global research trends on heavy metal contamination in bivalve"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2026-Gavas-RSMS');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2026 · Regional Studies in Marine Science</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Global research trends on heavy metal contamination in bivalve
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
 
                 <!-- 5. 2026-Ao-WR -->
-                <a href="publications.html#pub-2026-ao-wr" class="ga-slide group block w-full h-full">
-                    <img src="2026-Ao-WR.JPG" alt="Graphical abstract: Biogeographic biases in microplastic ingestion research mask biodiversity and consumption risks across benthic invertebrates"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/4a5d58/f6f7f2?text=2026-Ao-WR';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2026 · Water Research</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Biogeographic biases in microplastic ingestion research mask biodiversity and consumption risks across benthic invertebrates
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <a href="publications.html#pub-2026-ao-wr" class="ga-slide group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2026-Ao-WR.JPG" data-fallbacks="2026-Ao-WR.jpg,2026-Ao-WR.png"
+                            alt="Graphical abstract: Biogeographic biases in microplastic ingestion research mask biodiversity and consumption risks across benthic invertebrates"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2026-Ao-WR');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2026 · Water Research</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Biogeographic biases in microplastic ingestion research mask biodiversity and consumption risks across benthic invertebrates
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
 
-                <!-- 6. 2023-Patil-E&H -->
-                <a href="publications.html#pub-2023-patil-eh" class="ga-slide group block w-full h-full">
-                    <img src="2023-Patil-E&H.JPG" alt="Graphical abstract: Understanding the effect of environment on macrobenthic invertebrate in naturally repeated mesohabitats from the warm-temperate zone river"
-                        class="w-full h-full object-cover"
-                        onerror="this.onerror=null;this.src='https://placehold.co/1280x720/163a35/f6f7f2?text=2023-Patil-E%26H';">
-                    <div class="absolute inset-0 bg-gradient-to-t from-ink/92 via-ink/45 to-transparent flex flex-col justify-end p-6 sm:p-8 text-white">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="max-w-3xl space-y-1.5">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-md bg-white/15 text-xs font-semibold">2023 · Ecology &amp; Evolution / Hydrobiology</span>
-                                <h3 class="font-serif text-lg sm:text-2xl font-semibold leading-snug">
-                                    Understanding the effect of environment on macrobenthic invertebrate in naturally repeated mesohabitats from the warm-temperate zone river
-                                </h3>
-                            </div>
-                            <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm">
-                                Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
-                            </span>
+                <!-- 6. 2023-Patil-E&H (Ecohydrology & Hydrobiology) -->
+                <a href="publications.html#pub-2023-patil-eh" class="ga-slide group flex flex-col w-full h-full">
+                    <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
+                        <img src="2023-Patil-E&H.JPG" data-fallbacks="2023-Patil-E%26H.JPG,2023-Patil-E&H.jpg,2023-Patil-E&H.png"
+                            alt="Graphical abstract: Understanding the effect of environment on macrobenthic invertebrate in naturally repeated mesohabitats from the warm-temperate zone river"
+                            class="w-full h-full object-contain p-2 sm:p-4"
+                            onerror="tryImageFallbacks(this, '2023-Patil-E&H');">
+                    </div>
+                    <div class="bg-ink/95 backdrop-blur-md border-t border-white/15 px-5 sm:px-7 py-4 text-white flex flex-wrap items-center justify-between gap-3">
+                        <div class="max-w-3xl space-y-1">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-400/20 text-emerald-200 text-[11px] font-semibold">2023 · Ecohydrology &amp; Hydrobiology</span>
+                            <h3 class="font-serif text-base sm:text-xl font-semibold leading-snug text-white">
+                                Understanding the effect of environment on macrobenthic invertebrate in naturally repeated mesohabitats from the warm-temperate zone river
+                            </h3>
                         </div>
+                        <span class="ga-rollover-cta inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-ink text-xs font-semibold shadow-sm shrink-0">
+                            Open in Publications <i class="fas fa-arrow-up-right-from-square"></i>
+                        </span>
                     </div>
                 </a>
             </div>
 
             <!-- Dots -->
             <div id="gaDots" class="flex items-center justify-center gap-2" aria-label="Graphical abstract slides"></div>
-        </div>
-    </section>
-
-    <!-- STUDY SYSTEMS STRIP -->
-    <section class="bg-parchment border-b border-slate-200/70 py-8">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-center md:text-left shrink-0">
-                    <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-sea">Focal Taxa</p>
-                    <h2 class="font-serif text-xl font-semibold text-ink">Study Systems</h2>
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 w-full md:w-auto items-end justify-items-center">
-                    <div class="taxa-item flex flex-col items-center gap-1.5">
-                        <img src="bird.png" alt="Avian and Semi-Aquatic" class="taxa-img max-h-14 w-auto" onerror="this.style.display='none';">
-                        <span class="text-xs font-medium text-river">Avian &amp; Semi-Aquatic</span>
-                    </div>
-                    <div class="taxa-item flex flex-col items-center gap-1.5">
-                        <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img max-h-14 w-auto" onerror="this.style.display='none';">
-                        <span class="text-xs font-medium text-river">Crustaceans</span>
-                    </div>
-                    <div class="taxa-item flex flex-col items-center gap-1.5">
-                        <img src="coral.jpg" alt="Coral Ecosystems" class="taxa-img max-h-14 w-auto" onerror="this.style.display='none';">
-                        <span class="text-xs font-medium text-river">Coral Ecosystems</span>
-                    </div>
-                    <div class="taxa-item flex flex-col items-center gap-1.5">
-                        <img src="clam.jpg" alt="Bivalves" class="taxa-img max-h-14 w-auto" onerror="this.style.display='none';">
-                        <span class="text-xs font-medium text-river">Bivalves</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -545,6 +553,19 @@
     </footer>
 
     <script>
+        // Extension/casing fallback for graphical abstracts
+        function tryImageFallbacks(img, label) {
+            const queue = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
+            const tried = Number(img.dataset.tried || 0);
+            if (tried < queue.length) {
+                img.dataset.tried = String(tried + 1);
+                img.src = queue[tried];
+                return;
+            }
+            img.onerror = null;
+            img.src = `https://placehold.co/1280x720/163a35/f6f7f2?text=${encodeURIComponent(label)}`;
+        }
+
         // Mobile menu
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
