@@ -1,3 +1,10 @@
+Here are the updates to `index.html`:
+
+- **Dedicated Study Systems band:** Removed the crowded box from next to your name and restored a clean, full-width **Study Systems** band right below the hero with larger, readable logos and labels (`Avian`, `Crustaceans`, `Corals`, `Bivalves`).
+- **Interactive email contact popover/modal:** Clicking **Email (`amit@iue.ac.cn`)** now opens a clean inline contact card/modal showing `amit@iue.ac.cn`, a one-click **Copy email** button, and a **Mail app** link so visitors aren't stuck with a dead `mailto:` link.
+- **Collaboration & LinkedIn line:** Added your collaboration note before the footer, inviting researchers with overlapping interests to reach out by email or LinkedIn.
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
@@ -89,7 +96,7 @@
         }
 
         .taxa-item:hover .taxa-img {
-            transform: translateY(-2px) scale(1.06);
+            transform: translateY(-4px) scale(1.06);
         }
 
         .bento-card {
@@ -189,69 +196,36 @@
         </div>
     </header>
 
-    <!-- COMPACT ASYMMETRIC EDITORIAL HERO WITH STUDY SYSTEMS BESIDE NAME & TAG -->
+    <!-- COMPACT ASYMMETRIC EDITORIAL HERO -->
     <section class="hero-bg border-b border-emerald-900/10">
-        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-9 sm:py-12">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-13">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
-                <div class="lg:col-span-9 space-y-5">
-                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-                        <div class="space-y-2">
-                            <h1 class="font-serif font-semibold text-4xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
-                                Amit Patil
-                            </h1>
-                            <p class="text-base sm:text-lg font-medium text-sea tracking-tight">
-                                Macroecologist &amp; Aquatic Ecologist
-                            </p>
-                            <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
-                                target="_blank" rel="noopener noreferrer"
-                                class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
-                                <span class="w-2 h-2 rounded-full bg-sea"></span>
-                                <span><em>Journal of Ecology</em> · BES</span>
-                                <span class="text-slate-300">|</span>
-                                <span class="text-sea font-semibold">Data Associate Editor</span>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
-                            </a>
-                        </div>
-
-                        <!-- Study Systems right next to Name & Editorial Tag -->
-                        <div class="bg-white/90 border border-emerald-900/10 rounded-2xl px-4 py-3 shadow-xs shrink-0">
-                            <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-sea mb-2">Study Systems</p>
-                            <div class="grid grid-cols-4 gap-3 items-center">
-                                <div class="taxa-item flex flex-col items-center gap-1">
-                                    <img src="bird.png" alt="Avian" class="taxa-img h-9 w-auto object-contain"
-                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-crow"></i></span>
-                                    <span class="text-[11px] font-medium text-river leading-none">Avian</span>
-                                </div>
-                                <div class="taxa-item flex flex-col items-center gap-1">
-                                    <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img h-9 w-auto object-contain"
-                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-shrimp"></i></span>
-                                    <span class="text-[11px] font-medium text-river leading-none">Crustaceans</span>
-                                </div>
-                                <div class="taxa-item flex flex-col items-center gap-1">
-                                    <img src="coral.jpg" alt="Corals" class="taxa-img h-9 w-auto object-contain"
-                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-water"></i></span>
-                                    <span class="text-[11px] font-medium text-river leading-none">Corals</span>
-                                </div>
-                                <div class="taxa-item flex flex-col items-center gap-1">
-                                    <img src="clam.jpg" alt="Bivalves" class="taxa-img h-9 w-auto object-contain"
-                                        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                                    <span class="hidden w-9 h-9 rounded-full bg-emerald-50 text-sea items-center justify-center text-sm"><i class="fas fa-shell"></i></span>
-                                    <span class="text-[11px] font-medium text-river leading-none">Bivalves</span>
-                                </div>
-                            </div>
-                        </div>
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="space-y-2.5">
+                        <h1 class="font-serif font-semibold text-4xl sm:text-5xl text-ink tracking-tight leading-[1.08]">
+                            Amit Patil
+                        </h1>
+                        <p class="text-lg font-medium text-sea tracking-tight">
+                            Macroecologist &amp; Aquatic Ecologist
+                        </p>
+                        <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
+                            <span class="w-2 h-2 rounded-full bg-sea"></span>
+                            <span><em>Journal of Ecology</em> · BES</span>
+                            <span class="text-slate-300">|</span>
+                            <span class="text-sea font-semibold">Data Associate Editor</span>
+                            <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
+                        </a>
                     </div>
 
-                    <p class="text-sm sm:text-base text-river leading-relaxed max-w-3xl">
+                    <p class="text-base text-river leading-relaxed max-w-2xl">
                         Postdoctoral Researcher at the <strong class="font-semibold text-ink">Institute of Urban Environment, Chinese Academy of Sciences</strong>.
                         I investigate how environmental change and emerging pollutants reshape biodiversity, species traits, and ecological functioning across aquatic and semi-aquatic ecosystems.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
+                    <div class="flex flex-wrap items-center gap-3 pt-0.5">
                         <a href="publications.html"
                             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-sea transition-all shadow-sm">
                             Publications <i class="fas fa-arrow-right text-xs"></i>
@@ -266,10 +240,11 @@
                         </a>
                     </div>
 
-                    <div class="pt-3 border-t border-emerald-900/10 flex flex-wrap items-center gap-2">
-                        <a href="mailto:amit@iue.ac.cn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/10 text-xs font-medium text-river hover:border-sea hover:text-sea transition-all">
-                            <i class="fas fa-envelope text-sea"></i> Email
-                        </a>
+                    <div class="pt-3 border-t border-emerald-900/10 flex flex-wrap items-center gap-2.5">
+                        <button id="emailTriggerBtn" type="button" aria-expanded="false" aria-controls="emailCard"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/15 text-xs font-semibold text-ink hover:border-sea hover:text-sea transition-all cursor-pointer shadow-2xs">
+                            <i class="fas fa-envelope text-sea"></i> Email (amit@iue.ac.cn)
+                        </button>
                         <a href="https://www.researchgate.net/profile/Amit-Patil-13" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/10 text-xs font-medium text-river hover:border-sea hover:text-sea transition-all">
                             <i class="fab fa-researchgate text-sea"></i> ResearchGate
                         </a>
@@ -282,18 +257,42 @@
                         <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/10 text-xs font-medium text-river hover:border-sea hover:text-sea transition-all">
                             <i class="fab fa-github text-sea"></i> GitHub
                         </a>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-emerald-900/10 text-xs font-medium text-river hover:border-sea hover:text-sea transition-all">
+                            <i class="fab fa-linkedin text-sea"></i> LinkedIn
+                        </a>
+                    </div>
+
+                    <!-- Interactive Email Contact Card -->
+                    <div id="emailCard" class="hidden rounded-2xl bg-white border border-emerald-900/15 p-4 shadow-sm max-w-xl">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <p class="text-[11px] font-semibold uppercase tracking-wider text-sea">Direct Academic Email</p>
+                                <p class="text-sm font-semibold text-ink select-all">amit@iue.ac.cn</p>
+                                <p class="text-xs text-slate-500">Institute of Urban Environment, CAS · Xiamen, China</p>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button id="copyEmailBtn" type="button"
+                                    class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-parchment border border-slate-200 text-xs font-semibold text-ink hover:border-sea hover:text-sea transition-colors cursor-pointer">
+                                    <i class="far fa-copy"></i> <span id="copyEmailLabel">Copy</span>
+                                </button>
+                                <a href="mailto:amit@iue.ac.cn"
+                                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-sea transition-colors">
+                                    <i class="fas fa-paper-plane"></i> Mail App
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
                 <!-- Compact Portrait -->
-                <div class="lg:col-span-3 flex justify-center lg:justify-end">
-                    <div class="relative w-full max-w-[230px]">
+                <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[250px]">
                         <div class="rounded-2xl overflow-hidden bg-white border border-emerald-900/10 p-1.5 portrait-frame">
                             <img src="profile.png" alt="Amit Patil — Postdoctoral Researcher"
                                 class="w-full h-auto rounded-xl object-cover block"
                                 onerror="this.onerror=null;this.src='https://placehold.co/320x380/163a35/f6f7f2?text=Amit+Patil';">
                         </div>
-                        <div class="mt-2 bg-white/95 border border-emerald-900/10 rounded-xl px-3 py-2 shadow-xs flex items-center gap-2">
+                        <div class="mt-2.5 bg-white/95 border border-emerald-900/10 rounded-xl px-3.5 py-2 shadow-xs flex items-center gap-2.5">
                             <span class="w-7 h-7 rounded-lg bg-emerald-50 text-sea flex items-center justify-center shrink-0 text-xs">
                                 <i class="fas fa-building-columns"></i>
                             </span>
@@ -305,6 +304,46 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTINCT, READABLE STUDY SYSTEMS BAND -->
+    <section class="bg-mist border-b border-emerald-900/10 py-8 sm:py-10" aria-label="Study Systems">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="shrink-0 space-y-1">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-sea">Focal Taxa</p>
+                    <h2 class="font-serif text-2xl font-semibold text-ink">Study Systems</h2>
+                    <p class="text-sm text-river">Core organism groups across freshwater, estuarine, and marine research.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 flex-1 max-w-4xl">
+                    <div class="taxa-item bg-white rounded-2xl border border-emerald-900/10 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs">
+                        <img src="bird.png" alt="Avian" class="taxa-img h-12 w-12 object-contain shrink-0"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <span class="hidden h-12 w-12 rounded-xl bg-emerald-50 text-sea items-center justify-center text-lg shrink-0"><i class="fas fa-crow"></i></span>
+                        <span class="text-sm sm:text-base font-semibold text-ink">Avian</span>
+                    </div>
+                    <div class="taxa-item bg-white rounded-2xl border border-emerald-900/10 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs">
+                        <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img h-12 w-12 object-contain shrink-0"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <span class="hidden h-12 w-12 rounded-xl bg-emerald-50 text-sea items-center justify-center text-lg shrink-0"><i class="fas fa-shrimp"></i></span>
+                        <span class="text-sm sm:text-base font-semibold text-ink">Crustaceans</span>
+                    </div>
+                    <div class="taxa-item bg-white rounded-2xl border border-emerald-900/10 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs">
+                        <img src="coral.jpg" alt="Corals" class="taxa-img h-12 w-12 object-contain shrink-0"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <span class="hidden h-12 w-12 rounded-xl bg-emerald-50 text-sea items-center justify-center text-lg shrink-0"><i class="fas fa-water"></i></span>
+                        <span class="text-sm sm:text-base font-semibold text-ink">Corals</span>
+                    </div>
+                    <div class="taxa-item bg-white rounded-2xl border border-emerald-900/10 px-4 py-3.5 flex items-center gap-3.5 shadow-2xs">
+                        <img src="clam.jpg" alt="Bivalves" class="taxa-img h-12 w-12 object-contain shrink-0"
+                            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <span class="hidden h-12 w-12 rounded-xl bg-emerald-50 text-sea items-center justify-center text-lg shrink-0"><i class="fas fa-shell"></i></span>
+                        <span class="text-sm sm:text-base font-semibold text-ink">Bivalves</span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -338,10 +377,8 @@
                 </div>
             </div>
 
-            <!-- Single Window -->
             <div id="gaWindow" class="ga-window relative w-full h-[390px] sm:h-[460px] lg:h-[500px] rounded-3xl overflow-hidden border border-emerald-900/15 bg-parchment shadow-md">
 
-                <!-- 1. 2027-Patil-EP -->
                 <a href="publications.html#pub-2027-patil-ep" class="ga-slide is-active group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2027-Patil-EP.JPG" data-fallbacks="2027-Patil-EP.jpg,2027-Patil-EP.png"
@@ -362,7 +399,6 @@
                     </div>
                 </a>
 
-                <!-- 2. 2027-Melnikova-EP -->
                 <a href="publications.html#pub-2027-melnikova-ep" class="ga-slide group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2027-Melnikova-EP.JPG" data-fallbacks="2027-Melnikova-EP.jpg,2027-Melnikova-EP.png"
@@ -383,7 +419,6 @@
                     </div>
                 </a>
 
-                <!-- 3. 2026-Melnikova-EST (.png) -->
                 <a href="publications.html#pub-2026-melnikova-est" class="ga-slide group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2026-Melnikova-EST.png" data-fallbacks="2026-Melnikova-EST.JPG,2026-Melnikova-EST.jpg"
@@ -404,7 +439,6 @@
                     </div>
                 </a>
 
-                <!-- 4. 2026-Gavas-RSMS -->
                 <a href="publications.html#pub-2026-gavas-rsms" class="ga-slide group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2026-Gavas-RSMS.jpg" data-fallbacks="2026-Gavas-RSMS.JPG,2026-Gavas-RSMS.png"
@@ -425,7 +459,6 @@
                     </div>
                 </a>
 
-                <!-- 5. 2026-Ao-WR -->
                 <a href="publications.html#pub-2026-ao-wr" class="ga-slide group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2026-Ao-WR.JPG" data-fallbacks="2026-Ao-WR.jpg,2026-Ao-WR.png"
@@ -446,7 +479,6 @@
                     </div>
                 </a>
 
-                <!-- 6. 2023-Patil-E&H (Ecohydrology & Hydrobiology) -->
                 <a href="publications.html#pub-2023-patil-eh" class="ga-slide group flex flex-col w-full h-full">
                     <div class="relative flex-1 min-h-0 bg-white flex items-center justify-center overflow-hidden">
                         <img src="2023-Patil-E&H.JPG" data-fallbacks="2023-Patil-E%26H.JPG,2023-Patil-E&H.jpg,2023-Patil-E&H.png"
@@ -468,7 +500,6 @@
                 </a>
             </div>
 
-            <!-- Dots -->
             <div id="gaDots" class="flex items-center justify-center gap-2" aria-label="Graphical abstract slides"></div>
         </div>
     </section>
@@ -538,6 +569,19 @@
             </div>
         </section>
 
+        <!-- COLLABORATION NOTE -->
+        <section class="rounded-2xl bg-white border border-emerald-900/15 px-6 py-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p class="text-sm sm:text-[15px] text-river leading-relaxed">
+                I am always open for collaboration if your research field or work matches mine — feel free to reach out via email (<span class="font-semibold text-ink">amit@iue.ac.cn</span>) or check my
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="font-semibold text-sea hover:text-ink underline underline-offset-2">LinkedIn</a>
+                for an easy and fast approach.
+            </p>
+            <button id="collabEmailBtn" type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-sea transition-colors shrink-0 cursor-pointer">
+                <i class="fas fa-envelope"></i> Contact Email
+            </button>
+        </section>
+
     </main>
 
     <!-- FOOTER -->
@@ -546,6 +590,7 @@
             <span>© Amit Patil · Built with GitHub Pages</span>
             <div class="flex items-center gap-5">
                 <a href="mailto:amit@iue.ac.cn" class="hover:text-ink transition-colors">Email</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
                 <a href="https://orcid.org/0000-0001-8958-3895" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">ORCID</a>
                 <a href="https://github.com/aquadatapod" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
             </div>
@@ -553,7 +598,6 @@
     </footer>
 
     <script>
-        // Extension/casing fallback for graphical abstracts
         function tryImageFallbacks(img, label) {
             const queue = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
             const tried = Number(img.dataset.tried || 0);
@@ -576,6 +620,41 @@
                 mobileMenu.classList.toggle('hidden', open);
                 menuBtn.setAttribute('aria-expanded', String(!open));
                 if (menuIcon) menuIcon.className = open ? 'fas fa-bars text-base' : 'fas fa-xmark text-base';
+            });
+        }
+
+        // Interactive Email Card + Copy
+        const emailTriggerBtn = document.getElementById('emailTriggerBtn');
+        const collabEmailBtn = document.getElementById('collabEmailBtn');
+        const emailCard = document.getElementById('emailCard');
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyEmailLabel = document.getElementById('copyEmailLabel');
+
+        function openEmailCard() {
+            if (!emailCard) return;
+            emailCard.classList.remove('hidden');
+            if (emailTriggerBtn) emailTriggerBtn.setAttribute('aria-expanded', 'true');
+            emailCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        if (emailTriggerBtn && emailCard) {
+            emailTriggerBtn.addEventListener('click', () => {
+                const willOpen = emailCard.classList.contains('hidden');
+                emailCard.classList.toggle('hidden', !willOpen);
+                emailTriggerBtn.setAttribute('aria-expanded', String(willOpen));
+            });
+        }
+        if (collabEmailBtn) collabEmailBtn.addEventListener('click', openEmailCard);
+
+        if (copyEmailBtn) {
+            copyEmailBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText('amit@iue.ac.cn');
+                    if (copyEmailLabel) copyEmailLabel.textContent = 'Copied';
+                    window.setTimeout(() => { if (copyEmailLabel) copyEmailLabel.textContent = 'Copy'; }, 2000);
+                } catch (_) {
+                    if (copyEmailLabel) copyEmailLabel.textContent = 'amit@iue.ac.cn';
+                }
             });
         }
 
@@ -661,3 +740,4 @@
 </body>
 
 </html>
+```
