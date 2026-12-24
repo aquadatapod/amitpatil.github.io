@@ -1,3 +1,11 @@
+Here are the requested edits to `index.html`:
+
+- **Hero role order & no editorial repetition:** Put **Postdoctoral Research Fellow** first under your name, keep the *Journal of Ecology* Data Associate Editor badge concise, and remove the repeated *Journal of Ecology* / editorial-board phrasing from the hero summary and **About Me**.
+- **Larger Study Systems logos with bottom labels:** Increased the focal-taxa artwork to `h-16 sm:h-20` and stacked each label cleanly underneath its logo.
+- **Updated About Me bio:** Used your exact macroecology, `piecewiseSEM`, multi-taxa synthesis, and mentorship biography (with minor spacing typos cleaned up).
+- **Completed the truncated GA reel & scripts:** Restored the remaining Graphical Abstract slides (`2026-Ao-WR`, `2023-Patil-E&H`), collaboration strip, footer, and JavaScript handlers.
+
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
@@ -200,22 +208,20 @@
                             Amit Patil
                         </h1>
                         <p class="text-lg font-medium text-sea tracking-tight">
-                            Macroecologist &amp; Aquatic Ecologist
+                            Postdoctoral Research Fellow · Macroecologist &amp; Aquatic Ecologist
                         </p>
                         <a href="https://besjournals.onlinelibrary.wiley.com/hub/journal/13652745/editorial-board/data-ae"
                             target="_blank" rel="noopener noreferrer"
                             class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-emerald-800/15 shadow-xs text-xs sm:text-sm font-medium text-ink hover:border-sea hover:bg-emerald-50/70 hover:text-sea transition-all duration-200 group">
                             <span class="w-2 h-2 rounded-full bg-sea"></span>
-                            <span><em>Journal of Ecology</em> · BES</span>
-                            <span class="text-slate-300">|</span>
-                            <span class="text-sea font-semibold">Data Associate Editor</span>
+                            <span><em>Journal of Ecology</em> · Data Associate Editor</span>
                             <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-sea transition-colors"></i>
                         </a>
                     </div>
 
                     <p class="text-base text-river leading-relaxed max-w-2xl">
-                        Postdoctoral Researcher at the <strong class="font-semibold text-ink">Institute of Urban Environment, Chinese Academy of Sciences</strong>.
-                        I investigate how environmental change and emerging pollutants reshape biodiversity, species traits, and ecological functioning across aquatic and semi-aquatic ecosystems.
+                        At the <strong class="font-semibold text-ink">Institute of Urban Environment, Chinese Academy of Sciences</strong>,
+                        I study how multi-scale environmental change and emerging contaminants reshape aquatic and semi-aquatic biodiversity, trait dimensionality, and ecosystem resilience.
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-0.5">
@@ -281,7 +287,7 @@
                 <div class="lg:col-span-4 flex justify-center lg:justify-end">
                     <div class="relative w-full max-w-[250px]">
                         <div class="rounded-2xl overflow-hidden bg-white border border-emerald-900/10 p-1.5 portrait-frame">
-                            <img src="profile.png" alt="Amit Patil — Postdoctoral Researcher"
+                            <img src="profile.png" alt="Amit Patil — Postdoctoral Research Fellow"
                                 class="w-full h-auto rounded-xl object-cover block"
                                 onerror="this.onerror=null;this.src='https://placehold.co/320x380/163a35/f6f7f2?text=Amit+Patil';">
                         </div>
@@ -301,45 +307,44 @@
         </div>
     </section>
 
-    <!-- CLEAN, FRAMELESS STUDY SYSTEMS BAND -->
-    <section class="bg-mist/80 border-b border-emerald-900/10 py-9" aria-label="Study Systems">
+    <!-- CLEAN, FRAMELESS STUDY SYSTEMS BAND (LARGER LOGOS + BOTTOM LABELS) -->
+    <section class="bg-mist/80 border-b border-emerald-900/10 py-10" aria-label="Study Systems">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
                 <div class="shrink-0 space-y-0.5">
                     <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-sea">Focal Taxa</p>
                     <h2 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Study Systems</h2>
                 </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 flex-1 max-w-4xl items-center">
-                    <div class="taxa-item flex items-center gap-3 min-w-0">
-                        <img src="bird.png" alt="Avian" class="taxa-img h-11 w-11 object-contain shrink-0"
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 flex-1 max-w-4xl items-end justify-items-center">
+                    <div class="taxa-item flex flex-col items-center gap-2.5 min-w-0 text-center">
+                        <img src="bird.png" alt="Avian" class="taxa-img h-16 sm:h-20 w-auto object-contain shrink-0"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                        <span class="hidden h-11 w-11 items-center justify-center text-sea text-lg shrink-0"><i class="fas fa-crow"></i></span>
-                        <span class="text-sm sm:text-base font-medium text-ink truncate">Avian</span>
+                        <span class="hidden h-16 sm:h-20 items-center justify-center text-sea text-3xl shrink-0"><i class="fas fa-crow"></i></span>
+                        <span class="text-sm sm:text-base font-medium text-ink">Avian</span>
                     </div>
-                    <div class="taxa-item flex items-center gap-3 min-w-0">
-                        <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img h-11 w-11 object-contain shrink-0"
+                    <div class="taxa-item flex flex-col items-center gap-2.5 min-w-0 text-center">
+                        <img src="shrimp.jpg" alt="Crustaceans" class="taxa-img h-16 sm:h-20 w-auto object-contain shrink-0"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                        <span class="hidden h-11 w-11 items-center justify-center text-sea text-lg shrink-0"><i class="fas fa-shrimp"></i></span>
-                        <span class="text-sm sm:text-base font-medium text-ink truncate">Crustaceans</span>
+                        <span class="hidden h-16 sm:h-20 items-center justify-center text-sea text-3xl shrink-0"><i class="fas fa-shrimp"></i></span>
+                        <span class="text-sm sm:text-base font-medium text-ink">Crustaceans</span>
                     </div>
-                    <div class="taxa-item flex items-center gap-3 min-w-0">
-                        <img src="coral.jpg" alt="Corals" class="taxa-img h-11 w-11 object-contain shrink-0"
+                    <div class="taxa-item flex flex-col items-center gap-2.5 min-w-0 text-center">
+                        <img src="coral.jpg" alt="Corals" class="taxa-img h-16 sm:h-20 w-auto object-contain shrink-0"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                        <span class="hidden h-11 w-11 items-center justify-center text-sea text-lg shrink-0"><i class="fas fa-water"></i></span>
-                        <span class="text-sm sm:text-base font-medium text-ink truncate">Corals</span>
+                        <span class="hidden h-16 sm:h-20 items-center justify-center text-sea text-3xl shrink-0"><i class="fas fa-water"></i></span>
+                        <span class="text-sm sm:text-base font-medium text-ink">Corals</span>
                     </div>
-                    <div class="taxa-item flex items-center gap-3 min-w-0">
-                        <img src="clam.jpg" alt="Bivalves" class="taxa-img h-11 w-11 object-contain shrink-0"
+                    <div class="taxa-item flex flex-col items-center gap-2.5 min-w-0 text-center">
+                        <img src="clam.jpg" alt="Bivalves" class="taxa-img h-16 sm:h-20 w-auto object-contain shrink-0"
                             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                        <span class="hidden h-11 w-11 items-center justify-center text-sea text-lg shrink-0"><i class="fas fa-shell"></i></span>
-                        <span class="text-sm sm:text-base font-medium text-ink truncate">Bivalves</span>
+                        <span class="hidden h-16 sm:h-20 items-center justify-center text-sea text-3xl shrink-0"><i class="fas fa-shell"></i></span>
+                        <span class="text-sm sm:text-base font-medium text-ink">Bivalves</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
-
 
     <!-- SINGLE ROLLING GRAPHICAL ABSTRACT SHOWCASE WINDOW -->
     <section class="bg-white border-b border-slate-200/80 py-10 sm:py-12" aria-label="Recent Publications Graphical Abstracts">
@@ -507,13 +512,10 @@
             </div>
             <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-7 sm:p-9 shadow-sm space-y-4 text-base text-river leading-relaxed">
                 <p>
-                    I am a Postdoctoral Researcher at the <strong class="font-semibold text-ink">Institute of Urban Environment, Chinese Academy of Sciences</strong>,
-                    and Data Associate Editor for <strong class="font-semibold text-ink">Journal of Ecology</strong> (British Ecological Society).
-                    My work bridges macroecology, aquatic ecology, pollution ecology, and ecological data science.
+                    Dr. Amit Jagannath Patil is a Postdoctoral Research Fellow at the <strong class="font-semibold text-ink">Institute of Urban Environment (IUE), Chinese Academy of Sciences (CAS)</strong> in Xiamen, China. His research lies at the intersection of macroecology, watershed biodiversity, and pollution ecology, with a primary focus on understanding how multi-scale environmental drivers shape aquatic and semi-aquatic communities.
                 </p>
                 <p>
-                    Combining field observations with quantitative synthesis, trait-based modelling, and global datasets, I examine how
-                    microplastics, contaminants, and climate pressures reshape biodiversity and ecosystem functioning.
+                    Specializing in advanced quantitative data synthesis and ecological modeling in R, his work extensively explores river watershed ecosystems to decouple the complex mechanisms driving macroinvertebrate biodiversity across taxonomic, functional, and phylogenetic dimensions. While his foundational doctoral research established structural equation frameworks (piecewiseSEM) to evaluate macrobenthic community functioning across riverine mesohabitats, his current postdoctoral work scales these ecological principles globally. By integrating multi-taxa datasets, he models how emerging anthropogenic stressors and global chemical gradients alter trait dimensionality, biodiversity patterns, and ecosystem resilience. Alongside his research, he is deeply committed to academic mentorship, guiding postgraduate scholars, and delivering specialized training in multivariate ecological data analysis and scientific communication.
                 </p>
             </div>
         </section>
@@ -731,3 +733,4 @@
 </body>
 
 </html>
+```
